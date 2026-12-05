@@ -1,0 +1,6 @@
+# the built site (mkdocs build)
+site/
+# files for the owner to host elsewhere, not part of the guide
+downloads/
+__pycache__/
+.DS_Store

@@ -1,0 +1,5 @@
+# What the guide needs to be built (mkdocs.yml) and tested (tests/test_guide.py needs pyyaml only).
+mkdocs>=1.6
+mkdocs-material>=9.5
+mdx-truly-sane-lists>=1.3
+pyyaml>=6

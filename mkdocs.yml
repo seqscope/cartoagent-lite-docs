@@ -1,0 +1,117 @@
+# The guide of cartoagent-lite, for people who use it through a coding agent. README.md says how to build it.
+#   pip install -r requirements.txt
+#   mkdocs serve              # http://127.0.0.1:8000, live reload
+#   mkdocs build --strict     # -> site/ (git-ignored)
+# The pages are in guide/. guide/hooks/skill_pages.py makes one page per skill at build time from
+# skills/<name>/SKILL.md of a cartoagent-lite checkout (CARTOAGENT_LITE, else ../cartoagent-lite) and lists them
+# under "Skills" in the navigation, so a new skill needs no edit here (it needs a row in guide/skills/index.md).
+# tests/test_guide.py checks the navigation, the links, the pictures and the wording without mkdocs.
+site_name: cartoagent-lite
+site_description: Analyse the spatial-omics Datasets of CartoStore by asking a coding agent, in your browser (Claude Code on the web, ChatGPT) or in a terminal
+site_url: https://seqscope.github.io/cartoagent-lite-docs/
+repo_url: https://github.com/seqscope/cartoagent-lite-docs
+repo_name: seqscope/cartoagent-lite-docs
+edit_uri: edit/main/guide/
+docs_dir: guide
+site_dir: site
+
+exclude_docs: |
+  hooks/
+
+hooks:
+  - guide/hooks/skill_pages.py
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+extra_css:
+  - stylesheets/guide.css
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/seqscope/cartoagent-lite
+      name: cartoagent-lite, the plugin, on GitHub
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - mdx_truly_sane_lists
+
+nav:
+  - Home: index.md
+  - Get started:
+      - "On the web: Claude Code": start/claude-code-web.md
+      - "On the web: ChatGPT": start/chatgpt-web.md
+      - Your first request: start/first-request.md
+      - "In a terminal: Claude Code": start/claude-code.md
+      - "In a terminal: Codex": start/chatgpt.md
+      - Other agents: start/other-agents.md
+  - How to ask:
+      - How to write a request: ask/how-to-ask.md
+      - Your request comes first: ask/rules-and-defaults.md
+      - What you get back: ask/results.md
+  - Examples:
+      - examples/index.md
+      - A map of genes and factors: examples/map-genes.md
+      - Marker genes as a dot plot: examples/marker-genes.md
+      - Find structures and compare regions: examples/regions.md
+      - Do two models agree: examples/compare-models.md
+      - The same regions on several technologies: examples/cross-platform.md
+      - A whole-catalog benchmark: examples/catalog-benchmark.md
+  # one page per skill is added below this entry at build time (guide/hooks/skill_pages.py)
+  - Skills: skills/index.md
+  - Help:
+      - When something goes wrong: help/troubleshooting.md
+      - Common questions: help/common-questions.md
+  - Reference:
+      - Words: reference/glossary.md
+      - For developers: reference/for-developers.md
