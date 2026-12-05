@@ -1,0 +1,2922 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Analyse the spatial-omics Datasets of CartoStore by asking a coding agent, in your browser (Claude Code on the web, ChatGPT) or in a terminal">
+      
+      
+      
+        <link rel="canonical" href="https://seqscope.github.io/cartoagent-lite-docs/help/troubleshooting/">
+      
+      
+        <link rel="prev" href="../../skills/visium-hd/">
+      
+      
+        <link rel="next" href="../common-questions/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>When something goes wrong - cartoagent-lite</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/guide.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#when-something-goes-wrong" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="cartoagent-lite" class="md-header__button md-logo" aria-label="cartoagent-lite" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            cartoagent-lite
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              When something goes wrong
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/seqscope/cartoagent-lite-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    seqscope/cartoagent-lite-docs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../start/claude-code-web/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Get started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ask/how-to-ask/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  How to ask
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../examples/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../skills/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Skills
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Help
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/glossary/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="cartoagent-lite" class="md-nav__button md-logo" aria-label="cartoagent-lite" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    cartoagent-lite
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/seqscope/cartoagent-lite-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    seqscope/cartoagent-lite-docs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/claude-code-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    On the web: Claude Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/chatgpt-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    On the web: ChatGPT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/first-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/claude-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    In a terminal: Claude Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/chatgpt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    In a terminal: Codex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/other-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Other agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to ask
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    How to ask
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ask/how-to-ask/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to write a request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ask/rules-and-defaults/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your request comes first
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ask/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What you get back
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/map-genes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A map of genes and factors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/marker-genes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Marker genes as a dot plot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/regions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Find structures and compare regions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/compare-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Do two models agree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cross-platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The same regions on several technologies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/catalog-benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A whole-catalog benchmark
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../skills/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skills
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Skills
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/annotate-factors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    annotate-factors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/boundary-spread/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    boundary-spread
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/cartoscope-annotate-roi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cartoscope-annotate-roi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/cartoscope-bookmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cartoscope-bookmark
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/cartoscope-burst-draw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cartoscope-burst-draw
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/cartoscope-roi-geojson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cartoscope-roi-geojson
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/cartoscope-xr-segmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cartoscope-xr-segmentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/catalog-survey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    catalog-survey
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/characterize-programs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    characterize-programs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/compare-annotations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    compare-annotations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/compare-conditions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    compare-conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/compare-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    compare-models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/cross-platform-benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cross-platform-benchmark
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/define-regions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    define-regions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/find-datasets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    find-datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/gradient-profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gradient-profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/marker-dotplot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    marker-dotplot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/present-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    present-results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/section-identification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    section-identification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/spatial-annotation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    spatial-annotation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/spatial-maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    spatial-maps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/tissue-domains/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tissue-domains
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/visium-hd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    visium-hd
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Help
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Help
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    When something goes wrong
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    When something goes wrong
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-agent-cannot-reach-cartostore-in-a-plain-chat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The agent cannot reach CartoStore in a plain chat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-network-is-blocked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The network is blocked
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-python-package-is-missing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A Python package is missing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-system-python-is-too-old" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The system Python is too old
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#punkst-cannot-be-downloaded-or-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        punkst cannot be downloaded or run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-read-times-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A read times out
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-long-run-is-cut-off-or-the-session-ended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A long run is cut off, or the session ended
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-files-cannot-be-downloaded-from-a-cloud-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The files cannot be downloaded from a cloud session
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-skill-needs-your-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A skill needs your browser
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-agent-did-not-load-a-skill-by-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The agent did not load a skill by itself
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-agent-applied-a-default-you-did-not-want" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The agent applied a default you did not want
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#still-stuck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Still stuck
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../common-questions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Common questions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Words
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/for-developers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For developers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-agent-cannot-reach-cartostore-in-a-plain-chat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The agent cannot reach CartoStore in a plain chat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-network-is-blocked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The network is blocked
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-python-package-is-missing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A Python package is missing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-system-python-is-too-old" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The system Python is too old
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#punkst-cannot-be-downloaded-or-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        punkst cannot be downloaded or run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-read-times-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A read times out
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-long-run-is-cut-off-or-the-session-ended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A long run is cut off, or the session ended
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-files-cannot-be-downloaded-from-a-cloud-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The files cannot be downloaded from a cloud session
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-skill-needs-your-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A skill needs your browser
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-agent-did-not-load-a-skill-by-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The agent did not load a skill by itself
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-agent-applied-a-default-you-did-not-want" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The agent applied a default you did not want
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#still-stuck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Still stuck
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/seqscope/cartoagent-lite-docs/edit/main/guide/help/troubleshooting.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="when-something-goes-wrong">When something goes wrong<a class="headerlink" href="#when-something-goes-wrong" title="Permanent link">&para;</a></h1>
+<p>Each section below is one problem: what you see, why it happens, and what to do. When the agent stops with a
+message, it should tell you the message and what it needs from you. It should not work around a problem in a way
+you did not ask for.</p>
+<p>Your tool for most of these problems is the agent itself, so most sections have a request to paste. Questions
+that are not problems (your own data, how long a request takes, cost, licence) are on
+<a href="../common-questions/">Common questions</a>.</p>
+<h2 id="the-agent-cannot-reach-cartostore-in-a-plain-chat">The agent cannot reach CartoStore in a plain chat<a class="headerlink" href="#the-agent-cannot-reach-cartostore-in-a-plain-chat" title="Permanent link">&para;</a></h2>
+<p><strong>What you see.</strong> You typed a request in a Claude chat (claude.ai, without Claude Code) or in ChatGPT in
+<strong>Chat</strong> mode. The agent says that it cannot reach CartoStore, that the host <code>cartostore.s3.amazonaws.com</code> is
+not allowed, or that it has no cartoagent-lite. Or it answers from its own knowledge and reads no data.</p>
+<p><strong>Why.</strong> Every Dataset is read over the network, from the host <code>cartostore.s3.amazonaws.com</code>. The owner of
+the repository found on 2026-12-04 that cartoagent-lite does not work in a Claude chat, because of the default
+limits on the network access of a chat, and that in ChatGPT it works only in Work mode. We know of no setting
+that makes a chat work, and we did not look for one.</p>
+<p><strong>What to do.</strong> Move to the place where it works, and install the plugin there once:</p>
+<ul>
+<li>Claude: a session of Claude Code in the cloud, at claude.ai/code:
+  <a href="../../start/claude-code-web/">On the web: Claude Code</a>.</li>
+<li>ChatGPT: switch from <strong>Chat</strong> to <strong>Work</strong>: <a href="../../start/chatgpt-web/">On the web: ChatGPT</a>.</li>
+</ul>
+<p>Google Gemini and Antigravity in a web browser have no way to import a plugin yet
+(<a href="../../start/other-agents/">other agents</a>).</p>
+<h2 id="the-network-is-blocked">The network is blocked<a class="headerlink" href="#the-network-is-blocked" title="Permanent link">&para;</a></h2>
+<p><strong>What you see.</strong> The agent stops and says that a file "could not be read" and names a host. Two messages that a
+script prints:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>https://cartostore.s3.amazonaws.com/.../catalog.yaml could not be read (...): check the address; if it is right, the network settings of this session must allow cartostore.s3.amazonaws.com.
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>The CartoStore index (https://cartostore.s3.amazonaws.com/metadb/datasets.parquet) could not be read (...): allow the host cartostore.s3.amazonaws.com, or give the Dataset's s3:// address.
+</code></pre></div>
+<p>The part in brackets is the reason, for example a refused connection or <code>HTTP 404</code>.</p>
+<p><strong>Why.</strong> Your tool, your session or your network does not let commands reach the host. The scripts read the data
+from <code>cartostore.s3.amazonaws.com</code>; to download punkst they also need <code>github.com</code> and
+<code>release-assets.githubusercontent.com</code>. An <code>HTTP 404</code> instead means the address is wrong: check every character of
+the <code>s3://</code> address.</p>
+<p><strong>What to do.</strong></p>
+<ul>
+<li>Ask the agent what was refused:<div class="highlight"><span class="filename">Type this as a follow-up</span><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Tell me which host was refused and the exact message. Then tell me which setting of this tool I must change so that commands can reach it. Do not work around it.
+</code></pre></div>
+</li>
+</ul>
+<ul>
+<li>Allow the host the message names. The hosts are:<table>
+<thead>
+<tr>
+<th>Host</th>
+<th>What for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cartostore.s3.amazonaws.com</code></td>
+<td>the data</td>
+</tr>
+<tr>
+<td><code>github.com</code>, <code>release-assets.githubusercontent.com</code></td>
+<td>the download of punkst</td>
+</tr>
+<tr>
+<td><code>pypi.org</code></td>
+<td>the install of Python packages, where the session installs them</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+<ul>
+<li>On the web, first check where you are. In a plain chat, move to the place where it works:
+  <a href="#the-agent-cannot-reach-cartostore-in-a-plain-chat">the section above</a>. In Claude Code on the web, the
+  owner's session in the environment named <strong>Default</strong> reached the data (2026-12-04), so with the plugin you
+  should not need to set anything. If a host is refused all the same, this is where the
+  setting is, according to the documentation of each product:<table>
+<thead>
+<tr>
+<th>Where you run</th>
+<th>Where to allow a host</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code on the web</td>
+<td>The gear beside the environment's name in the right panel of the session, or the environment selector under the message box; then the row <strong>Network access</strong>. At <strong>Limited</strong>, type the host on a line of its own under <strong>Allowed domains</strong>; or choose <strong>Full</strong>. A running session follows the new setting within about a minute.</td>
+</tr>
+<tr>
+<td>ChatGPT, Work mode</td>
+<td><strong>Settings</strong> &gt; <strong>Data controls</strong> &gt; <strong>Work network access</strong> &gt; <strong>Allow public internet access</strong>. The documentation gives no way to add single hosts there.</td>
+</tr>
+<tr>
+<td>ChatGPT, a Codex Cloud environment (the other way, on a repository)</td>
+<td><strong>Settings</strong> &gt; <strong>Codex Cloud</strong> &gt; <strong>Environments</strong>, edit your environment. Turn on <strong>Enable all public internet access</strong>, or allow package managers and type the host under <strong>Additional allowed domains</strong>. Then <strong>Republish</strong> and start a new task.</td>
+</tr>
+</tbody>
+</table>
+<p>In a ChatGPT Business or Enterprise workspace an administrator can limit network access, and your own
+  setting does not override that. In Claude Code on the web, an environment shared by your organization can
+  only be changed by an Owner; your own environments are yours to set.</p>
+</li>
+</ul>
+<ul>
+<li>Not yet written: where Claude Code in a terminal and Antigravity set which hosts a command may reach.</li>
+<li>When only the index cannot be read, give the Dataset by its full <code>s3://</code> address: a Dataset opened by its
+  address needs no index.</li>
+</ul>
+<h2 id="a-python-package-is-missing">A Python package is missing<a class="headerlink" href="#a-python-package-is-missing" title="Permanent link">&para;</a></h2>
+<p><strong>What you see.</strong> The agent shows a message like this one, from the script that draws maps:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Drawing maps needs the Python packages numpy, pandas and matplotlib, and pandas, matplotlib cannot be imported here. Install them with: python3 -m pip install numpy pandas matplotlib
+</code></pre></div>
+<p><strong>Why.</strong> Most scripts need numpy, scipy, pandas and matplotlib. A script says which package it cannot import.</p>
+<p><strong>What to do.</strong> Install the four packages for the Python that runs the scripts:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>numpy<span class="w"> </span>scipy<span class="w"> </span>pandas<span class="w"> </span>matplotlib
+</code></pre></div>
+<p>You can also ask the agent to do it:</p>
+<div class="highlight"><span class="filename">Type this as a follow-up</span><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Install the Python packages numpy, scipy, pandas and matplotlib for the Python that runs the cartoagent-lite scripts, then run the step again.
+</code></pre></div>
+<p><strong>In a session on the web</strong> you should not see this. With the plugin installed, the owner of the repository
+did not have to install any package, in Claude Code on the web and in ChatGPT in Work mode (2026-12-04). If
+you see the message all the same, the packages are missing on the cloud computer, not on yours, and you cannot
+type the command there yourself. Ask the agent to install them, with the request above. An install made
+during a session lasts for that session. Please also tell us in an
+<a href="https://github.com/seqscope/cartoagent-lite/issues">issue</a> which product and which kind of account it was.</p>
+<h2 id="the-system-python-is-too-old">The system Python is too old<a class="headerlink" href="#the-system-python-is-too-old" title="Permanent link">&para;</a></h2>
+<p><strong>What you see.</strong> The agent says that <code>python3 --version</code> is older than 3.11. Or a script fails although the
+packages are installed.</p>
+<p><strong>Why.</strong> The scripts are run with Python 3.11 or newer. Some computers have an older Python under the name
+<code>python3</code>; on one Mac we checked, the built-in <code>python3</code> was 3.9.6. With that Python, the map script stopped with
+the message about missing packages above, not with a message about the version.</p>
+<p><strong>What to do.</strong></p>
+<ul>
+<li>Ask the agent which Python versions the computer has, and to run the scripts with one that is 3.11 or newer.
+  Install the packages for that same Python:<div class="highlight"><span class="filename">Type this as a follow-up</span><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Find a Python 3.11 or newer on this computer and tell me which ones you found. Use it for the cartoagent-lite scripts from now on, and tell me which of numpy, scipy, pandas and matplotlib it lacks.
+</code></pre></div>
+</li>
+</ul>
+<ul>
+<li>If there is none, install Python 3.11 or newer. Not yet written: how to do that on each system.</li>
+</ul>
+<h2 id="punkst-cannot-be-downloaded-or-run">punkst cannot be downloaded or run<a class="headerlink" href="#punkst-cannot-be-downloaded-or-run" title="Permanent link">&para;</a></h2>
+<p><strong>What you see.</strong> A script that draws a map or runs a test stops with one sentence, for example:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Reading the molecules of a Dataset needs punkst, and none was found; the punkst release v0.1.6 has no build for ... Install punkst and set CARTOAGENT_PUNKST to it.
+</code></pre></div>
+<p>Other sentences say that the downloaded punkst does not run on this computer, that it needs a newer glibc, or that
+the punkst found is too old.</p>
+<p><strong>Why.</strong> <a href="../../reference/glossary/#punkst">punkst</a> is the one program outside Python that the scripts may need.
+A script looks for it on the computer first, and otherwise downloads the release build for this computer. The
+download fails when:</p>
+<ul>
+<li>the hosts <code>github.com</code> or <code>release-assets.githubusercontent.com</code> are blocked;</li>
+<li>the release has no build for this computer. There are builds for Linux x86_64 (glibc 2.17 or newer) and for
+  macOS (arm64 and x86_64). There is none for Windows, and none for a Linux without glibc (such as Alpine);</li>
+<li>a proxy stands between you and GitHub and its certificates are not known.</li>
+</ul>
+<p><strong>What to do.</strong></p>
+<ul>
+<li>Ask the agent for the sentence and what it means here:<div class="highlight"><span class="filename">Type this as a follow-up</span><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Show me the exact sentence the script printed about punkst, and tell me which of these it is: the download was blocked, there is no build for this computer, or the punkst that was found is too old.
+</code></pre></div>
+</li>
+</ul>
+<ul>
+<li>Allow the two hosts (section <a href="#the-network-is-blocked">The network is blocked</a>).</li>
+<li>Behind a proxy, set <code>SSL_CERT_FILE</code> or <code>CURL_CA_BUNDLE</code> to the certificate bundle of the proxy.</li>
+<li>On Windows, or where there is no build, install punkst yourself from
+  <a href="https://github.com/Yichen-Si/punkst">its repository</a> and set the variable <code>CARTOAGENT_PUNKST</code> to the program.
+  Not yet written: the steps to build punkst.</li>
+<li>Where no punkst can run, the scripts that only count the molecules of regions read them with Python instead, and
+  say so. The scripts that draw maps or run tests stop.</li>
+</ul>
+<p>The <a href="https://github.com/seqscope/cartoagent-lite/blob/main/README.md#punkst">README</a> has the details, with the
+order in which a script looks for punkst.</p>
+<h2 id="a-read-times-out">A read times out<a class="headerlink" href="#a-read-times-out" title="Permanent link">&para;</a></h2>
+<p><strong>What you see.</strong> A step stops after a long wait, with a message that a read timed out or failed.</p>
+<p><strong>Why.</strong> Every read goes over the internet. A slow connection or a busy server can make one read too slow.</p>
+<p><strong>What to do.</strong></p>
+<ul>
+<li>Ask the agent to run the step again:<div class="highlight"><span class="filename">Type this as a follow-up</span><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Run the step that failed once more, with nothing changed, and tell me the message if it fails again.
+</code></pre></div>
+<p>A run that fails is not a step: the next run gets the same number. Files a
+failed run had written are kept apart in a folder named <code>failed-&lt;number&gt;-&lt;name&gt;/</code>; they are not results.
+- A survey of the whole catalog reads many files. Its script waits 60 seconds per read by default; you can ask for
+a longer wait. See the skill <a href="../../skills/catalog-survey/">catalog-survey</a>.</p>
+</li>
+</ul>
+<h2 id="a-long-run-is-cut-off-or-the-session-ended">A long run is cut off, or the session ended<a class="headerlink" href="#a-long-run-is-cut-off-or-the-session-ended" title="Permanent link">&para;</a></h2>
+<p><strong>What you see.</strong> A command stops before it is done, the agent stops in the middle of an analysis, or you come
+back and the session is no longer running.</p>
+<p><strong>Why.</strong> Each product limits how long things run, and a usage limit can stop the agent.</p>
+<table>
+<thead>
+<tr>
+<th>Where you run</th>
+<th>What the documentation says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code on the web</td>
+<td>The agent waits 2 minutes for a command by default and can ask for up to 10; a command in the background can go on for up to 30 minutes more. The cloud computer pauses after a few minutes without activity, with its files saved. After a longer time the session stops and the computer is taken back; when you open the session again, the conversation is restored on a fresh computer, and running commands are not.</td>
+</tr>
+<tr>
+<td>ChatGPT (Work mode)</td>
+<td>A usage limit over five hours and one over a week may apply; <strong>Settings</strong> &gt; <strong>Usage</strong> shows what is left.</td>
+</tr>
+</tbody>
+</table>
+<p>A long run can go through: one session of Claude Code on the web ran for 1 hour and 35 minutes and finished
+(<a href="../../examples/catalog-benchmark/#how-long-it-took">the whole-catalog benchmark</a>). The picture of that
+session has the line "Compacted 1 hour ago": the earlier part of the conversation was replaced by a summary to
+make room. That does not end a session.</p>
+<p>Not yet written: the longest time a session may run in either product, how long one command may run in
+ChatGPT, and whether the files of a Claude Code session on the web are still there after its computer was
+taken back.</p>
+<p><strong>What to do.</strong></p>
+<ul>
+<li>Open the same session or task again, if you can, and ask the agent to continue from the results folder.
+  Each finished step is kept in its own numbered folder, so you lose at most the step that was cut off.<div class="highlight"><span class="filename">Type this as a follow-up</span><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>The run was cut off. Look into the results folder, tell me which steps are finished, and continue from there. Run again only the step that was cut off.
+</code></pre></div>
+</li>
+</ul>
+<ul>
+<li>If the results folder is gone, the steps must be run again. The punkst that was downloaded before is used
+  again only while the working folder is still there.</li>
+<li>If a usage limit stopped the agent, wait for the reset and then ask it to continue in the same way.</li>
+<li>On the web, download the two files as soon as a result matters to you.</li>
+<li>Some work is for a server, not for a chat: the full tissue-domain map takes hours per Sample. See the third table
+  on the <a href="../../skills/">skills page</a>.</li>
+</ul>
+<h2 id="the-files-cannot-be-downloaded-from-a-cloud-session">The files cannot be downloaded from a cloud session<a class="headerlink" href="#the-files-cannot-be-downloaded-from-a-cloud-session" title="Permanent link">&para;</a></h2>
+<p><strong>What you see.</strong> The agent gives two paths, but you cannot open them: they are on the cloud computer, not on
+yours. Or it gives a download link, and the link does not work.</p>
+<p><strong>Why.</strong> The agent is told to give the two files in the product's own private way and to give only a link the
+product returned. Both products have such a way, as the owner of the repository saw on 2026-12-04:</p>
+<table>
+<thead>
+<tr>
+<th>Where you run</th>
+<th>How the files are offered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code on the web</td>
+<td>The panel at the right of the session lists them under <strong>Outputs</strong>. The owner reports a download button for the summary page and for the ZIP, and downloaded a ZIP of 255 MB.</td>
+</tr>
+<tr>
+<td>ChatGPT (Work mode)</td>
+<td>Each file comes with a download button. Sometimes ChatGPT failed to give a link that works.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What to do.</strong></p>
+<ul>
+<li>In Claude Code on the web, look at <strong>Outputs</strong> in the panel at the right of the session first.</li>
+<li>If there is no download, or the link does not work, ask again for the two files. The owner did not say what
+  helped when a link of ChatGPT failed, and we have not tried this request there:<div class="highlight"><span class="filename">Type this as a follow-up</span><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>I cannot open those paths or links from my computer. Give me the summary page and the ZIP again as downloads inside this product, and check that the downloads work. Build nothing again. If you cannot, say so and tell me the ways out that need my yes. Upload nothing to outside services.
+</code></pre></div>
+</li>
+</ul>
+<ul>
+<li>If only the ZIP fails, ask for the summary page first; it holds every figure. For one or two Datasets a
+  summary page is about 7 to 11 MB and a ZIP 10 to 90 MB; a whole-catalog run gave 14 MB and 255 MB.</li>
+<li>A way out other than a download (a branch, a pull request, a hosted page) needs your yes. The agent does
+  nothing of the kind by itself.</li>
+<li>Download at once: the cloud computer is not kept for ever.</li>
+</ul>
+<p>The setup pages say more: <a href="../../start/claude-code-web/#get-your-two-files">Claude Code on the web</a>,
+<a href="../../start/chatgpt-web/#get-your-two-files">ChatGPT</a>.</p>
+<h2 id="a-skill-needs-your-browser">A skill needs your browser<a class="headerlink" href="#a-skill-needs-your-browser" title="Permanent link">&para;</a></h2>
+<p><strong>What you see.</strong> The agent says it cannot do the request in this session, because it needs your browser with
+CartoScope open.</p>
+<p><strong>Why.</strong> Five skills work in a live <a href="../../reference/glossary/#cartoscope">CartoScope</a> page: they get the
+<a href="../../reference/glossary/#roi">ROIs</a> you drew out of CartoScope, put ROIs in, rename or delete them, read what an
+ROI is made of, turn each polygon you draw into a numbered ROI, upload Xenium Ranger cell outlines as ROIs, or
+upload and download a Bookmark. They need a browser on your own computer, driven by Playwright (an MCP server) or
+by Claude in Chrome. A cloud session or a chat sandbox has no browser of yours.</p>
+<p><strong>What to do.</strong></p>
+<ul>
+<li>Run the request on your own computer, with CartoScope open in your browser. Sign in yourself: the agent never
+  signs in for you, and it never types or reads a password.</li>
+<li>Before it uploads, renames or deletes ROIs, or saves a Bookmark online, the agent lists what will change and
+  waits for your yes.</li>
+<li>Much of the work needs no browser. A Bookmark file can be written and checked without one, and the analyses read
+  the data directly. The <a href="../../skills/">skills page</a> says where each skill runs.</li>
+<li>Not yet written: how to connect Playwright or Claude in Chrome to your agent.</li>
+</ul>
+<h2 id="the-agent-did-not-load-a-skill-by-itself">The agent did not load a skill by itself<a class="headerlink" href="#the-agent-did-not-load-a-skill-by-itself" title="Permanent link">&para;</a></h2>
+<p><strong>What you see.</strong> The agent answers from its own knowledge, writes plotting code of its own, or does not seem to
+know the skill that does what you asked.</p>
+<p><strong>Why.</strong> Each skill starts with a short description of the requests it is for. Not every tool loads a skill by
+itself, and a vague request may not match any description.</p>
+<p><strong>What to do.</strong></p>
+<ul>
+<li>Ask which skills it has. In Codex and in the Antigravity CLI, <code>/skills</code> lists them; in any tool you can ask:<div class="highlight"><span class="filename">Type this</span><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Which cartoagent-lite skills do you have?
+</code></pre></div>
+<p>There are 23. When fewer or none appear, check the setup page of your tool.</p>
+</li>
+</ul>
+<ul>
+<li>On the web the skills come from the plugin. If the agent has none, check three things: that you are in
+  Claude Code in the cloud or in ChatGPT in Work mode, not in
+  <a href="#the-agent-cannot-reach-cartostore-in-a-plain-chat">a plain chat</a>; that the plugin is installed
+  (<a href="../../start/claude-code-web/#install-the-plugin-once">Claude Code</a>,
+  <a href="../../start/chatgpt-web/#install-the-plugin-once">ChatGPT</a>); and that the session was started after you
+  installed it. On a Team, Business or Enterprise account, an owner or administrator may have to allow the
+  plugin first.</li>
+</ul>
+<ul>
+<li>In a session that works on a copy of the repository and has no plugin, begin with "Read AGENTS.md in this
+  folder and follow it."</li>
+</ul>
+<ul>
+<li>Name the skill in your request, and ask the agent to read it first:<div class="highlight"><span class="filename">Type this</span><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Read the cartoagent-lite skill find-datasets before you start, and follow it.
+</code></pre></div>
+<p>The <a href="../../skills/">skills page</a> says which skill does what.</p>
+</li>
+</ul>
+<ul>
+<li>If Codex lists every skill twice, two ways of setup are in use at once. Keep one
+  (<a href="../../start/chatgpt/">In a terminal: Codex</a>).</li>
+</ul>
+<h2 id="the-agent-applied-a-default-you-did-not-want">The agent applied a default you did not want<a class="headerlink" href="#the-agent-applied-a-default-you-did-not-want" title="Permanent link">&para;</a></h2>
+<p><strong>What you see.</strong> The result leaves out something you wanted, or uses a setting you would not have chosen: one
+Dataset per technology where you wanted several sections, a field size, a model.</p>
+<p><strong>Why.</strong> Where your request says nothing, a skill fills the gap with a <a href="../../reference/glossary/#default">default</a>.
+Your request always comes first: a default never removes or changes what you asked for. The agent should say which
+defaults it applies before the work starts, and the <a href="../../reference/glossary/#rules-applied">Rules applied</a> list
+on the summary page marks each rule as your request, a default, or a rule that is always kept.</p>
+<p><strong>What to do.</strong></p>
+<ul>
+<li>Say what you want in plain words, and ask the agent to run the affected step again. For example, "show all
+  three sections side by side" or "use the model t12-f48".</li>
+<li>Check the list "Rules applied" afterwards: your rule should now be marked as your request.</li>
+<li>A rule marked "always kept" is not a default. It keeps a comparison sound (for example, the same genes on every
+  panel), and the agent will not drop it.</li>
+<li>If the agent kept a default although you stated another, that is a fault; please report it in an issue of
+  <a href="https://github.com/seqscope/cartoagent-lite/issues">seqscope/cartoagent-lite</a>.</li>
+</ul>
+<p><a href="../../ask/rules-and-defaults/">Your request comes first</a> explains defaults and how to state your own rule.</p>
+<h2 id="still-stuck">Still stuck<a class="headerlink" href="#still-stuck" title="Permanent link">&para;</a></h2>
+<p>Open an issue in <a href="https://github.com/seqscope/cartoagent-lite/issues">seqscope/cartoagent-lite</a>. Give the tool
+you use, what you typed, and the message the agent showed. Do not include a password or a key.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../skills/visium-hd/" class="md-footer__link md-footer__link--prev" aria-label="Previous: visium-hd">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                visium-hd
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../common-questions/" class="md-footer__link md-footer__link--next" aria-label="Next: Common questions">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Common questions
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/seqscope/cartoagent-lite" target="_blank" rel="noopener" title="cartoagent-lite, the plugin, on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

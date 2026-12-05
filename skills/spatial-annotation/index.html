@@ -1,0 +1,2943 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Analyse the spatial-omics Datasets of CartoStore by asking a coding agent, in your browser (Claude Code on the web, ChatGPT) or in a terminal">
+      
+      
+      
+        <link rel="canonical" href="https://seqscope.github.io/cartoagent-lite-docs/skills/spatial-annotation/">
+      
+      
+        <link rel="prev" href="../section-identification/">
+      
+      
+        <link rel="next" href="../spatial-maps/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>spatial-annotation - cartoagent-lite</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/guide.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#spatial-annotation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="cartoagent-lite" class="md-header__button md-logo" aria-label="cartoagent-lite" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            cartoagent-lite
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              spatial-annotation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/seqscope/cartoagent-lite-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    seqscope/cartoagent-lite-docs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../start/claude-code-web/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Get started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ask/how-to-ask/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  How to ask
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../examples/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Skills
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../help/troubleshooting/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Help
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/glossary/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="cartoagent-lite" class="md-nav__button md-logo" aria-label="cartoagent-lite" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    cartoagent-lite
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/seqscope/cartoagent-lite-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    seqscope/cartoagent-lite-docs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/claude-code-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    On the web: Claude Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/chatgpt-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    On the web: ChatGPT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/first-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/claude-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    In a terminal: Claude Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/chatgpt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    In a terminal: Codex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/other-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Other agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to ask
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    How to ask
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ask/how-to-ask/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to write a request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ask/rules-and-defaults/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your request comes first
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ask/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What you get back
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/map-genes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A map of genes and factors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/marker-genes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Marker genes as a dot plot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/regions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Find structures and compare regions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/compare-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Do two models agree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cross-platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The same regions on several technologies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/catalog-benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A whole-catalog benchmark
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skills
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Skills
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annotate-factors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    annotate-factors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../boundary-spread/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    boundary-spread
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cartoscope-annotate-roi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cartoscope-annotate-roi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cartoscope-bookmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cartoscope-bookmark
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cartoscope-burst-draw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cartoscope-burst-draw
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cartoscope-roi-geojson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cartoscope-roi-geojson
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cartoscope-xr-segmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cartoscope-xr-segmentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalog-survey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    catalog-survey
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../characterize-programs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    characterize-programs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compare-annotations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    compare-annotations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compare-conditions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    compare-conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compare-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    compare-models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cross-platform-benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cross-platform-benchmark
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../define-regions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    define-regions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../find-datasets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    find-datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gradient-profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gradient-profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../marker-dotplot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    marker-dotplot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../present-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    present-results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../section-identification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    section-identification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    spatial-annotation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    spatial-annotation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-can-be-done" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What can be done
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-loop-claims" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the loop claims
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anti-circularity-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anti-circularity rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-1-setup-once-per-slide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1: setup (once per slide)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-a-deployed-dataset-no-fit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From a deployed Dataset, no fit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-2-the-loop-round-i-1-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2: the loop (round i = 1, 2, ...)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-naming-pass-steps-4-5-9-evidence-packets-in-labels-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The naming pass (steps 4, 5, 9): evidence packets in, labels out
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-review-page-and-cartoscope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The review page and CartoScope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stop-rule-and-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stop rule and release
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#report-each-round" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Report each round
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ask-the-user-when" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ask the user when
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-does-not-establish" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this does not establish
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spatial-maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    spatial-maps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tissue-domains/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tissue-domains
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../visium-hd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    visium-hd
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Help
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Help
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../help/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    When something goes wrong
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../help/common-questions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Common questions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Words
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/for-developers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For developers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-can-be-done" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What can be done
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-loop-claims" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the loop claims
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anti-circularity-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anti-circularity rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-1-setup-once-per-slide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1: setup (once per slide)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-a-deployed-dataset-no-fit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From a deployed Dataset, no fit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-2-the-loop-round-i-1-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2: the loop (round i = 1, 2, ...)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-naming-pass-steps-4-5-9-evidence-packets-in-labels-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The naming pass (steps 4, 5, 9): evidence packets in, labels out
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-review-page-and-cartoscope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The review page and CartoScope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stop-rule-and-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stop rule and release
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#report-each-round" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Report each round
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ask-the-user-when" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ask the user when
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-does-not-establish" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this does not establish
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+  
+    <a href="https://github.com/seqscope/cartoagent-lite/edit/main/skills/spatial-annotation/SKILL.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="spatial-annotation">Spatial annotation<a class="headerlink" href="#spatial-annotation" title="Permanent link">&para;</a></h1>
+<p>Skill <code>spatial-annotation</code>. Names tissue regions, the fine domains inside them and the factors behind both, round by round, each name resting on cited genes and an anatomy reference. The full loop needs the model fits as local files. A short route names the regions of a quick domain map and runs anywhere.</p>
+<p><strong>Where it runs.</strong> Most of this skill is for a server that holds the data as local files. From a chat you can ask for the quick route only, which runs anywhere that can read <a href="../../reference/glossary/#cartostore">CartoStore</a> over the internet.</p>
+<div class="admonition example">
+<p class="admonition-title">Ask for it like this</p>
+<p>"Give the tissue domains of the quick domain map draft names, with the genes each name rests on."</p>
+<p>This shows the wording; it is not a tested prompt. In your own request, say "Use cartoagent-lite" and name the Dataset by its full address: <a href="../../ask/how-to-ask/">How to write a request</a>.</p>
+</div>
+<p>You do not need the rest of this page to use the skill. It is the skill's own text, written for the agent that does the work: it names scripts, options and files of cartoagent-lite. It is folded; open it if you want to see what the agent is told.</p>
+<details class="note">
+<summary>The skill's text, as the agent reads it</summary>
+<p>This skill names <strong>tissue regions, the fine domains inside them and the factors behind both</strong>, round by round,
+until the names stop moving. Factor names label regions, an anatomy check removes region labels a Tissue section
+cannot hold, the region labels feed back into the factor names, and a stop rule decides when to release.</p>
+<p><strong>Commands.</strong> If <code>reference/cartoagent.md</code> is in this folder, follow it. Otherwise follow <a href="https://github.com/seqscope/cartoagent-lite/blob/main/skills/spatial-annotation/reference/lite.md"><code>reference/lite.md</code></a>.
+Each step below names what to do; the commands page gives the command for it, the file formats and the known
+failures. Read the commands page before the first round on a new slide.</p>
+<p><strong>Where it runs.</strong> The scripts need a server and local data: the model fits of the slide and a finished region
+run made from them (skill <a href="../tissue-domains/"><code>tissue-domains</code></a>). Every step after that is Python on local files, with no outside
+program; only sub-factorize runs punkst again. One short route runs anywhere, also in a hosted session: the
+regions of a quick partition of a deployed Dataset are named with no fit (<em>From a deployed Dataset, no fit</em>, below).</p>
+<p>To name every label of one layer once, in one joint request, use skill <a href="../annotate-factors/"><code>annotate-factors</code></a>. This skill is the loop
+around regions.</p>
+<h2 id="what-can-be-done">What can be done<a class="headerlink" href="#what-can-be-done" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>No install (the scripts)</th>
+<th>The installed command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>check the marker reference and the anatomy reference</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>round 0: evidence packets of the factors, the merge of your proposals</td>
+<td>yes, on a region run</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>regions and fine domains from a finished region run (tree or peel)</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>regions from a deployed Dataset with no new fit (a quick partition)</td>
+<td>yes, the short route below</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>evidence packets of regions and domains, the merge of your proposals</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>the anatomy gate, with the check of expected neighbours</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>the local review page: map, evidence, label history, lights, compare mode</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>home and abroad lights per program</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>combine programs under one label; sub-factorize (a local refit)</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>the status of every name (supported or provisional), the proposed change of the marker reference</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>rounds, the stop rule, a release folder</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>a suggestion of the two model sizes from repeated fits</td>
+<td>yes</td>
+<td>no (skill <a href="../compare-models/"><code>compare-models</code></a> judges published models)</td>
+</tr>
+<tr>
+<td>approved names, a names table that other commands read, Records in a Runbook</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>The two sides keep the same rules and give the same verdicts, lights and stop decisions (the installed command
+calls the scripts' code for them). They keep the labels in different files, so a loop started with one is finished
+with the same one.</p>
+<h2 id="what-the-loop-claims">What the loop claims<a class="headerlink" href="#what-the-loop-claims" title="Permanent link">&para;</a></h2>
+<p>A name is a label in a labels file: what a reader concluded from the evidence shown, with its history. It is
+never a call that a region is a tissue or that a program is a cell type. Every name is a <strong>draft</strong> until the user
+approves it.</p>
+<ul>
+<li>A factor name carries two things, never folded into one: its <strong>status</strong> (<code>supported</code> when it cites genes that
+  distinguish the factor, else <code>provisional</code> with reasons) and its <strong>light</strong> (where the program's own genes are,
+  from the home check: green program supported, amber genes only, red no qualifying core evidence, grey not
+  measured).</li>
+<li>A region label that passed the anatomy gate is <strong>not contradicted</strong>, never confirmed.</li>
+<li>"Stable" at the stop rule means no label moved over one round, under one marker reference, one anatomy reference
+  and one build. It is not the best set of names.</li>
+<li><strong>The tools call no network and no LLM.</strong> Web, literature and model knowledge enter only as two files: the marker
+  reference the user's project supplies, and the proposals file you write in a naming pass. The code checks and
+  records them; it never names anything.</li>
+</ul>
+<h2 id="anti-circularity-rules">Anti-circularity rules<a class="headerlink" href="#anti-circularity-rules" title="Permanent link">&para;</a></h2>
+<p>Rules 1 to 3 are enforced by the code, rule 4 by the code when the packets are built for the kinds the commands
+page gives, rule 5 by this procedure.</p>
+<ol>
+<li><strong>Round 0 is genes only.</strong> Factor and program names come from their top and specific genes and the marker
+   reference. Round-0 packets carry no region, domain, label or verdict, and a region or domain proposal is refused.</li>
+<li><strong>Names cite shown genes.</strong> Every proposal lists the genes it rests on, all from that item's <code>evidence_genes</code>;
+   a gene you were not shown refuses the whole merge. A name citing no gene is merged as <code>provisional</code>. A name is
+   <code>supported</code> only when at least one cited gene is among the item's specific (distinguishing) genes.</li>
+<li><strong>The anatomy gate rejects absent structures; it never confirms.</strong> A region label or fine-domain tag whose term
+   (or a parent term) is listed absent in every section it covers becomes <code>unknown</code> and is proposed again next
+   round. Its packet lists the rejected terms (<code>rejected</code>); do not re-propose one of them, or a sibling under the
+   same absent parent, without new evidence.</li>
+<li><strong>A region label does not rename its own factor in the same pass.</strong> Tag regions and domains from packets built
+   for regions and domains only. Rename factors only from packets built afterwards, after the gate, for factors
+   only. A merge then refuses the other kinds, and a factor name still has to cite the factor's own genes.</li>
+<li><strong>Nothing changes the model size, the smoothing or the marker reference on its own.</strong> A suggested K is a
+   suggestion, the gate's <code>RECOMMEND revisit lambda / K</code> is a report line, and the proposed change of the marker
+   reference is a proposal. Combine and sub-factorize run only on the user's decision. The user decides each; you
+   log the decision.</li>
+</ol>
+<h2 id="phase-1-setup-once-per-slide">Phase 1: setup (once per slide)<a class="headerlink" href="#phase-1-setup-once-per-slide" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Who</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 the models</td>
+<td>the user's project</td>
+<td>a coarse model for regions and a fine model for programs</td>
+</tr>
+<tr>
+<td>2 quality checks and the choice of the models</td>
+<td>tools suggest, <strong>the user chooses</strong></td>
+<td>never pick a model size yourself, and never change a tolerance after reading the table</td>
+</tr>
+<tr>
+<td>3 tissue regions</td>
+<td>tool</td>
+<td>a finished region run, or a quick partition; it fixes what every region id means</td>
+</tr>
+<tr>
+<td>the two reference files</td>
+<td><strong>the user</strong></td>
+<td>the marker reference and the anatomy reference (one row per Tissue section); check both</td>
+</tr>
+<tr>
+<td>the round budget</td>
+<td><strong>the user</strong></td>
+<td>ask for it before round 0</td>
+</tr>
+<tr>
+<td>4 round 0: name factors from genes</td>
+<td><strong>you</strong>, then the tool</td>
+<td>build the packets, write your proposals, merge them, record round 0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Inputs.</strong> Both checks of the reference files must pass. Read the untestable terms (no positive marker on the
+panel) to the user: they are never a hit, which is "not measured", not "tested and absent". Write neither file
+yourself unless the user asks you to draft one; a draft is theirs to correct before it is used.</p>
+<h2 id="from-a-deployed-dataset-no-fit">From a deployed Dataset, no fit<a class="headerlink" href="#from-a-deployed-dataset-no-fit" title="Permanent link">&para;</a></h2>
+<p>A short route for a public Dataset, when the user wants names for its regions and has no fits of their own.</p>
+<ol>
+<li>Make a quick partition of the Dataset (skill <a href="../tissue-domains/"><code>tissue-domains</code></a>, quick route). The user gives the size floor. Its
+   classes are the regions; its domains can be a second layer.</li>
+<li>Build the inputs from the partition and a model the user chooses: the annotation view of these regions, the
+   factor make-up of each region, each region's genes, the evidence packets and a names table.</li>
+<li>Read the region packets and write one proposal per region, as in the naming pass below. Merge them.</li>
+<li>Write the names table and the map with the names in its legend. Look at the map, then show both to the user.</li>
+</ol>
+<p>The later steps run on this view as they are: the hits of a marker reference, the anatomy gate with the check of
+expected neighbours (the user gives both reference files), the review page, the status of every name, rounds, the
+stop rule, a release, combine, and region outlines as ROI files.</p>
+<p>Say these limits to the user:</p>
+<ul>
+<li>The regions are areas where one factor leads, grouped by similarity. They are not tested over repeated fits, and
+  a structure under the size floor is in no region.</li>
+<li>By default a region's genes are worked out from its factor make-up and the factors' published gene tables. They
+  say the make-up again in genes; they are not a second line of evidence, and for a small region they can differ
+  from what is measured there. The molecules inside the outlines can be counted instead when the user asks; that
+  is measured, and slower. Offer it before a small region's name is relied on.</li>
+<li>No home check was run, so every light is grey: not measured. Fine domains, sub-factorize and the suggestion of
+  model sizes need local fits and are not part of this route.</li>
+<li>The factor names at the start are the Dataset's own. When an AI wrote them they are drafts that cite no gene, so
+  they are provisional; round 0 can be done from the factor packets instead.</li>
+<li>The whole frame is one Tissue section, number 0.</li>
+<li>Every name is a draft. The scripts never mark a name approved; approval is the user's word.</li>
+</ul>
+<h2 id="phase-2-the-loop-round-i-1-2">Phase 2: the loop (round i = 1, 2, ...)<a class="headerlink" href="#phase-2-the-loop-round-i-1-2" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Who</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 tag fine domains, propose region labels</td>
+<td><strong>you</strong>, then the tool</td>
+<td>packets for regions and domains only; your proposals; merge</td>
+</tr>
+<tr>
+<td>6 anatomy gate</td>
+<td>tool</td>
+<td>a dry run first; then the run; the check of expected neighbours when the user wants it</td>
+</tr>
+<tr>
+<td>7 review</td>
+<td>the user</td>
+<td>the local review page; the user's notes are merged as a pass of their own</td>
+</tr>
+<tr>
+<td>8 home and abroad</td>
+<td>tool</td>
+<td>the lights per program, from the home check of the region run</td>
+</tr>
+<tr>
+<td>9 (re)name factors</td>
+<td><strong>you</strong>, then the tool</td>
+<td>packets for factors only, built <strong>after</strong> the gate: each factor lists the regions holding it, with their gated labels; your proposals; merge</td>
+</tr>
+<tr>
+<td>10 combine or sub-factorize</td>
+<td><strong>the user decides</strong>, tool runs</td>
+<td>a dry run first; dependent labels become stale and are tagged again next round</td>
+</tr>
+<tr>
+<td>11 status</td>
+<td>tool</td>
+<td>every name as supported or provisional with reasons, its light, and the proposed change of the marker reference</td>
+</tr>
+<tr>
+<td>12 stop?</td>
+<td>tool</td>
+<td>record the round, then ask the stop rule</td>
+</tr>
+<tr>
+<td>13 release</td>
+<td>tool, on the user's go</td>
+<td>a versioned folder</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Passes and rounds</strong> are two counters. Every write into the labels file carries a pass number; use a new, higher
+one for every write, because the gate counts distinct passes to decide that a term keeps failing. A round is
+recorded once per turn of the loop, numbered 0, 1, 2, ... with no gap. The commands page has a ledger that works.</p>
+<p><strong>The anatomy gate.</strong> Report every <code>CONTRADICTED</code> and <code>WARN</code> line. A <code>RECOMMEND revisit lambda / K</code> line goes to
+the user as a question; revisiting means new regions, so the old labels file is moved aside as a record and the
+loop starts again at round 0, with the old names as evidence for you, not as merged labels.</p>
+<p><strong>Sub-factorize.</strong> Propose it when a program's home and abroad read as two things (a name that cannot cover both
+without becoming vague). Show the dry run (how many hexagons, which labels depend on it) and let the user choose
+the programs, the child model size and the seeds. Combine is the user's call too: it puts one parent label over
+several programs.</p>
+<h2 id="the-naming-pass-steps-4-5-9-evidence-packets-in-labels-out">The naming pass (steps 4, 5, 9): evidence packets in, labels out<a class="headerlink" href="#the-naming-pass-steps-4-5-9-evidence-packets-in-labels-out" title="Permanent link">&para;</a></h2>
+<p>You are the annotator, or you hand the packets to one. Per pass:</p>
+<ol>
+<li>Read the packets file whole. Name only the kinds it holds. Do not open an existing table of names first: you
+   would copy it. Skip items marked <code>technical</code>, or name them <code>unknown</code>.</li>
+<li>For each item start from its genes (<code>top</code>, <code>specific</code>, a region's own genes) and its marker reference hits
+   (<code>term</code>, <code>score</code>, <code>genes</code>, <code>neg_genes</code>, <code>in_window</code>, <code>location</code>). From round 1 read also: for a factor or
+   program the regions holding it with their current labels, and its home and abroad rows with their lights; for
+   a region its factor mix with the current names and its fine domains; for a domain its program and region; for
+   both the terms the gate already rejected (<code>rejected</code>).</li>
+<li>Consult sources as needed: the literature, curated databases, the web, model knowledge. They inform the name;
+   they never add a gene to the citation. Record what you used in <code>sources</code>.</li>
+<li>Write one proposal per item you name: <code>label</code>, <code>genes</code> (from <code>evidence_genes</code> only, at least one distinguishing
+   gene when you can), <code>term</code> (the reference term, when the label is free text, an interface or a synonym the
+   reference lacks), <code>confidence</code>, <code>note</code>, <code>sources</code>. <code>unknown</code> is a good answer when the evidence does not
+   decide. A program name covers its home and its abroad; a region name may be a tissue, an interface between
+   two, or <code>unknown</code>.</li>
+<li>Save <code>{"name", "build", "round", "proposals": {...}}</code> with the packets' name, build and round, merge it, and
+   read the count of provisional names (no cited gene) back to the user.</li>
+</ol>
+<p>An independent naming pass (an annotator who saw none of the earlier passes) is merged as an independent check: it
+is kept beside the label and never changes it.</p>
+<h2 id="the-review-page-and-cartoscope">The review page and CartoScope<a class="headerlink" href="#the-review-page-and-cartoscope" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>The review page</strong> is a local page served on this machine only: regions by label, each item's evidence, label
+  history and independent checks, the home lights beside each program, a compare mode between region layers and
+  an alluvial across them. Overlap between two layers is not correctness. Labels the user types on the page are
+  saved as notes; merge them as a pass of their own. A label set after the gate is not gated until the next
+  round. Look at the page, or a screenshot of it, before you report on it.</li>
+<li><strong>CartoScope.</strong> A region's outline can be written as an ROI file and shown on the Dataset itself: a Bookmark
+  file first (skill <a href="../cartoscope-bookmark/"><code>cartoscope-bookmark</code></a>); an upload into a live session only when the user asks (skill
+  <a href="../cartoscope-roi-geojson/"><code>cartoscope-roi-geojson</code></a>); an online bookmark only when the user asks for a link, approved on its own, always
+  Unlisted. Nothing is uploaded by the loop itself.</li>
+</ul>
+<h2 id="stop-rule-and-release">Stop rule and release<a class="headerlink" href="#stop-rule-and-release" title="Permanent link">&para;</a></h2>
+<p>Stop when no label changed between the last two rounds and nothing is stale, or when the round number reaches the
+user's budget. The stop command names which, or why the loop continues (changed labels, stale items after a
+combine or sub-factorize, a first round, a changed build). Release only when the user says so. A release is a
+local folder: the region labels, the labels with their history, the status of every factor name, the proposed
+change of the marker reference, the unresolved items and the provenance. A release while the rule says continue
+needs the open-release option, which is recorded, and the user's explicit go. Draft names stay draft in a release.</p>
+<h2 id="report-each-round">Report each round<a class="headerlink" href="#report-each-round" title="Permanent link">&para;</a></h2>
+<p>State: the pass numbers used; items proposed, merged and left provisional per kind; the gate's counts
+(contradicted, not contradicted, unresolved, warnings) and any <code>RECOMMEND</code> line; programs per light (green, amber,
+red, grey); factor names supported and provisional; any combine or sub-factorize and what went stale; the stop
+decision and its reason; the path of the review page. For the setup: the models the user chose and why, and the
+two reference files with their sha256 (from the packets or the gate report). At a release: the version and the
+unresolved count by reason. Call every name you quote draft, supported or provisional, never confirmed, and take
+numbers from the files, not from memory.</p>
+<h2 id="ask-the-user-when">Ask the user when<a class="headerlink" href="#ask-the-user-when" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The marker reference, the anatomy reference or the round budget is missing.</li>
+<li>A model size, a smoothing or a tolerance has to be chosen.</li>
+<li>The gate prints <code>RECOMMEND revisit lambda / K</code>, or a program's home and abroad read as two things.</li>
+<li>Two programs should be read as one (combine), or a release is wanted while the rule says continue.</li>
+<li>Any name should become approved.</li>
+</ul>
+<h2 id="what-this-does-not-establish">What this does not establish<a class="headerlink" href="#what-this-does-not-establish" title="Permanent link">&para;</a></h2>
+<ul>
+<li>That a named region is that tissue. The gate only removes labels the anatomy reference rules out.</li>
+<li>That a supported name is right: it cites genes the factor distinguishes by, nothing more.</li>
+<li>That a green light makes a name true: the light is about place, the status about the name.</li>
+<li>That the loop converged to the best names.</li>
+</ul>
+</details>
+<hr />
+<p>The skill's folder on GitHub: <a href="https://github.com/seqscope/cartoagent-lite/tree/main/skills/spatial-annotation"><code>skills/spatial-annotation/</code></a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+        
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../section-identification/" class="md-footer__link md-footer__link--prev" aria-label="Previous: section-identification">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                section-identification
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../spatial-maps/" class="md-footer__link md-footer__link--next" aria-label="Next: spatial-maps">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                spatial-maps
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/seqscope/cartoagent-lite" target="_blank" rel="noopener" title="cartoagent-lite, the plugin, on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

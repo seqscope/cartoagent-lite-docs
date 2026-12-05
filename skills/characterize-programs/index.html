@@ -1,0 +1,2962 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Analyse the spatial-omics Datasets of CartoStore by asking a coding agent, in your browser (Claude Code on the web, ChatGPT) or in a terminal">
+      
+      
+      
+        <link rel="canonical" href="https://seqscope.github.io/cartoagent-lite-docs/skills/characterize-programs/">
+      
+      
+        <link rel="prev" href="../catalog-survey/">
+      
+      
+        <link rel="next" href="../compare-annotations/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>characterize-programs - cartoagent-lite</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/guide.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#characterize-programs" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="cartoagent-lite" class="md-header__button md-logo" aria-label="cartoagent-lite" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            cartoagent-lite
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              characterize-programs
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/seqscope/cartoagent-lite-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    seqscope/cartoagent-lite-docs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../start/claude-code-web/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Get started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ask/how-to-ask/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  How to ask
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../examples/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Skills
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../help/troubleshooting/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Help
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/glossary/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="cartoagent-lite" class="md-nav__button md-logo" aria-label="cartoagent-lite" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    cartoagent-lite
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/seqscope/cartoagent-lite-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    seqscope/cartoagent-lite-docs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/claude-code-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    On the web: Claude Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/chatgpt-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    On the web: ChatGPT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/first-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/claude-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    In a terminal: Claude Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/chatgpt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    In a terminal: Codex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/other-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Other agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to ask
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    How to ask
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ask/how-to-ask/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to write a request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ask/rules-and-defaults/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your request comes first
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ask/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What you get back
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/map-genes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A map of genes and factors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/marker-genes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Marker genes as a dot plot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/regions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Find structures and compare regions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/compare-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Do two models agree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cross-platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The same regions on several technologies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/catalog-benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A whole-catalog benchmark
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skills
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Skills
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annotate-factors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    annotate-factors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../boundary-spread/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    boundary-spread
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cartoscope-annotate-roi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cartoscope-annotate-roi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cartoscope-bookmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cartoscope-bookmark
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cartoscope-burst-draw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cartoscope-burst-draw
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cartoscope-roi-geojson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cartoscope-roi-geojson
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cartoscope-xr-segmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cartoscope-xr-segmentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalog-survey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    catalog-survey
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    characterize-programs
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    characterize-programs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-can-be-done" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What can be done
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0-read-the-label-by-the-kind-of-its-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0 · Read the label by the kind of its model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-from-a-named-biology-to-labels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1 · From a named biology to labels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-genes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2 · Genes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-where-and-in-which-cells" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3 · Where, and in which cells
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-where-the-signal-lives-hosts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4 · Where the signal lives (hosts)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-does-it-sit-next-to-another-label-neighbours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5 · Does it sit next to another label? (neighbours)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5 · Does it sit next to another label? (neighbours)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-lies-around-a-factor-and-how-far-apart-two-factors-are" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What lies around a factor, and how far apart two factors are
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-genes-are-found-near-a-gene" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which genes are found near a gene
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-cell-type-or-program-the-shared-core-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · Cell type or program? The shared-core test
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-report-and-ask" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7 · Report and ask
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ask-the-user-when" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ask the user when
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pitfalls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pitfalls
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compare-annotations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    compare-annotations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compare-conditions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    compare-conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compare-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    compare-models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cross-platform-benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cross-platform-benchmark
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../define-regions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    define-regions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../find-datasets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    find-datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gradient-profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gradient-profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../marker-dotplot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    marker-dotplot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../present-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    present-results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../section-identification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    section-identification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spatial-annotation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    spatial-annotation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spatial-maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    spatial-maps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tissue-domains/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tissue-domains
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../visium-hd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    visium-hd
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Help
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Help
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../help/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    When something goes wrong
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../help/common-questions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Common questions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Words
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/for-developers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For developers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-can-be-done" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What can be done
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0-read-the-label-by-the-kind-of-its-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0 · Read the label by the kind of its model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-from-a-named-biology-to-labels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1 · From a named biology to labels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-genes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2 · Genes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-where-and-in-which-cells" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3 · Where, and in which cells
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-where-the-signal-lives-hosts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4 · Where the signal lives (hosts)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-does-it-sit-next-to-another-label-neighbours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5 · Does it sit next to another label? (neighbours)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5 · Does it sit next to another label? (neighbours)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-lies-around-a-factor-and-how-far-apart-two-factors-are" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What lies around a factor, and how far apart two factors are
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-genes-are-found-near-a-gene" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which genes are found near a gene
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-cell-type-or-program-the-shared-core-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · Cell type or program? The shared-core test
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-report-and-ask" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7 · Report and ask
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ask-the-user-when" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ask the user when
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pitfalls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pitfalls
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+  
+    <a href="https://github.com/seqscope/cartoagent-lite/edit/main/skills/characterize-programs/SKILL.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="characterize-programs">Characterize programs<a class="headerlink" href="#characterize-programs" title="Permanent link">&para;</a></h1>
+<p>Skill <code>characterize-programs</code>. Works out what one or a few factors or clusters are: size, marker genes, where they lie, what they sit next to, and a draft name.</p>
+<p><strong>Where it runs.</strong> Anywhere that can read <a href="../../reference/glossary/#cartostore">CartoStore</a> over the internet: your own computer, a server or a cloud session.</p>
+<div class="admonition example">
+<p class="admonition-title">Ask for it like this</p>
+<p>"What is factor 27 of the model t12-f48: which genes mark it, where does it lie, and what does it sit next to?"</p>
+<p>This shows the wording; it is not a tested prompt. In your own request, say "Use cartoagent-lite" and name the Dataset by its full address: <a href="../../ask/how-to-ask/">How to write a request</a>.</p>
+</div>
+<p>You do not need the rest of this page to use the skill. It is the skill's own text, written for the agent that does the work: it names scripts, options and files of cartoagent-lite. It is folded; open it if you want to see what the agent is told.</p>
+<details class="note">
+<summary>The skill's text, as the agent reads it</summary>
+<p>Work out what one or a few labels of a layer are, or which label carries a biology the user names. A label is a
+factor of a pixel model (a transcriptional program), a cluster of segmented cells, or a label brought from
+elsewhere. The evidence is, in this order: the label's marker genes, its size, where it lies, which cells carry it,
+what it sits next to. The result is a description with a DRAFT name.</p>
+<p><strong>Commands.</strong> If <code>reference/cartoagent.md</code> is in this folder, follow it. Otherwise follow <a href="https://github.com/seqscope/cartoagent-lite/blob/main/skills/characterize-programs/reference/lite.md"><code>reference/lite.md</code></a>.
+Each step below names what to do; the commands page gives the command for it.</p>
+<p><strong>Where it runs.</strong> Anywhere that can read the Dataset over https. The genes, the size of each label, the factors
+that carry a gene and the hosts of a factor come from small tables and the hexagon file the Dataset publishes: no
+punkst. Maps, the composition and crosstab of regions and the neighbours read the molecules inside regions with
+punkst: a region of a few hundred micrometres takes seconds to a minute. Whole Samples are not read by the scripts,
+with one exception: what lies around a factor and the distance between two factors are measured by punkst itself,
+on a whole Sample in seconds to a minute.</p>
+<p>A label means something only inside one model of one Dataset: label 7 of one model has nothing to do with label 7
+of a model with another number of factors. The names a Dataset publishes are often written by an AI, one label at a
+time, and are often wrong. Read the genes, and call every name a DRAFT until the user approves it.</p>
+<h2 id="what-can-be-done">What can be done<a class="headerlink" href="#what-can-be-done" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>No install (the scripts)</th>
+<th>The installed command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>every label of a model with its size and top marker genes, from the published tables</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>the marker genes of chosen labels, with the share of each gene the label holds</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>whether a gene is on the panel; which labels carry a gene's counts</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>one label against all others as a marker dot plot, for the whole Sample or inside regions (skill <a href="../marker-dotplot/"><code>marker-dotplot</code></a>)</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>a map of the label in a region (skill <a href="../spatial-maps/"><code>spatial-maps</code></a>); its share of regions (skill <a href="../compare-conditions/"><code>compare-conditions</code></a>)</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>which cell clusters carry it in regions, or how another model splits it (skill <a href="../compare-annotations/"><code>compare-annotations</code></a>)</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>hosts: which factors lead the hexagons that hold a factor's signal</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>neighbours: do two labels sit next to each other, region by region, with soft and hard labels, disk and ring, calls for one label and a plain figure of all labels</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>what lies within given distances of a factor's patches, and how far apart the outlines of two factors are, on a whole Sample or a region (measured by punkst)</td>
+<td>yes</td>
+<td>yes, with the same script</td>
+</tr>
+<tr>
+<td>which genes are found near a gene more often than expected, within a few radii, in a region (the pairs are counted by punkst)</td>
+<td>yes</td>
+<td>yes, with the same script</td>
+</tr>
+<tr>
+<td>the map, composition or crosstab of a whole Sample</td>
+<td>not yet</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>a label against its most similar labels; stand-in markers for a gene the panel lacks</td>
+<td>not yet</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>the grid figure of the calls, and the other forms of the neighbours figure</td>
+<td>not yet</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>the vetting row of a factor, a reference cell type, per-Sample scope in a Multi-sample dataset</td>
+<td>not yet</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>approving a name and keeping it in a Names table</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>When the user asks for a "not yet" row and only the scripts are there, say so in one sentence and offer what the
+scripts do. Do not compute a missing part with code of your own.</p>
+<h2 id="0-read-the-label-by-the-kind-of-its-model">0 · Read the label by the kind of its model<a class="headerlink" href="#0-read-the-label-by-the-kind-of-its-model" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Kind of model</th>
+<th>Read its labels as</th>
+<th>Typical trap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>factors of a pixel model</td>
+<td>transcriptional programs: a cell type, a state, a subcellular or niche program</td>
+<td>one factor holding two neighbouring compartments; a name for a cell type the panel cannot confirm</td>
+</tr>
+<tr>
+<td>clusters of segmented cells (or of square bins)</td>
+<td>cell types; mixed clusters are common</td>
+<td>a cluster that inherits a neighbour's transcripts through the cell outlines</td>
+</tr>
+<tr>
+<td>labels from elsewhere</td>
+<td>cell types or programs, depending on the source</td>
+<td>ask the user what the source is</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-from-a-named-biology-to-labels">1 · From a named biology to labels<a class="headerlink" href="#1-from-a-named-biology-to-labels" title="Permanent link">&para;</a></h2>
+<ol>
+<li>List every label with its top genes and size. Choose the candidates by genes, never by name.</li>
+<li>Check which canonical markers are on the panel. A marker that is not measured cannot support a name.</li>
+<li>For a few marker genes, see which labels carry their counts.</li>
+<li><strong>Two or more candidates, or none clearly:</strong> show them with genes and size, and ask which to use.</li>
+</ol>
+<h2 id="2-genes">2 · Genes<a class="headerlink" href="#2-genes" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Read past the top five. A canonical marker at rank 12 matters when the label holds most of that gene (the share
+  of the gene's counts the label holds).</li>
+<li>The published marker table comes from the fit on the whole data. A region can differ: draw the dot plot inside
+  two or three regions (skill <a href="../marker-dotplot/"><code>marker-dotplot</code></a>), with the label against all others in its layer.</li>
+<li>Ranking by fold change instead of p-value helps rare labels, whose p-values are weak.</li>
+<li>A label below about 0.5% of the Sample is often noise or a mix: describe it by genes and mark it "unclear". A
+  label with no marker row is "empty".</li>
+</ul>
+<h2 id="3-where-and-in-which-cells">3 · Where, and in which cells<a class="headerlink" href="#3-where-and-in-which-cells" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Draw the label alone on a map of a region (skill <a href="../spatial-maps/"><code>spatial-maps</code></a>). Is it compact (a structure), a lining or an
+  edge, diffuse, scattered? Look at every image.</li>
+<li>"Is the label specific to structure X?": compare its share inside all X regions with its share of the Sample
+  (skill <a href="../compare-conditions/"><code>compare-conditions</code></a>; skill <a href="../define-regions/"><code>define-regions</code></a> finds the regions). Tight outlines leave out capsules and
+  borders: repeat with a wider region.</li>
+<li>Which cell clusters carry it: the crosstab of the cell clusters against the model in regions (skill
+  <a href="../compare-annotations/"><code>compare-annotations</code></a>). Read the share of the label per cluster (<code>frac_of_b</code> when the model is layer B). Several
+  clusters = a shared program (a state, a niche). When the top cluster itself splits over several programs
+  (<code>frac_of_a</code>), its name does not transfer to the label. Quote <code>both_coverage</code> with every crosstab.</li>
+<li>How another model splits or merges it: the crosstab of the two models in the same regions; all matches by genes
+  are in skill <a href="../compare-models/"><code>compare-models</code></a>.</li>
+<li>One region is an anecdote: check the same label in two or three structures. Shared top genes = one program.</li>
+</ul>
+<h2 id="4-where-the-signal-lives-hosts">4 · Where the signal lives (hosts)<a class="headerlink" href="#4-where-the-signal-lives-hosts" title="Permanent link">&para;</a></h2>
+<p>A hot spot shows a factor's peak; hosts show where most of it is. For factor K, each hexagon's lead factor is taken
+with K left out, and K's signal is added up by that lead. Per lead the table gives <code>fraction</code> (the share of K's
+signal on hexagons that lead leads), <code>hex_fraction</code> (how common that lead is) and <code>enrichment</code> (their ratio; 1 = no
+more than the lead's own frequency). With named groups of factors it also gives K's mean level in the hexagons each
+group leads. Hexagons hold neighbouring cells: say co-location, never "the same cells". No number here is a test.</p>
+<h2 id="5-does-it-sit-next-to-another-label-neighbours">5 · Does it sit next to another label? (neighbours)<a class="headerlink" href="#5-does-it-sit-next-to-another-label-neighbours" title="Permanent link">&para;</a></h2>
+<p>For "do A and B sit next to each other", "do they co-localize", "what is in the neighbourhood of K". Pairs of
+labels in <strong>different</strong> 2 µm pixels within a distance are counted, region by region, against a null fitted inside
+windows; the same pixel is never counted. The pairs table gives, per region, pair and distance: <code>fold</code> (pairs seen
+over pairs expected), a 95% interval from resampling the windows, the windows used and whether the row is
+<code>supported</code>. The distances are disks (within 7, 15, 30 µm) and the rings between them.</p>
+<ul>
+<li><strong>The null.</strong> Each label keeps its own number of neighbours, and its own clumping is left out. Keep every label
+  apart: merging the others into one label is another null and changes the expected counts.</li>
+<li><strong>Soft labels share probability between labels</strong>, so part of a disk signal can be the decoder mixing two labels,
+  not two programs side by side. The ring (no pixel pair in common with the disk) and the run with hard labels
+  answer that: quote both with every claim, and do not call a pair the hard run contradicts.</li>
+<li><strong>Choose the regions by a rule that does not use partner B</strong>: by the focus label alone, by anatomy or by a third
+  label. Regions picked where A and B are both present make the result true by construction. Say the rule.</li>
+<li>A region too small for 8 windows gives estimates only: say how many regions were testable.</li>
+<li>A fold is relative to the label's other neighbours: below 1 means "less than its share", not repulsion.</li>
+<li><strong>Calls for one label</strong>: clear, testable, estimate only, not estimated. Replicated = clear in at least two
+  thirds of at least three testable regions, and clear in the opposite direction in none.</li>
+<li><strong>The figure of all labels</strong> is one dot plot with the same labels on rows and columns. Dot size = the share of
+  the row label's neighbours that are the column label (so A next to B and B next to A differ). Dot colour = log2
+  fold of the pair, the same both ways. The diagonal is a label next to itself, measured against another null: it
+  says how much the label clumps and is not comparable with the other cells. A big pale dot is a common neighbour
+  that is there because it is common; a small dark red dot is a rare neighbour that is there more often than
+  chance. The figure holds no caption: give the text of its caption file with it.</li>
+<li>Before you claim a neighbourhood from the figure, compare the disk with the ring and soft with hard labels, then
+  read the calls for that label. Show a map of the two labels in one region next to it (skill <a href="../spatial-maps/"><code>spatial-maps</code></a>).</li>
+<li>The gates and the call rules were chosen in earlier analyses; the settings file states the values used.</li>
+</ul>
+<h3 id="what-lies-around-a-factor-and-how-far-apart-two-factors-are">What lies around a factor, and how far apart two factors are<a class="headerlink" href="#what-lies-around-a-factor-and-how-far-apart-two-factors-are" title="Permanent link">&para;</a></h3>
+<p>For "what lies within 20 µm of this factor", "what surrounds its patches", "how far is A from B". punkst measures
+this itself, on a whole Sample, a box or ROIs. The neighbours above are a test inside regions; this is a
+description of the whole area, with no null.</p>
+<ul>
+<li>punkst lays the molecules on a raster of small square pixels. Each pixel takes its most probable factor, so the
+  factors do not overlap; a pixel with no molecule has no factor.</li>
+<li><strong>Shell.</strong> The outline of every patch of the focal factor is found. The shell of a radius is every pixel within
+  that distance of an outline. Per other factor and radius the table gives its share of the shell, its share of
+  all pixels, and their ratio: above 1 means more of it near the focal factor than elsewhere. Give the radii in
+  micrometres; they are rounded to whole pixels, and the table says which lengths were used.</li>
+<li><strong>Distance between outlines.</strong> For two factors, each outline pixel of one is counted by the distance to the
+  nearest outline pixel of the other, in both directions. An outline pixel with no partner within the longest
+  distance is not counted, so the shares are of the pixels counted, not of the whole outline.</li>
+<li>The figure of a focal factor shows, for the largest other factors, one bar per radius and a tick at the factor's
+  share of all pixels. The figure of a pair shows the two histograms. Neither holds a caption: give the text of
+  the caption file with it.</li>
+<li>A common factor fills every shell: read the ratio, not the share alone. A ratio that falls as the radius grows
+  says the factor sits right at the focal factor's edge.</li>
+<li>A factor scattered as single pixels has many tiny patches, and each has an outline. Say the pixel size and the
+  radii with every number; the smallest patch that counts can be raised.</li>
+<li>Before you claim that two labels sit together, run the neighbours test in regions as well, and show a map.</li>
+<li>Do not measure which factors lie near which with code of your own: punkst's measurement is the one to use.</li>
+</ul>
+<h3 id="which-genes-are-found-near-a-gene">Which genes are found near a gene<a class="headerlink" href="#which-genes-are-found-near-a-gene" title="Permanent link">&para;</a></h3>
+<p>For "what is near gene G", "which genes sit with G", "is gene A found next to gene B". punkst counts pairs of
+molecules in a region; the script adds what would be expected and the ratio.</p>
+<ul>
+<li><strong>What a pair is.</strong> Two molecules of the region, taken in order: one of the focal gene and one of a partner
+  gene, at most the radius apart (the radius itself counts). A molecule is never paired with itself. punkst counts
+  pairs inside square windows only; the grid starts at the corner of the region's box, so a region no wider than
+  one window loses no pair. In a wider region the pairs that cross a window edge are not counted, in the observed
+  and in the expected counts alike.</li>
+<li><strong>Expected.</strong> The molecules found around the focal gene are taken as a random draw from all molecules of the
+  region: each gene gets its share of the region. <code>fold</code> = observed pairs / expected pairs. Above 1: the partner
+  is found near the focal gene more often than its share of the region.</li>
+<li><strong>Radii.</strong> Give a few (the default is 5, 10 and 20 µm: within a cell, the next cell, a small neighbourhood). A
+  radius holds every pair up to it. A fold that is high at the smallest radius and falls quickly says "the same
+  cells"; one that stays says "the same neighbourhood".</li>
+<li><strong>No test is run</strong>, and none is to be added: molecules of one cell lie together, so a p-value from pair counts
+  would be far too small. Read the fold with its two counts. Partners with few pairs or few molecules are left out
+  of the figure by two thresholds; say their values.</li>
+<li>A high fold says the two genes lie in the same or in neighbouring cells of this region. It does not say why, and
+  one region is an anecdote: run a second region before you generalize.</li>
+<li>The figure of a focal gene has one panel per radius with the partners of highest fold and their counts. It holds
+  no caption: give the text of its caption file with it.</li>
+</ul>
+<p><strong>Which script answers which question.</strong> Neighbours (above): do two <em>labels</em> sit next to each other, tested
+against a null, region by region. Around a factor: what lies around the patches of a <em>factor</em>, a description by
+punkst. Genes near a gene: which <em>genes</em> are found near a gene, a description from punkst's pair counts. Use the
+one that fits the question, never one in place of another, and never a count of your own.</p>
+<h2 id="6-cell-type-or-program-the-shared-core-test">6 · Cell type or program? The shared-core test<a class="headerlink" href="#6-cell-type-or-program-the-shared-core-test" title="Permanent link">&para;</a></h2>
+<p>Decide the kind of name from the <strong>genes the label keeps in every context where it appears</strong> (its shared core: the
+top genes common to its published markers and its markers in two or three structures), never from how widely it
+spreads and never from its size.</p>
+<table>
+<thead>
+<tr>
+<th>Shared core</th>
+<th>Name it as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a lineage marker set that only one cell type expresses (canonical, on the panel)</td>
+<td>a cell type</td>
+</tr>
+<tr>
+<td>a function any lineage can run (a stress, signalling, metabolic, proliferation or secretion module)</td>
+<td>a program ("GENE1+ GENE2+ program", or a functional name)</td>
+</tr>
+<tr>
+<td>only ambient or background genes, or a single gene</td>
+<td>no name: genes only, marked "unclear"; it is not a program either</td>
+</tr>
+</tbody>
+</table>
+<p>The one-line test: <strong>could a different lineage run this?</strong> If yes, it is a program, even when the published name is
+a cell type and the label sits mostly in that cell type's territory.</p>
+<p><strong>The asymmetry of error.</strong> A program name that turns out to be a cell type is mild imprecision; a cell-type name
+on what is really a cross-lineage program hides biology. Under real uncertainty prefer the program name and say
+why. This does not apply to the third row.</p>
+<p>Rules for the draft name:</p>
+<ol>
+<li><strong>Cell-type name</strong> ("B cell"): only when the top genes are canonical for that type, the markers are on the
+   panel, and the crosstab against a layer of cell clusters agrees.</li>
+<li><strong>Type plus genes</strong> ("Macrophage (CD163+ LYVE1+)"): a subtype supported by specific genes.</li>
+<li><strong>Genes only</strong> ("GENE1+ GENE2+"): mixed evidence, a program spread over several cell types, or one seen in
+   several contexts. Add "(X-like)" when location and cell mix suggest a type the panel cannot confirm.</li>
+<li><strong>Two biologies in one label</strong>: name both and add a note.</li>
+<li><strong>Published name</strong>: keep it only when the genes support it. Flag every such name the genes contradict.</li>
+</ol>
+<h2 id="7-report-and-ask">7 · Report and ask<a class="headerlink" href="#7-report-and-ask" title="Permanent link">&para;</a></h2>
+<p>Per label: the top genes with their source (published, or which region) and the markers the panel lacks; its size;
+where it lies (the map, its share inside the structures against the whole Sample); which clusters carry it (with
+the coverage); how other models split it; its hosts and neighbours when measured (soft and hard, disk and ring);
+what lies around it when measured (the pixel size and the radii);
+the shared-core call with the genes it rests on; the DRAFT name with your confidence; questions for the user. Keep
+every hedge and every negative call as found: a label read as noise or "unclear" stays so in the summary. Quote
+every number from a table.</p>
+<h2 id="ask-the-user-when">Ask the user when<a class="headerlink" href="#ask-the-user-when" title="Permanent link">&para;</a></h2>
+<ul>
+<li>several labels qualify for a named biology, or none does;</li>
+<li>a name would change: every DRAFT is approved or renamed by the user, never by you;</li>
+<li>the source of labels brought from elsewhere is unknown;</li>
+<li>the regions for the neighbours are to be chosen;</li>
+<li>bounds of a zone or structure that you read off a map go into a figure.</li>
+</ul>
+<h2 id="pitfalls">Pitfalls<a class="headerlink" href="#pitfalls" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Legends and tables show the published name. Until names are approved, write "AI-generated name (DRAFT)" in
+  captions, or show the labels by number.</li>
+<li>Detected circles can sit off-centre on irregular structures: look at the map before reading "share inside X".</li>
+<li>Lead with effect sizes (shares, folds, <code>log2oe</code>): with this many molecules every p-value is tiny.</li>
+<li>A program whose top genes look like ambient RNA needs a check against the Dataset's own background, not
+  against a gene list from another tissue.</li>
+</ul>
+<p>To name every label of a layer at once, or to vet a layer's names, use the skill <a href="../annotate-factors/"><code>annotate-factors</code></a>; for the dot
+plot, the skill <a href="../marker-dotplot/"><code>marker-dotplot</code></a>; for maps, the skill <a href="../spatial-maps/"><code>spatial-maps</code></a>; for regions, the skill <a href="../define-regions/"><code>define-regions</code></a>; for
+the composition of regions, the skill <a href="../compare-conditions/"><code>compare-conditions</code></a>; for crosstabs, the skill <a href="../compare-annotations/"><code>compare-annotations</code></a>; to find
+the Dataset, its models and its panel, the skill <a href="../find-datasets/"><code>find-datasets</code></a>.</p>
+</details>
+<hr />
+<p>The skill's folder on GitHub: <a href="https://github.com/seqscope/cartoagent-lite/tree/main/skills/characterize-programs"><code>skills/characterize-programs/</code></a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+        
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../catalog-survey/" class="md-footer__link md-footer__link--prev" aria-label="Previous: catalog-survey">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                catalog-survey
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../compare-annotations/" class="md-footer__link md-footer__link--next" aria-label="Next: compare-annotations">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                compare-annotations
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/seqscope/cartoagent-lite" target="_blank" rel="noopener" title="cartoagent-lite, the plugin, on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

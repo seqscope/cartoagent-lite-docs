@@ -1,0 +1,2985 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Analyse the spatial-omics Datasets of CartoStore by asking a coding agent, in your browser (Claude Code on the web, ChatGPT) or in a terminal">
+      
+      
+      
+        <link rel="canonical" href="https://seqscope.github.io/cartoagent-lite-docs/skills/cross-platform-benchmark/">
+      
+      
+        <link rel="prev" href="../compare-models/">
+      
+      
+        <link rel="next" href="../define-regions/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>cross-platform-benchmark - cartoagent-lite</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/guide.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-same-regions-on-every-technology" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="cartoagent-lite" class="md-header__button md-logo" aria-label="cartoagent-lite" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            cartoagent-lite
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              cross-platform-benchmark
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/seqscope/cartoagent-lite-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    seqscope/cartoagent-lite-docs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../start/claude-code-web/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Get started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ask/how-to-ask/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  How to ask
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../examples/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Skills
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../help/troubleshooting/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Help
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/glossary/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="cartoagent-lite" class="md-nav__button md-logo" aria-label="cartoagent-lite" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    cartoagent-lite
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/seqscope/cartoagent-lite-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    seqscope/cartoagent-lite-docs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/claude-code-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    On the web: Claude Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/chatgpt-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    On the web: ChatGPT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/first-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/claude-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    In a terminal: Claude Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/chatgpt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    In a terminal: Codex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/other-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Other agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to ask
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    How to ask
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ask/how-to-ask/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to write a request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ask/rules-and-defaults/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your request comes first
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ask/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What you get back
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/map-genes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A map of genes and factors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/marker-genes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Marker genes as a dot plot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/regions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Find structures and compare regions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/compare-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Do two models agree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cross-platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The same regions on several technologies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/catalog-benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A whole-catalog benchmark
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skills
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Skills
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annotate-factors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    annotate-factors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../boundary-spread/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    boundary-spread
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cartoscope-annotate-roi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cartoscope-annotate-roi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cartoscope-bookmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cartoscope-bookmark
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cartoscope-burst-draw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cartoscope-burst-draw
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cartoscope-roi-geojson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cartoscope-roi-geojson
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cartoscope-xr-segmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cartoscope-xr-segmentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalog-survey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    catalog-survey
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../characterize-programs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    characterize-programs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compare-annotations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    compare-annotations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compare-conditions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    compare-conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compare-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    compare-models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cross-platform-benchmark
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cross-platform-benchmark
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-start-say-which-defaults-you-apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you start: say which defaults you apply
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-makes-the-comparison-sound-always" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What makes the comparison sound (always)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#defaults-when-the-user-did-not-say" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Defaults, when the user did not say
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-to-do-with-a-specific-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to do with a specific request
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-regions-and-the-candidate-genes-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1 · The regions and the candidate genes, first
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-datasets-one-per-technology-among-all-whose-section-holds-the-regions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2 · The Datasets: one per technology, among all whose section holds the regions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-which-genes-each-dataset-has-the-gene-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3 · Which genes each Dataset has: the gene table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-one-field-per-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4 · One field per Dataset
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-dots-and-colours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5 · Dots and colours
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-draw-look-and-check-every-panel-and-region" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · Draw, look, and check every panel and region
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pitfalls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pitfalls
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../define-regions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    define-regions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../find-datasets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    find-datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gradient-profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gradient-profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../marker-dotplot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    marker-dotplot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../present-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    present-results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../section-identification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    section-identification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spatial-annotation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    spatial-annotation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spatial-maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    spatial-maps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tissue-domains/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tissue-domains
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../visium-hd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    visium-hd
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Help
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Help
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../help/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    When something goes wrong
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../help/common-questions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Common questions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Words
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/for-developers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For developers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-start-say-which-defaults-you-apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you start: say which defaults you apply
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-makes-the-comparison-sound-always" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What makes the comparison sound (always)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#defaults-when-the-user-did-not-say" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Defaults, when the user did not say
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-to-do-with-a-specific-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to do with a specific request
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-regions-and-the-candidate-genes-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1 · The regions and the candidate genes, first
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-datasets-one-per-technology-among-all-whose-section-holds-the-regions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2 · The Datasets: one per technology, among all whose section holds the regions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-which-genes-each-dataset-has-the-gene-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3 · Which genes each Dataset has: the gene table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-one-field-per-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4 · One field per Dataset
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-dots-and-colours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5 · Dots and colours
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-draw-look-and-check-every-panel-and-region" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · Draw, look, and check every panel and region
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pitfalls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pitfalls
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+  
+    <a href="https://github.com/seqscope/cartoagent-lite/edit/main/skills/cross-platform-benchmark/SKILL.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="the-same-regions-on-every-technology">The same regions on every technology<a class="headerlink" href="#the-same-regions-on-every-technology" title="Permanent link">&para;</a></h1>
+<p>Skill <code>cross-platform-benchmark</code>. Shows the same regions of a tissue on several technologies in one figure: one field per technology at one size, the same few genes on every panel, a scale bar on each.</p>
+<p><strong>Where it runs.</strong> Anywhere that can read <a href="../../reference/glossary/#cartostore">CartoStore</a> over the internet: your own computer, a server or a cloud session.</p>
+<div class="admonition example">
+<p class="admonition-title">Ask for it like this</p>
+<p>"Show the glomerulus, the thick ascending limb and the collecting duct of the human kidney on Xenium and on Visium HD in one figure."</p>
+<p>This shows the wording; it is not a tested prompt. In your own request, say "Use cartoagent-lite" and name the Dataset by its full address: <a href="../../ask/how-to-ask/">How to write a request</a>.</p>
+<p>Worked through, with what came back: <a href="../../examples/cross-platform/">example</a>.</p>
+</div>
+<p>You do not need the rest of this page to use the skill. It is the skill's own text, written for the agent that does the work: it names scripts, options and files of cartoagent-lite. It is folded; open it if you want to see what the agent is told.</p>
+<details class="note">
+<summary>The skill's text, as the agent reads it</summary>
+<p>The input is a set of Datasets of one tissue, measured with different technologies. The output is a figure: a
+panel per technology, each showing the same few named regions that lie next to each other, in a field of the same
+size in µm, with the same genes in the same colours and dot sizes, and a scale bar on every panel. What differs
+between two panels is then the technology, and not the region or the genes.</p>
+<p><strong>Commands.</strong> If <code>reference/cartoagent.md</code> is in this folder, follow it. Otherwise follow <a href="https://github.com/seqscope/cartoagent-lite/blob/main/skills/cross-platform-benchmark/reference/lite.md"><code>reference/lite.md</code></a>.</p>
+<p><strong>Where it runs.</strong> Anywhere that can read CartoStore over https. The molecules of each field are read with punkst;
+where no punkst can run they are read with Python, which is slower.</p>
+<p><strong>What it does not do.</strong> No browser and no screenshot: every panel is drawn from the data. Nothing is published
+and no git commit is made. The skill draws no page of its own: the session's results are handed over as the
+agent's instructions say for every analysis (in cartoagent-lite: one summary page and one ZIP, skill
+<a href="../present-results/"><code>present-results</code></a>). The caption is a text file beside the figure, never text inside it.</p>
+<p><strong>A measure, too.</strong> How far the molecules of marker genes lie beyond the outline of their structure, per platform,
+is measured by skill <a href="../boundary-spread/"><code>boundary-spread</code></a>: a table and a line figure, not a panel.</p>
+<p><strong>Whose judgement.</strong> The user's request comes first. The script counts, checks and draws. Which Dataset stands
+for a technology, which regions, which genes and which field are choices you make from the request, from
+references and from looking at the tissue. There is no standard score for "a good spatial marker", and this skill
+does not offer one. Write each choice and its reason into the selection file that the first command starts.</p>
+<h2 id="before-you-start-say-which-defaults-you-apply">Before you start: say which defaults you apply<a class="headerlink" href="#before-you-start-say-which-defaults-you-apply" title="Permanent link">&para;</a></h2>
+<p>This skill has two kinds of rule, and they are kept apart below.</p>
+<ul>
+<li><strong>What makes the comparison sound</strong> is always kept. Without it the panels cannot be compared at all.</li>
+<li><strong>Defaults</strong> apply only where the user did not say. A request changes any of them, and the figure that results
+  is a normal result.</li>
+</ul>
+<p>Before the first command, tell the user in a few lines which defaults you apply to this request, and how to state
+another ("I show normal samples only, one stage, at least 3 technologies and 2 regions with one gene each, one
+figure per tissue, and I take a region out when fewer than 3 panels show it; say so if you want something else").
+Leave out the defaults that the request already settled. A default must not
+silently remove or reshape what the user asked for: when a default and the request disagree, the request wins,
+and you say where they differed.</p>
+<p><strong>Do not be stricter than the rules.</strong> Apply each rule as it is written. A Dataset that is doubtful under a rule
+is kept, and the doubt is said. Do not add a rule of your own (a published age, whole organs only, one more check)
+to what the user or this page says.</p>
+<p><strong>In the notes, list the rules applied</strong> under the heading <code>## Rules applied</code>: each rule that decided which Datasets or technologies are in the figure,
+where it came from (the user's request, a default, or always kept for the rules of the next section) and how many Datasets it left out.</p>
+<h2 id="what-makes-the-comparison-sound-always">What makes the comparison sound (always)<a class="headerlink" href="#what-makes-the-comparison-sound-always" title="Permanent link">&para;</a></h2>
+<p>These hold for every figure, whatever the request. The draw command checks the first one.</p>
+<ol>
+<li><strong>The same genes on every panel.</strong> Each gene of the figure, whatever its role, is measured (listed, with
+   molecules) in every Dataset of the figure. A gene is never swapped for another on one panel. No gene is
+   kept on the side to outline the tissue where a panel lacks it.</li>
+<li><strong>One field size in µm</strong> for all panels.</li>
+<li><strong>One dot size and one opacity per gene,</strong> the same in every panel.</li>
+<li><strong>A scale bar on every panel,</strong> of the same length.</li>
+<li><strong>No ratio of counts as sensitivity.</strong> A ratio of counts between two panels describes those two fields. It is
+   not the sensitivity or the depth of a platform.</li>
+<li><strong>No cause for a halo or a blur.</strong> Say what is seen in the picture. A picture cannot tell spread from a thick
+   section, a large structure or dense dots.</li>
+</ol>
+<p>A request that would break one of these (another gene on one panel, a larger field for one technology, dots
+scaled per panel) is not a comparison. Say so before drawing, and offer the nearest figure that keeps the rule.
+If the user still wants the picture, the draw command's override draws it: its caption begins by saying that it is
+not a comparison, and it is working material. This override is for such a picture only. It is not the way to
+change a default.</p>
+<h2 id="defaults-when-the-user-did-not-say">Defaults, when the user did not say<a class="headerlink" href="#defaults-when-the-user-did-not-say" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Default</th>
+<th>Value</th>
+<th>How a request changes it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Technologies in a figure</td>
+<td>at least 3</td>
+<td>The user names two technologies, or asks for any other number: set the minimum of panels (commands page). The figure is a normal result.</td>
+</tr>
+<tr>
+<td>Regions in a figure</td>
+<td>at least 2, usually 2 to 4</td>
+<td>The user asks for one region, or names the regions: set the minimum of regions to the number asked for.</td>
+</tr>
+<tr>
+<td>Genes in a figure</td>
+<td>at most 5, one colour each</td>
+<td>The user asks for more: set the maximum of genes, and give each further gene a colour.</td>
+</tr>
+<tr>
+<td>Genes per region</td>
+<td>one</td>
+<td>The user asks for two or more genes of one region: set the number of genes per region (commands page). Each gene has a colour of its own, and the legend names the region with each.</td>
+</tr>
+<tr>
+<td>Which regions</td>
+<td>named pieces of anatomy that lie next to each other in one field, about 0.5 to 3 mm together</td>
+<td>The user names the regions: take them as named, also a kind of tissue ("cartilage") or regions that lie farther apart. Make the field large enough for all of them, and say in one sentence what the figure then shows less well.</td>
+</tr>
+<tr>
+<td>A region that few panels show</td>
+<td>taken out when it is seen on fewer panels than the minimum of technologies, and the figure is drawn once more</td>
+<td>The user names the regions, or says to keep it: it stays, and you say on how many panels it is seen.</td>
+</tr>
+<tr>
+<td>Samples</td>
+<td>normal only: not diseased, injured, inflamed, reactive or mutant</td>
+<td>The user asks for diseased beside normal, or for a disease: those Datasets are panels, and each panel's label says its condition.</td>
+</tr>
+<tr>
+<td>Stage</td>
+<td>one stage: adult with adult, embryonic or fetal sections of the same day</td>
+<td>The user asks for several days or stages: each panel's label says its day.</td>
+</tr>
+<tr>
+<td>Organisms</td>
+<td>one group: human with other primates, mouse with rat and other rodents; species of one group share a figure</td>
+<td>The user asks for one species, or for the two groups side by side: do it, and let every panel's label name its species.</td>
+</tr>
+<tr>
+<td>Panels per technology</td>
+<td>one</td>
+<td>The user asks for conditions, days or two sections side by side on one technology: the spec says which of these the panels differ in (commands page), and every panel's label says it.</td>
+</tr>
+<tr>
+<td>Figures per tissue</td>
+<td>one, with all regions together</td>
+<td>The user asks for a figure per region, or for a second gene set: draw each as a figure step of its own.</td>
+</tr>
+<tr>
+<td>How many technologies are shown</td>
+<td>every technology that qualifies, however many</td>
+<td>The user sets a limit, or names the technologies.</td>
+</tr>
+<tr>
+<td>Section</td>
+<td>any section that holds the regions, whole organ or part</td>
+<td>The user asks for whole organs only.</td>
+</tr>
+<tr>
+<td>A stage that is not stated</td>
+<td>taken as adult, and the panel is marked "stage not stated"</td>
+<td>The user says how to treat it.</td>
+</tr>
+<tr>
+<td>Technology names</td>
+<td>as the catalog survey names them (platform, chemistry, preparation), not split further</td>
+<td>The user gives the settings file of their own survey, or asks for a finer split.</td>
+</tr>
+<tr>
+<td>A preparation that is not stated</td>
+<td>the Dataset stays as a panel, marked "preparation not stated"; beside a Dataset of the same platform whose preparation is stated it adds no technology to the count, as the survey counts them</td>
+<td>The user says what the preparation is (write it as the panel's technology), or gives a settings file in which it counts.</td>
+</tr>
+</tbody>
+</table>
+<p>Where a figure mixes species, conditions or days, the summary line says so.</p>
+<p><strong>A section can be a panel when it holds the regions of the figure,</strong> whether it is the whole organ or a part of
+it. A hippocampus-only section is a good panel for a hippocampus figure. Mark such a panel ("part section:
+hippocampus"). Do not leave a Dataset out because its section is a half, a core, a strip or a capture area.</p>
+<p><strong>A Dataset whose name states no stage</strong> is taken as adult (the survey groups it so), unless its name, its genes
+or its anatomy say otherwise. Mark its panel "stage not stated". Do not ask for a published source of the age.</p>
+<p><strong>Technologies are named as the survey names them</strong> (skill <a href="../catalog-survey/"><code>catalog-survey</code></a>): two chemistries of one platform, or
+fresh frozen and FFPE, are two technologies. Do not split them further (by chip, by run, by version of a kit)
+unless the user asks. A Dataset whose name does not state the preparation may be of the same technology as a
+Dataset of its platform that does. It is kept and shown, and it is not counted as one technology more: the title
+then reads "on N technologies (M panels)", and the caption names the panels.</p>
+<h2 id="what-to-do-with-a-specific-request">What to do with a specific request<a class="headerlink" href="#what-to-do-with-a-specific-request" title="Permanent link">&para;</a></h2>
+<p>Each of these is done as asked, as a normal result and not as working material. Add one sentence on what the
+figure can and cannot show. The commands page gives the options and spec keys for each.</p>
+<ul>
+<li><strong>Two named technologies.</strong> Draw the two panels. <em>It shows the same regions side by side on the two; with two
+  panels it cannot tell a difference between the technologies from a difference between the two samples.</em></li>
+<li><strong>One region and one gene on every technology.</strong> Draw it with every technology that measures the gene. <em>It
+  shows where that gene's molecules lie in each; with no neighbouring region there is no second landmark for
+  where the field sits.</em></li>
+<li><strong>Diseased beside normal on one technology.</strong> Two panels of one technology, each labelled with its condition.
+  <em>It shows the two fields side by side; it is not a test of the disease, and a difference can come from the
+  sample or the place of the field.</em></li>
+<li><strong>Several days of an embryo.</strong> One panel per day, on one technology or on several, each labelled with its day.
+  <em>It shows the same genes at each day; the anatomy changes between days, so the fields match in place only
+  roughly.</em></li>
+<li><strong>Two sections of one technology.</strong> One panel per section, each labelled with which section it is (the number
+  of the section, the donor, the plane). <em>It shows how much two sections of one technology differ; it cannot
+  tell a difference between sections from a difference between the two samples or fields.</em></li>
+</ul>
+<p><strong>When a name the user gave covers several technologies.</strong> "Xenium" or "Visium HD" can each be several of the
+survey's technologies (two chemistries, fresh frozen and FFPE). The number of panels the user asked for stands:
+for "compare A and B" take one Dataset for A and one for B, the two that are most alike in preparation and that
+hold the regions, say which you took, and name the others that exist. Do not turn two panels into five without a
+word, and do not pick without saying. If the user wants every technology under the two names, show them all.</p>
+<p>If a request cannot be met at all (no Dataset has the tissue, no gene of the region is measured on the
+technologies named), say so in one line and give the nearest thing that can be done.</p>
+<h2 id="1-the-regions-and-the-candidate-genes-first">1 · The regions and the candidate genes, first<a class="headerlink" href="#1-the-regions-and-the-candidate-genes-first" title="Permanent link">&para;</a></h2>
+<p>Choose the regions before the Datasets.</p>
+<ul>
+<li><strong>Take the regions the user named.</strong> Otherwise choose the group of named regions that the most technologies
+  hold: look at what the sections of the tissue hold (skill <a href="../catalog-survey/"><code>catalog-survey</code></a> lists the Datasets of a tissue and
+  the part of the organ each holds), and prefer a group that the part sections hold too.</li>
+<li><strong>Regions the user named are taken as named,</strong> whatever the next three points say: those are for a choice of
+  your own. If a named region is a kind of tissue, or the named regions lie far apart, draw them all the same, in
+  a field large enough for all, and say what the figure shows less well for it.</li>
+<li><strong>When the choice is yours, one field holds the regions, next to each other,</strong> each a named piece of anatomy:
+  the dentate gyrus, CA1 and CA3 of the hippocampus; the glomerulus, the thick ascending limb and the collecting
+  duct of the kidney; the follicle, the germinal centre and the T-cell zone of a lymph node. Do not choose a kind
+  of tissue ("cartilage", "muscle", "epithelium") as a region of your own: two sections can both hold it and
+  still show different things.</li>
+<li><strong>The neighbouring regions are each other's landmarks.</strong> No extra gene is needed only to outline the tissue.</li>
+<li><strong>One marker gene and one colour per region.</strong> Two cell types of one region are one region; choose the gene
+  that draws its shape. This is a default: a user who asks for two genes of one region gets both.</li>
+<li>When the choice is yours, the regions together span about 0.5 to 3 mm, so that one field holds them all and
+  each is still wide enough to see.</li>
+<li>List, from the literature, two or more genes known to mark each region, the preferred first. For each, write
+  the region it marks and one reference. A well-known marker helps the figure read well, but it is not required.</li>
+<li><strong>A broad marker cannot single out a region.</strong> A gene that fills half the tissue is drawn last, small and
+  transparent, or left out.</li>
+</ul>
+<h2 id="2-the-datasets-one-per-technology-among-all-whose-section-holds-the-regions">2 · The Datasets: one per technology, among all whose section holds the regions<a class="headerlink" href="#2-the-datasets-one-per-technology-among-all-whose-section-holds-the-regions" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Consider every Dataset of the tissue whose section holds the regions,</strong> part sections included. The survey's
+  tables are a list to start from, not a filter: a column there that says a Dataset does not count for a figure
+  was made with the survey's settings, and does not decide this figure.</li>
+<li><strong>By default one Dataset per technology:</strong> a normal section that holds the regions, cut the same way as the
+  others. Prefer whole regions over more molecules, unless the difference in molecules is large.</li>
+<li><strong>Show every technology that qualifies,</strong> however many, unless the user set a limit.</li>
+<li><strong>Leave a Dataset out only when its section does not hold the regions at all,</strong> or when it fails a rule above,
+  and say which. When you cannot tell from the name, look at the overview before you decide.</li>
+<li><strong>Check that each section is the tissue its label says.</strong> Look at its most abundant genes and at the overview.
+  A section labelled as one organ can hold its neighbour.</li>
+<li><strong>Likely copies.</strong> Where the survey marks Datasets as likely copies of one deposit, use one of each group.</li>
+<li><strong>One Dataset can hold several sections</strong> (serial sections, tissue microarray cores). Choose the field in one
+  intact section.</li>
+<li><strong>Expansion assays.</strong> Some assays expand the tissue, and their coordinates are tissue µm times the factor. The
+  script has a small table of such platforms. Read the field's centre in the Dataset's own coordinates, and the
+  script draws the same tissue area as in the other panels. Check that the larger field still lies inside the
+  tissue.</li>
+</ul>
+<h2 id="3-which-genes-each-dataset-has-the-gene-table">3 · Which genes each Dataset has: the gene table<a class="headerlink" href="#3-which-genes-each-dataset-has-the-gene-table" title="Permanent link">&para;</a></h2>
+<p>Make the gene table from the candidate genes grouped by region (commands page). For each region it says which
+genes are measured on every Dataset and, for the others, which Datasets lack them. Then it gives one line of
+advice, by this rule:</p>
+<ol>
+<li>For each region take a gene that is measured on every Dataset.</li>
+<li>While fewer regions than the minimum have such a gene, a technology that lacks the gene of one more region is
+   left out, named, as long as the minimum number of technologies stays.</li>
+<li>A region that still has no gene on every Dataset that stays is dropped. The line says when leaving a named
+   technology out would keep it.</li>
+<li>With fewer regions than the minimum, the line reads "no figure" and gives the reason.</li>
+</ol>
+<p><strong>Which way to go when a technology lacks a region's gene.</strong> First look for another gene of that region that all
+have, and add it to the candidates. If there is none, either a region or a technology has to go. The request
+decides which:</p>
+<ul>
+<li>the request says which it prefers ("prefer keeping technologies", "all three regions on every panel"): do
+  that;</li>
+<li>the user named the regions and did not name the technologies: keep the regions. Set the minimum of regions to
+  their number, and the advice leaves out, by name, the technologies that lack a gene;</li>
+<li>the user named the technologies, or asked for every technology, and the regions were your choice: follow the
+  advice as printed. It keeps the technologies once the minimum of regions is reached;</li>
+<li>the user named both and did not say which to prefer: this choice changes the result. Give the user the two
+  ways, each with what it leaves out. If the user asked not to be stopped, follow the advice as printed, which
+  keeps the technologies.</li>
+</ul>
+<p>Whichever way, say near the top of the summary which technologies or regions were left out, why, and what the
+other way would have kept. Never leave out a region or a technology the user named without saying so there.</p>
+<p>The command starts the spec of the figure with the chosen genes, each with its region, and without a panel for a
+Dataset that was left out.</p>
+<p><strong>What a targeted panel that lacks a marker means.</strong> A targeted panel (a few hundred to a few thousand genes)
+measures only the genes on its list. A gene that is not on the list has no molecules there because it was not
+measured. That says nothing about the tissue and nothing about the sensitivity of the platform:</p>
+<ul>
+<li>do not read the absence as low expression, and do not draw that panel empty for the gene;</li>
+<li>do not show the region on that one panel through another gene: the panels would then differ in the gene, and
+  the reader could not tell that from a difference between technologies;</li>
+<li>choose another gene of the region that every panel has, or leave the technology out by name, or drop the
+  region.</li>
+</ul>
+<p>More about what a Dataset has of a gene:</p>
+<ul>
+<li><strong>Whole-transcriptome platforms:</strong> a gene with a few thousand molecules in the whole section gives a faint but
+  recognisable shape. A few hundred usually does not.</li>
+<li><strong>Very highly expressed genes</strong> are often left off imaging panels. Expect them on sequencing platforms only.</li>
+<li><strong>Listed is not measured.</strong> A gene can be listed for a Dataset and have no molecule at all, or the Dataset can
+  give no counts for it. The gene table shows both as states of their own. Treat a gene listed with no molecules
+  like a gene the panel lacks. A gene listed without counts is not taken for a gene the Dataset lacks: the advice
+  keeps it and names it, and you look at the overview before you rely on it; the draw command judges it on the
+  molecules of the field.</li>
+</ul>
+<h2 id="4-one-field-per-dataset">4 · One field per Dataset<a class="headerlink" href="#4-one-field-per-dataset" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>One field size for all panels,</strong> in µm of tissue, large enough to hold all the regions. Fill in every value
+  the started spec leaves open (the field size, every centre, what each gene marks); the draw command does not
+  draw a spec that still holds them.</li>
+<li><strong>Find the fields on one overview sheet</strong> of the set (commands page): all Datasets on one sheet, each under its
+  technology, with the genes of the started spec. Draw it into the gene table's step, so that the set has one
+  working step. The whole-section overview is a thinned copy: use it to find the place, never to count.</li>
+<li><strong>On the overview, check by eye:</strong> every section is the organ its label says, and which sections hold the
+  regions. A Dataset whose section does not hold them is left out, by name.</li>
+<li><strong>Take the fields where the regions are cut the same way.</strong> A structure cut along in one section and across in
+  another does not compare well: take the best field the section has, and say how it differs.</li>
+<li><strong>Check where each field lies.</strong> The draw command also writes a picture of every Dataset's whole section with
+  the field as a box. Look at it: it shows a field that sits in the wrong organ, on the edge of the tissue or in
+  another part of the section than in the other panels.</li>
+<li><strong>Turn and mirror a panel</strong> so that the regions face the same way in all of them. Where a region is too faint
+  to orient, use anatomy (which side is the capsule, the midline, the lumen).</li>
+<li><strong>Similar place, not similar size:</strong> take the same position in the organ in every section.</li>
+<li><strong>Mark a panel that needs a word:</strong> "stage not stated", "part section: hippocampus". The mark is written into
+  the panel's label and the caption.</li>
+</ul>
+<h2 id="5-dots-and-colours">5 · Dots and colours<a class="headerlink" href="#5-dots-and-colours" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Each gene has one dot radius in µm and one opacity, the same in every panel. Tune them on three panels: the
+  densest, the sparsest and one in between. The dense panel must not fill up, and the sparse one must stay
+  visible.</li>
+<li>List the genes top first: the sparsest marker on top, the most abundant last, smaller and more transparent.</li>
+<li>Colours in this order: magenta, yellow, cyan, white, then orange. Every colour must be told apart at a glance.</li>
+<li>Write the region each gene marks into the spec as a short name. The legend then reads "region: GENE", and the
+  title and the caption are built from the regions. By default two genes that name one region (in any capitals)
+  stop the draw command; where the user asked for both, state the number of genes per region.</li>
+<li><strong>The number of molecules in a field can differ many-fold between panels.</strong> Keep one setting per gene all the
+  same.</li>
+<li><strong>The draw command says when a panel is full, nearly empty, or partly outside the tissue,</strong> and the coverage
+  table gives, per panel and gene, the share of the field under dots and the share that is tissue. A full panel
+  shows a colour, not a region: make the dots smaller or more transparent for every panel. A field partly
+  outside the tissue is moved where the section allows it. A nearly empty panel stays in the figure: say what it
+  shows.</li>
+<li><strong>Many panels.</strong> The grid takes as many columns as give it about the shape of a page. The labels and scale bars
+  are sized to the panels, so a figure of 15 or 20 panels still reads.</li>
+</ul>
+<h2 id="6-draw-look-and-check-every-panel-and-region">6 · Draw, look, and check every panel and region<a class="headerlink" href="#6-draw-look-and-check-every-panel-and-region" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Draw the figure</strong> as a step of its own (commands page). The command first prints one line: the defaults it
+   applied because no other value was stated, and the values that were stated. It then checks the spec and stops,
+   with one sentence for each thing that fails: a gene that is not measured on every panel, more genes for a
+   region than the number in use, fewer technologies or regions than the minimum, two panels of one technology
+   in a spec that does not say what else differs; and, once the fields are read, a field with no molecule of the genes. When the stop
+   names a default and the user asked for this figure, state the user's value with the option the sentence names
+   and draw again. When it names a soundness rule, mend the spec by the rule of section 3, or move a field.</li>
+<li><strong>Look at every panel and at the grid.</strong> Check that the scale bars have the same length, that every entry of
+   the legend is drawn, and that the coverage table shows every gene as measured on every panel.</li>
+<li><strong>Write, for every panel and every region, "seen: yes", "no" or "cannot tell",</strong> with a few words on what is
+   there. Judge the named region, not the tissue around it.<ul>
+<li>A panel whose field misses the regions is moved and drawn again (the others are kept).</li>
+<li><strong>A panel where a region is faint, or cannot be told, stays in the figure.</strong> A faint region is a finding
+   about that technology on that sample. Say it in the text.</li>
+<li>By default, a region seen ("yes", faint or not; "cannot tell" does not count) on fewer panels than the minimum number of panels is taken out of the
+   spec, and the figure is drawn once more. A region the user named stays, and you say on how many panels it
+   is seen.</li>
+</ul>
+</li>
+<li><strong>A halo or a blur around a structure</strong> is described as what is seen: "looks blurred in this picture", "has a
+   halo in this picture". Give no distance, and no cause: not "diffusion", not "a large structure". Name the set
+   as a candidate for the spread measure (skill <a href="../boundary-spread/"><code>boundary-spread</code></a>), which is the place for a number.</li>
+<li>Complete the selection file: the regions and genes with their references, the Datasets chosen and left out
+   with the reason of each, the fields, the line per panel and region, and what the user decided or what you
+   chose in their place.</li>
+<li><strong>The summary line of a figure</strong> names the tissue and the group of organisms, the technologies shown and those
+   left out with the reason, the regions with gene and colour, and in one sentence what differs between the
+   panels.</li>
+</ol>
+<p><strong>When there is no figure.</strong> A set gets one line in place of a figure when the request or the defaults in use
+cannot be met: fewer technologies hold the regions than the minimum, or no gene is measured on enough of them.
+The line names the tissue, the group of organisms, the number of technologies and what was missing, and says
+which default could be changed to get a figure. "No figure" is a result.</p>
+<h2 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
+<p>By default two per figure: one working step (the gene table, with the overview sheet drawn into the same step)
+and one figure step. Do not give the overview, a crop or the check of the fields a step of its own. A second
+figure the user asked for is a figure step of its own.</p>
+<p><strong>Do not write a wrapper around the script.</strong> Everything on this page is done with the options and the spec keys
+of the commands page. If something cannot be done with them, say which option is missing; do not put a script of
+your own around the script to change what it does.</p>
+<h2 id="pitfalls">Pitfalls<a class="headerlink" href="#pitfalls" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>A strong, compact signal can be an artefact:</strong> a tissue edge, a fold, a bright spot. Check the shape.</li>
+<li><strong>Gene names differ in case between platforms.</strong> The script matches without regard to case and reports the
+  spelling each Dataset uses.</li>
+<li><strong>The fields are chosen by eye.</strong> They are not registered to each other; say so with the figure.</li>
+<li><strong>Two panels do not show the same piece of tissue.</strong> Differences between panels mix the platform, the sample
+  and the place.</li>
+<li><strong>Records that are squares.</strong> On a platform that reports counts per square, the script draws the molecules of a
+  square at random places inside it, and the caption says so. It is a way of drawing, not data.</li>
+<li><strong>A spec in the earlier form</strong> (one structure, genes without regions, a marker added for one panel, a fixed
+  number of columns) is still read.</li>
+</ul>
+</details>
+<hr />
+<p>The skill's folder on GitHub: <a href="https://github.com/seqscope/cartoagent-lite/tree/main/skills/cross-platform-benchmark"><code>skills/cross-platform-benchmark/</code></a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+        
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../compare-models/" class="md-footer__link md-footer__link--prev" aria-label="Previous: compare-models">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                compare-models
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../define-regions/" class="md-footer__link md-footer__link--next" aria-label="Next: define-regions">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                define-regions
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/seqscope/cartoagent-lite" target="_blank" rel="noopener" title="cartoagent-lite, the plugin, on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
