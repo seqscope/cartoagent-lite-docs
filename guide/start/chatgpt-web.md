@@ -31,24 +31,30 @@ computer in the cloud. According to OpenAI's documentation, Work needs a paid pl
 A plugin is a package of [skills](../reference/glossary.md#skill) that you add to your ChatGPT account. You
 give it to ChatGPT as one ZIP file.
 
-1. **Get the ZIP.** Open
-   [github.com/seqscope/cartoagent-lite](https://github.com/seqscope/cartoagent-lite) in your browser. Click the
-   green button **Code**, then **Download ZIP**. You need no GitHub account for that.
+1. **Get the plugin ZIP.** It is not the ZIP of GitHub's green button **Code** > **Download ZIP**: ChatGPT
+   refuses that one. Take the file `cartoagent-lite-<version>.zip` from the
+   [Releases page](https://github.com/seqscope/cartoagent-lite/releases) of the repository; you need no GitHub
+   account for that. If you have a copy of the repository on your computer, you can make the same file with
+   `python3 scripts/make_plugin_zip.py ../cartoagent-lite.zip`.
 2. **Open the place in ChatGPT where plugins are managed**, and choose the entry that uploads a plugin. We
    have no label and no address for it. Look for the word "Plugins" in the side menu and in the settings, and
    there for an entry that adds or uploads one.
-3. **Select the ZIP** and confirm.
+3. **Select the ZIP** in the window **Upload plugin** (it takes `.zip`, `.tar.gz` and `.tgz` files), then click
+   **Add plugin**.
 4. **See that it is there.** The plugin should now be in the list of your plugins. The request under
    [Check that it works](#check-that-it-works) is the full test.
 
 Not yet written: the exact labels of these screens in ChatGPT (where plugins are managed, and what the upload
 entry is called).
 
-Whether the ZIP that GitHub makes is accepted as it is, is an open point as well. It is written down
-[on the Claude Code page](claude-code-web.md#the-other-way-upload-a-zip), because it holds for both products;
-that section also says what to try if the ZIP is refused.
+**If the window says "Check the plugin manifest and required files, then upload the corrected archive":** you
+have a ZIP of another form, most likely the one of GitHub's **Download ZIP**. The upload asks for a version
+number inside the plugin and takes no links between folders; the plugin ZIP has the first and none of the
+second. Take the plugin ZIP of step 1.
 
-**To update:** cartoagent-lite changes often. Download a new ZIP and upload it again.
+**To update:** cartoagent-lite changes often. Take the newest plugin ZIP and upload it again. We have not
+tried an update; if ChatGPT asks for a higher version, tell us in an
+[issue](https://github.com/seqscope/cartoagent-lite/issues).
 
 ## Start a task
 
@@ -163,6 +169,10 @@ thing we would like to hear.
     settings (way 3).
 
 ## Sources
+
+**Tried by the owner of the repository on 2026-12-05:** the plugin ZIP of `scripts/make_plugin_zip.py` was
+accepted in the window **Upload plugin**; the ZIP of `git archive`, which has the form of GitHub's
+**Download ZIP**, was refused with the message quoted above.
 
 **Tried by the owner of the repository on 2026-12-04:** a ZIP uploaded as a plugin, Work mode and not Chat
 mode, no packages to install, the download buttons for the two files and that a link sometimes fails, and

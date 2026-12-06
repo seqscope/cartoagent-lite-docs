@@ -83,23 +83,22 @@ Owner to allow it, or to add cartoagent-lite for everyone.
 
 ### The other way: upload a ZIP
 
-1. Open [github.com/seqscope/cartoagent-lite](https://github.com/seqscope/cartoagent-lite) in your browser.
-   Click the green button **Code**, then **Download ZIP**. You need no GitHub account for that.
+1. **Get the plugin ZIP.** It is not the ZIP of GitHub's green button **Code** > **Download ZIP**: ChatGPT
+   refuses that one, and we have not tried it in Claude. Take the file `cartoagent-lite-<version>.zip` from the
+   [Releases page](https://github.com/seqscope/cartoagent-lite/releases) of the repository; you need no GitHub
+   account for that. If you have a copy of the repository on your computer, you can make the same file with
+   `python3 scripts/make_plugin_zip.py ../cartoagent-lite.zip`.
 2. On the page that lists Connectors and Skills, open **Add** and choose **Upload plugin**. Select the ZIP.
 
 The owner says that a ZIP can be uploaded as a plugin, in Claude and in ChatGPT. We did not see the steps: the
 pictures above are of the marketplace way.
 
-Not yet written: whether the ZIP that GitHub makes is accepted as it is. It holds the whole repository inside
-one top folder (`cartoagent-lite-main/`); the documentation of neither Claude nor ChatGPT was checked for the
-form a plugin ZIP must have.
+Not yet written: whether Claude accepts the plugin ZIP. ChatGPT accepted it on 2026-12-05 and refused a ZIP of
+the form GitHub makes; in Claude neither was tried.
 
 **If the ZIP is refused:**
 
 - In Claude, add the marketplace instead (above). It needs no ZIP.
-- One thing to try, which we have not tried: unpack the ZIP on your computer, open the folder
-  `cartoagent-lite-main`, select everything inside it, and make a new ZIP of that selection. The files of the
-  plugin are then at the top of the ZIP and not inside a folder.
 - Tell us in an [issue](https://github.com/seqscope/cartoagent-lite/issues) what the product said.
 
 ### Keep it up to date
@@ -112,7 +111,7 @@ cartoagent-lite changes often. A plugin you added does not follow the repository
 - The switch **Sync automatically** updates the plugin whenever the repository changes. The owner notes that it
   works only when the GitHub App is connected. The GitHub App is what connects Claude to a GitHub account. You
   do not need it: without it, check for updates by hand after the repository has changed.
-- **Uploaded as a ZIP:** download a new ZIP and upload it again.
+- **Uploaded as a ZIP:** take the newest plugin ZIP and upload it again.
 
 <figure markdown="span">
   ![The dialog Manage marketplaces with one row, cartoagent-lite, marked Synced, with a synced commit, and an open menu with Check for updates, a switch Sync automatically that is off, and Remove](../assets/claude-code-web/manage-marketplaces.jpg)
