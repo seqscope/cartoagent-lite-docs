@@ -2612,21 +2612,20 @@ must still be installed or switched on in a list of plugins.</p>
 Owner to allow it, or to add cartoagent-lite for everyone.</p>
 <h3 id="the-other-way-upload-a-zip">The other way: upload a ZIP<a class="headerlink" href="#the-other-way-upload-a-zip" title="Permanent link">&para;</a></h3>
 <ol>
-<li>Open <a href="https://github.com/seqscope/cartoagent-lite">github.com/seqscope/cartoagent-lite</a> in your browser.
-   Click the green button <strong>Code</strong>, then <strong>Download ZIP</strong>. You need no GitHub account for that.</li>
+<li><strong>Get the plugin ZIP.</strong> It is not the ZIP of GitHub's green button <strong>Code</strong> &gt; <strong>Download ZIP</strong>: ChatGPT
+   refuses that one, and we have not tried it in Claude. Take the file <code>cartoagent-lite-&lt;version&gt;.zip</code> from the
+   <a href="https://github.com/seqscope/cartoagent-lite/releases">Releases page</a> of the repository; you need no GitHub
+   account for that. If you have a copy of the repository on your computer, you can make the same file with
+   <code>python3 scripts/make_plugin_zip.py ../cartoagent-lite.zip</code>.</li>
 <li>On the page that lists Connectors and Skills, open <strong>Add</strong> and choose <strong>Upload plugin</strong>. Select the ZIP.</li>
 </ol>
 <p>The owner says that a ZIP can be uploaded as a plugin, in Claude and in ChatGPT. We did not see the steps: the
 pictures above are of the marketplace way.</p>
-<p>Not yet written: whether the ZIP that GitHub makes is accepted as it is. It holds the whole repository inside
-one top folder (<code>cartoagent-lite-main/</code>); the documentation of neither Claude nor ChatGPT was checked for the
-form a plugin ZIP must have.</p>
+<p>Not yet written: whether Claude accepts the plugin ZIP. ChatGPT accepted it on 2026-12-05 and refused a ZIP of
+the form GitHub makes; in Claude neither was tried.</p>
 <p><strong>If the ZIP is refused:</strong></p>
 <ul>
 <li>In Claude, add the marketplace instead (above). It needs no ZIP.</li>
-<li>One thing to try, which we have not tried: unpack the ZIP on your computer, open the folder
-  <code>cartoagent-lite-main</code>, select everything inside it, and make a new ZIP of that selection. The files of the
-  plugin are then at the top of the ZIP and not inside a folder.</li>
 <li>Tell us in an <a href="https://github.com/seqscope/cartoagent-lite/issues">issue</a> what the product said.</li>
 </ul>
 <h3 id="keep-it-up-to-date">Keep it up to date<a class="headerlink" href="#keep-it-up-to-date" title="Permanent link">&para;</a></h3>
@@ -2638,7 +2637,7 @@ form a plugin ZIP must have.</p>
 <li>The switch <strong>Sync automatically</strong> updates the plugin whenever the repository changes. The owner notes that it
   works only when the GitHub App is connected. The GitHub App is what connects Claude to a GitHub account. You
   do not need it: without it, check for updates by hand after the repository has changed.</li>
-<li><strong>Uploaded as a ZIP:</strong> download a new ZIP and upload it again.</li>
+<li><strong>Uploaded as a ZIP:</strong> take the newest plugin ZIP and upload it again.</li>
 </ul>
 <figure>
   <a class="open-picture" href="../../assets/claude-code-web/manage-marketplaces.jpg" title="Open the picture at its full size"><img alt="The dialog Manage marketplaces with one row, cartoagent-lite, marked Synced, with a synced commit, and an open menu with Check for updates, a switch Sync automatically that is off, and Remove" src="../../assets/claude-code-web/manage-marketplaces.jpg" /></a>

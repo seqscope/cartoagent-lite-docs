@@ -2485,22 +2485,28 @@ computer in the cloud. According to OpenAI's documentation, Work needs a paid pl
 <p>A plugin is a package of <a href="../../reference/glossary/#skill">skills</a> that you add to your ChatGPT account. You
 give it to ChatGPT as one ZIP file.</p>
 <ol>
-<li><strong>Get the ZIP.</strong> Open
-   <a href="https://github.com/seqscope/cartoagent-lite">github.com/seqscope/cartoagent-lite</a> in your browser. Click the
-   green button <strong>Code</strong>, then <strong>Download ZIP</strong>. You need no GitHub account for that.</li>
+<li><strong>Get the plugin ZIP.</strong> It is not the ZIP of GitHub's green button <strong>Code</strong> &gt; <strong>Download ZIP</strong>: ChatGPT
+   refuses that one. Take the file <code>cartoagent-lite-&lt;version&gt;.zip</code> from the
+   <a href="https://github.com/seqscope/cartoagent-lite/releases">Releases page</a> of the repository; you need no GitHub
+   account for that. If you have a copy of the repository on your computer, you can make the same file with
+   <code>python3 scripts/make_plugin_zip.py ../cartoagent-lite.zip</code>.</li>
 <li><strong>Open the place in ChatGPT where plugins are managed</strong>, and choose the entry that uploads a plugin. We
    have no label and no address for it. Look for the word "Plugins" in the side menu and in the settings, and
    there for an entry that adds or uploads one.</li>
-<li><strong>Select the ZIP</strong> and confirm.</li>
+<li><strong>Select the ZIP</strong> in the window <strong>Upload plugin</strong> (it takes <code>.zip</code>, <code>.tar.gz</code> and <code>.tgz</code> files), then click
+   <strong>Add plugin</strong>.</li>
 <li><strong>See that it is there.</strong> The plugin should now be in the list of your plugins. The request under
    <a href="#check-that-it-works">Check that it works</a> is the full test.</li>
 </ol>
 <p>Not yet written: the exact labels of these screens in ChatGPT (where plugins are managed, and what the upload
 entry is called).</p>
-<p>Whether the ZIP that GitHub makes is accepted as it is, is an open point as well. It is written down
-<a href="../claude-code-web/#the-other-way-upload-a-zip">on the Claude Code page</a>, because it holds for both products;
-that section also says what to try if the ZIP is refused.</p>
-<p><strong>To update:</strong> cartoagent-lite changes often. Download a new ZIP and upload it again.</p>
+<p><strong>If the window says "Check the plugin manifest and required files, then upload the corrected archive":</strong> you
+have a ZIP of another form, most likely the one of GitHub's <strong>Download ZIP</strong>. The upload asks for a version
+number inside the plugin and takes no links between folders; the plugin ZIP has the first and none of the
+second. Take the plugin ZIP of step 1.</p>
+<p><strong>To update:</strong> cartoagent-lite changes often. Take the newest plugin ZIP and upload it again. We have not
+tried an update; if ChatGPT asks for a higher version, tell us in an
+<a href="https://github.com/seqscope/cartoagent-lite/issues">issue</a>.</p>
 <h2 id="start-a-task">Start a task<a class="headerlink" href="#start-a-task" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Open <a href="https://chatgpt.com">chatgpt.com</a> and switch from <strong>Chat</strong> to <strong>Work</strong>.</li>
@@ -2592,6 +2598,9 @@ this way. Use it only if you cannot upload a plugin. The
 settings (way 3).</p>
 </details>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
+<p><strong>Tried by the owner of the repository on 2026-12-05:</strong> the plugin ZIP of <code>scripts/make_plugin_zip.py</code> was
+accepted in the window <strong>Upload plugin</strong>; the ZIP of <code>git archive</code>, which has the form of GitHub's
+<strong>Download ZIP</strong>, was refused with the message quoted above.</p>
 <p><strong>Tried by the owner of the repository on 2026-12-04:</strong> a ZIP uploaded as a plugin, Work mode and not Chat
 mode, no packages to install, the download buttons for the two files and that a link sometimes fails, and
 that the run was much faster than in Claude Code.</p>
