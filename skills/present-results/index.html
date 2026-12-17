@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -1755,6 +1755,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#0-at-the-start-save-the-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0 · At the start: save the request
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#1-number-the-steps" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1799,10 +1810,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-at-the-end-two-files" class="md-nav__link">
+  <a href="#5-how-to-write-the-page" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5 · At the end: two files
+        5 · How to write the page
       
     </span>
   </a>
@@ -1810,10 +1821,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-hand-the-two-files-over" class="md-nav__link">
+  <a href="#6-choosing-the-figure-for-a-finding" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · Hand the two files over
+        6 · Choosing the figure for a finding
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-at-the-end-write-notesmd-then-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7 · At the end: write notes.md, then build
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-hand-the-files-over" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8 · Hand the files over
       
     </span>
   </a>
@@ -2247,6 +2280,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#0-at-the-start-save-the-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0 · At the start: save the request
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#1-number-the-steps" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2291,10 +2335,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-at-the-end-two-files" class="md-nav__link">
+  <a href="#5-how-to-write-the-page" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5 · At the end: two files
+        5 · How to write the page
       
     </span>
   </a>
@@ -2302,10 +2346,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-hand-the-two-files-over" class="md-nav__link">
+  <a href="#6-choosing-the-figure-for-a-finding" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · Hand the two files over
+        6 · Choosing the figure for a finding
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-at-the-end-write-notesmd-then-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7 · At the end: write notes.md, then build
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-hand-the-files-over" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8 · Hand the files over
       
     </span>
   </a>
@@ -2340,20 +2406,22 @@
 
 
 <h1 id="present-results-in-order">Present results in order<a class="headerlink" href="#present-results-in-order" title="Permanent link">&para;</a></h1>
-<p>Skill <code>present-results</code>. Keeps the results of an analysis of several steps in order and hands them over as two files: one summary page and one ZIP. The agent uses it in every analysis of two or more steps.</p>
+<p>Skill <code>present-results</code>. Keeps the results of an analysis of several steps in order and hands them over as three files: a summary page to read, a record page of every step, and one ZIP. The agent uses it in every analysis of two or more steps.</p>
 <p><strong>Where it runs.</strong> Anywhere that can read <a href="../../reference/glossary/#cartostore">CartoStore</a> over the internet: your own computer, a server or a cloud session.</p>
 <div class="admonition example">
 <p class="admonition-title">Ask for it like this</p>
-<p>"Build the summary page and the ZIP of this analysis, and give me the two files."</p>
+<p>"Build the summary page, the record page and the ZIP of this analysis, and give me the three files."</p>
 <p>This shows the wording; it is not a tested prompt. In your own request, say "Use cartoagent-lite" and name the Dataset by its full address: <a href="../../ask/how-to-ask/">How to write a request</a>.</p>
 <p>Worked through, with what came back: <a href="../../ask/results/">what you get back</a>.</p>
 </div>
 <p>You do not need the rest of this page to use the skill. It is the skill's own text, written for the agent that does the work: it names scripts, options and files of cartoagent-lite. It is folded; open it if you want to see what the agent is told.</p>
 <details class="note">
 <summary>The skill's text, as the agent reads it</summary>
-<p>Use this for every analysis of more than one step, together with the skill that does the analysis. It says where
-the files go, how to show them in the chat, and how to hand them over. The full page is
-<a href="https://github.com/seqscope/cartoagent-lite/blob/main/docs/presenting_results.md"><code>docs/presenting_results.md</code></a> of the cartoagent-lite folder (<code>$LITE</code> below); read it when a case here is not clear.</p>
+<p>Use this for every analysis of more than one step, together with the skill that does the analysis. It says what
+to save at the start, where the files go, how to show them in the chat, how to write the page at the end, and how
+to hand it over. The full description is <a href="https://github.com/seqscope/cartoagent-lite/blob/main/docs/presenting_results.md"><code>docs/presenting_results.md</code></a> of the cartoagent-lite folder (<code>$LITE</code>
+below); read it when a case here is not clear. How to make a figure (a lite script, a starter plot, or a plot of
+your own, in one style) is in <a href="https://github.com/seqscope/cartoagent-lite/blob/main/skills/present-results/reference/plots.md"><code>reference/plots.md</code></a> beside this file.</p>
 <p><strong>Where it runs.</strong> Anywhere. The scripts are in <code>cartoagent_lite/</code>; no network is needed for the page.</p>
 <p><strong>Paths.</strong> Set <code>LITE</code> once to the cartoagent-lite folder, two folders above this skill's folder
 (<code>&lt;this skill's folder&gt;/../..</code>).</p>
@@ -2363,11 +2431,17 @@ path as text: <code>(cd -P "&lt;this skill's folder&gt;/../.." &amp;&amp; pwd)</
 the folder two above the real skill folder. If the check below fails, find the folder that holds both and set
 <code>LITE</code> to its full path.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">LITE</span><span class="o">=</span>&lt;that<span class="w"> </span>folder&gt;
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">test</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$LITE</span><span class="s2">/cartoagent_lite/report.py"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Wrong folder: LITE must hold cartoagent_lite/ and AGENTS.md"</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">test</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$LITE</span><span class="s2">/cartoagent_lite/report.py&quot;</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Wrong folder: LITE must hold cartoagent_lite/ and AGENTS.md&quot;</span>
 </code></pre></div>
+<h2 id="0-at-the-start-save-the-request">0 · At the start: save the request<a class="headerlink" href="#0-at-the-start-save-the-request" title="Permanent link">&para;</a></h2>
+<p>Before the first step, save the user's request word for word as <code>results/request.md</code> (the results folder of
+the session). Copy it as written: do not correct, shorten or summarize it. When the user adds to it later, add
+the new words below, under a line that says when. The summary page shows it in a fold "The request, as
+written", the record page shows it first, and it goes into the ZIP. If the request was not saved and you write
+it afterwards, say so in its first line.</p>
 <h2 id="1-number-the-steps">1 · Number the steps<a class="headerlink" href="#1-number-the-steps" title="Permanent link">&para;</a></h2>
 <p>Give every script the same results folder and a step name:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python3<span class="w"> </span><span class="s2">"</span><span class="nv">$LITE</span><span class="s2">/cartoagent_lite/&lt;script&gt;.py"</span><span class="w"> </span>...<span class="w"> </span>--out-dir<span class="w"> </span>results<span class="w"> </span>--work<span class="w"> </span>work<span class="w"> </span>--step<span class="w"> </span>NAME<span class="w"> </span>--title<span class="w"> </span><span class="s2">"One line on what this makes"</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python3<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$LITE</span><span class="s2">/cartoagent_lite/&lt;script&gt;.py&quot;</span><span class="w"> </span>...<span class="w"> </span>--out-dir<span class="w"> </span>results<span class="w"> </span>--work<span class="w"> </span>work<span class="w"> </span>--step<span class="w"> </span>NAME<span class="w"> </span>--title<span class="w"> </span><span class="s2">&quot;One line on what this makes&quot;</span>
 </code></pre></div>
 <ul>
 <li>The files of that run go to <code>results/01-NAME/</code>, the next run to <code>results/02-.../</code>, and so on.</li>
@@ -2375,16 +2449,19 @@ the folder two above the real skill folder. If the check below fails, find the f
 <li>Run one step at a time. The number comes from the log, and a run that starts while another is still going
   prints a warning.</li>
 <li><code>--role result</code> marks a figure the reader came for, <code>--role working</code> what you made on the way (an overview to
-  find a field, a trial picture). The page lists results under "Main figures" and folds working steps. A script
-  that knows what it makes sets the role itself; without a mark, a step whose figure has a caption file is a
-  result, and a step with pictures from a script of your own without a caption is working material (folded and
-  made small first). Give a final figure of your own script <code>--role result</code> or a caption file.</li>
+  find a field, a trial picture). The record page lists results under "Main figures" and folds working steps. A
+  script that knows what it makes sets the role itself; without a mark, a step whose figure has a caption file
+  is a result, and a step with pictures from a script of your own without a caption is working material (folded
+  and made small first). Give a final figure of your own script <code>--role result</code> or a caption file. The summary
+  page shows only the figures that <code>notes.md</code> names (section 6).</li>
 <li>To add to a step or draw it again, give <code>--out-dir results/&lt;NN&gt;-&lt;NAME&gt;</code> (the step's own folder) and no
   <code>--step</code>: the run keeps that step's number and title, and the figure stays with its note. A result made by
   another command (a comparison grid from a spec in the gene table's folder) gets a step of its own there; better,
   give it <code>--out-dir results --step NAME</code>.</li>
 <li>A script of your own that makes a step is saved inside the results folder (for example <code>results/scripts/</code>),
-  never in <code>work/</code>: working folders are not in the ZIP, and <code>report.py</code> warns when a step's script is missing.</li>
+  never in <code>work/</code>: working folders are not in the ZIP, and <code>report.py</code> warns when a step's script is missing.
+  End it with <code>sys.exit(session_log.run(main, "what it makes"))</code> (<code>session_log</code> is in <code>$LITE/cartoagent_lite/</code>),
+  so that it takes <code>--step</code>, <code>--title</code> and <code>--role</code> and its run is logged like any other.</li>
 <li>A few scripts already had <code>--step</code> or <code>--title</code> for something else (<code>dotplot.py</code>, <code>sample_views.py windows</code>,
   <code>sections.py detect</code> and <code>points</code>, <code>bookmark_file.py script download</code>). There, write <code>--session-step</code> and
   <code>--session-title</code>, which work on every script (as does <code>--session-role</code>).</li>
@@ -2395,8 +2472,8 @@ the folder two above the real skill folder. If the check below fails, find the f
 <h2 id="2-one-figure-at-a-time">2 · One figure at a time<a class="headerlink" href="#2-one-figure-at-a-time" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Look at each figure as soon as it is made. If you cannot view images, say so and give the path.</li>
-<li>Show it with its number and title ("Figure 2.1, DAPI and cell outlines") and one or two sentences on what it
-  shows. Never send several pictures in one batch without labels.</li>
+<li>Show it with its number and title ("Figure &lt;step&gt;.1, DAPI and cell outlines") and one or two sentences on what
+  it shows. Never send several pictures in one batch without labels.</li>
 <li>Give the one or two caveats that change how the figure is read. The rest are in the caption file beside it.</li>
 </ul>
 <h2 id="3-keep-the-chat-short">3 · Keep the chat short<a class="headerlink" href="#3-keep-the-chat-short" title="Permanent link">&para;</a></h2>
@@ -2404,40 +2481,225 @@ the folder two above the real skill folder. If the check below fails, find the f
 <li>Do not paste long tables or long lists of caveats. Give the path of the table and the few rows that matter.</li>
 <li>Give every path in full, from the root, and only of files that exist: list the folder before you name a file.</li>
 <li>Do not list the files of a step. Many carry the same name in different step folders. Name the one file you are
-  talking about; everything else is handed over in the two files of section 5.</li>
+  talking about; everything else is handed over at the end.</li>
 <li>Do not write a path as a link unless your tool gave you that link.</li>
 </ul>
 <h2 id="4-stop-when-a-step-needs-the-users-eye">4 · Stop when a step needs the user's eye<a class="headerlink" href="#4-stop-when-a-step-needs-the-users-eye" title="Permanent link">&para;</a></h2>
 <p>A region to pick, a name to approve, a figure that may be wrong: show it, ask, and wait. Names of factors, clusters
 and regions are drafts until the user approves them.</p>
-<h2 id="5-at-the-end-two-files">5 · At the end: two files<a class="headerlink" href="#5-at-the-end-two-files" title="Permanent link">&para;</a></h2>
-<p>Every session ends with exactly two files: one page to view and one ZIP with everything. A third file, the
-compact ZIP, is added only when the user wants to share or host the results (<code>--compact</code>, below).</p>
-<p>Write your judgement into <code>results/notes.md</code>, with a <code>## Step N</code> part for every step (it is the short finding a
-reader sees first):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gh"># A title for the page</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>The answer to what was asked, in one or two sentences.
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">-</span><span class="w"> </span>First question or set: the answer in one line (step 4).
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">-</span><span class="w"> </span>Second question or set: the answer in one line, and what could not be compared (step 7).
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="gu">## Rules applied</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">-</span><span class="w"> </span>Normal samples only (the user's request): left out 41 Datasets.
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">-</span><span class="w"> </span>At least 3 technologies for a tissue (a default; state another number to change it): left out 6 Datasets.
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="k">-</span><span class="w"> </span>The same genes on every panel (always kept): left out 2 technologies.
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="gu">## Step 4</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>What this step shows.
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="gu">## Not verified</span>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="k">-</span><span class="w"> </span>What was not checked, what is a draft, what not to trust.
+<h2 id="5-how-to-write-the-page">5 · How to write the page<a class="headerlink" href="#5-how-to-write-the-page" title="Permanent link">&para;</a></h2>
+<p>The summary page is for a scientist who was not in the session. They read the headline and the answer, perhaps
+the strip of findings, and then choose the next prompt. Write for that reader. Conciseness wins over
+completeness: what does not change the answer goes into a fold ("Details") or onto the record page.</p>
+<p><strong>The voice.</strong> Write as the Results section and the abstract of a good paper: plain scientific English, connected
+sentences, the past tense for what was observed, "we" where it is natural, and the biology as the subject of the
+sentence ("Microglia shifted toward ...", not "The analysis of step 8 showed ..."). One or two numbers per
+sentence. Write "in four of the five donors", not "4/5 donors".</p>
+<p><strong>What not to write.</strong></p>
+<ul>
+<li>A tally of verdicts as prose. The user's own example of what not to write: "Of five claims tested, two hold,
+  one holds in part, one runs the other way, and one cannot be checked with this dataset." The strip at the top
+  already shows the verdicts; the answer says what the biology is.</li>
+<li>Telegraphic fragments ("Same number, 28 genes shifted"). Write full sentences.</li>
+<li>Codes and internal labels in running text: step numbers, file names, model ids, factor ids, mode names, column
+  names. Say what a thing is ("a complement-rich microglial program"), and keep its code for the Details fold.</li>
+<li>"the preprint", "the dataset", "the model" before you have said which one.</li>
+<li>The procedure where a result should be ("We ran a test of abundance and then plotted ..."). The approach has
+  its own place in the introduction.</li>
+<li>Stacked hedges ("may possibly suggest a potential trend"). Say once how strong the evidence is.</li>
+</ul>
+<p><strong>Before and after.</strong> A note written during the session, and the same result written for the page:</p>
+<blockquote>
+<p>Before: Abundance test done. No loss of neuron clusters (q = 0.88, 0.23); microglia flat (4.26% vs 4.36%);
+<code>&lt;k&gt;:&lt;DraftName&gt;</code> up (log2FC = +1.2), endothelial cluster down (log2FC = -1.32, q = 5.5e-4). See step 6.</p>
+<p>After: We found no reduction of any neuronal program or cell cluster in dementia. The proportion of microglia
+was similar in the two groups (4.3% and 4.4%), but within them a complement-rich program was about twice as
+abundant in dementia. A capillary endothelial program decreased from 3.2% to 0.5% of transcripts.</p>
+</blockquote>
+<p><strong>Choosing the findings.</strong> Three to six findings, each one result that can stand alone, with a heading that
+states the result ("Microglia shift toward a complement-rich state without a change in number"), not a topic
+("Microglia") and never a file name. Order them as the story goes, and say that story in "What follows".</p>
+<ul>
+<li><strong>Negative results are findings.</strong> "No neuronal program was reduced" is a result, when it was tested.</li>
+<li><strong>Strength comes from independent units:</strong> donors, animals, samples, sections from different blocks. A small
+  p value over thousands of pixels or over sections of one donor is not strong evidence; say what the unit was.</li>
+<li><strong>Check before you write</strong> every statement of absence ("no program was reduced") and every quantifier ("most",
+  "every", "never", "all donors") against the tables. If you cannot check it, do not write it.</li>
+<li><strong>Tag each finding honestly.</strong> When the session checked claims (of a paper, of the user), give each finding
+  a <code>Claim:</code> line and a verdict: <code>Holds</code>, <code>Holds in part</code>, <code>Runs the other way</code>, <code>Cannot be checked</code>, or
+  <code>Not in the study</code> (<code>New</code>) for a result no claim made. Give every finding a strength: <code>Solid</code> (holds across
+  independent units, by more than one measure), <code>Suggestive</code> (consistent, but few units or one measure),
+  <code>Exploratory</code> (seen, not tested); a claim that cannot be checked needs none. Any other short tag is shown plainly; use it for a second set of your own
+  (a direction, a region). A note in brackets goes beside the tags: <code>Solid (for "no loss")</code>.</li>
+<li>A claim that cannot be checked with these data is still a finding: say in two sentences why not.</li>
+</ul>
+<p><strong>The introduction</strong>, in three parts, for the reader who was not there:</p>
+<ul>
+<li><strong>The question</strong>: the background a newcomer needs (the tissue, the disease, the study being checked, in a few
+  sentences), then the questions that were asked, restated faithfully from <code>request.md</code>.</li>
+<li><strong>The approach</strong>: the data first (which Datasets, how many samples and donors, the platform and what it
+  measures), then the steps taken, as prose, in the order of the reasoning, not of the step numbers.</li>
+<li><strong>What follows</strong>: the story of the findings in a few sentences, naming them ("Finding 2" becomes a link).</li>
+</ul>
+<p><strong>Terms.</strong> List every word on the page that a biologist outside the group would not know (program, cell
+cluster, share, q, a box or window you placed), each with one sentence. They are shown in a fold.</p>
+<p><strong>Limits.</strong> What the results do not show: the number of independent units, what was not checked, units that are
+not independent, a difference in tissue make-up, genes missing from the panel. Say here, once, that names
+written by you are drafts that no one has reviewed. Put here also what was not verified.</p>
+<p><strong>Next steps.</strong> Two to four prompts the researcher could paste as they are, each with one line on what it would
+establish ("Settles: whether the difference is tissue make-up"). A good prompt names what to run and what to
+show; a prompt that needs the user's decision says so.</p>
+<p><strong>Lengths.</strong> These are advice: <code>report.py</code> prints a warning, never cuts and never stops.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Advice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Headline</td>
+<td>the question, under 120 characters; the rest goes into <code>Standfirst:</code></td>
+</tr>
+<tr>
+<td>Answer</td>
+<td>one paragraph, about 110 words or fewer</td>
+</tr>
+<tr>
+<td>Findings</td>
+<td>at most 6; join those that belong together, or move some to "More figures"</td>
+</tr>
+<tr>
+<td>Text of a finding</td>
+<td>two to four sentences, about 90 words; the rest under <code>#### Details</code></td>
+</tr>
+<tr>
+<td>Headings and figure titles</td>
+<td>words that state a result or say what is shown, never a file name</td>
+</tr>
+</tbody>
+</table>
+<p>A finding without a figure is fine. A missing introduction, request, limits or next steps gets a warning.</p>
+<h2 id="6-choosing-the-figure-for-a-finding">6 · Choosing the figure for a finding<a class="headerlink" href="#6-choosing-the-figure-for-a-finding" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>One figure that shows the claim</strong>, at full width. Choose the figure in which a reader sees the result at
+  once; put the others under "More figures" or leave them on the record page.</li>
+<li><strong>A figure of many panels</strong>: when only some panels carry the claim, show that slice with <code>Crop:</code> (a part of
+  the figure's width, from 0 to 1, such as <code>0-0.55</code>); a click opens the whole figure. Better still, make a
+  figure of one panel when only one matters (<a href="https://github.com/seqscope/cartoagent-lite/blob/main/skills/present-results/reference/plots.md"><code>reference/plots.md</code></a>).</li>
+<li><strong>A <code>Look:</code> line</strong> says what to look at, or gives the legend. A colour in front (<code>#22d3ee cyan = &lt;program&gt;;
+  grey = the rest</code>) draws a small patch; a colour word alone draws none.</li>
+<li><strong>Many comparable units</strong> (one field per donor, one panel per sample): give them to a switcher under "Look
+  for yourself" (<code>### Fields:</code>), one set per folder of pictures, with <code>Groups:</code> to put the pictures into rows
+  (parts of the file names, such as <code>control, treated</code>). A picture is named by its file name without that
+  part, so give the files names a reader understands. The finding then shows one figure that sums them up.</li>
+<li><strong>A table the reader will want to sort</strong> (the programs that differ, with their numbers): <code>### Table:</code> with
+  <code>Columns:</code> to pick and name the columns in the words of the page. The page shows every row of the file (the
+  first 500): to show only some rows (those that differ), write a table that holds only them, in a step.</li>
+<li><strong>Every "More figures" entry has a readable title</strong> and one line on what it shows:
+  <code>- &lt;path&gt; | Share of each program per section | Control against treated, the 16 smallest q values.</code></li>
+<li>All paths are inside the results folder. A missing file, a path outside the folder, or a file that is not a
+  PNG, JPEG or GIF is left off with a warning; the rest is built.</li>
+</ul>
+<h2 id="7-at-the-end-write-notesmd-then-build">7 · At the end: write notes.md, then build<a class="headerlink" href="#7-at-the-end-write-notesmd-then-build" title="Permanent link">&para;</a></h2>
+<p>Write <code>results/notes.md</code> in this form. Each part has a short example; replace it. Only the parts you need: a
+part that is missing is left off the page (and a warning says which parts a reader will miss).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gh"># Do microglia change state in the lesion core compared with the tissue around it?</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>Kicker: Microglia · mouse spinal cord · spatial transcriptomics
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>Standfirst: A comparison of the lesion core with the tissue 500 µm around it, in six sections of three animals.
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>Source: Preprint: &lt;authors&gt; &lt;year&gt;, &quot;&lt;title&gt;&quot;, https://doi.org/&lt;doi&gt;
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>In all three animals, microglia in the lesion core <span class="gs">**shifted toward a complement-rich state**</span> while their number
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>was unchanged. Astrocytes around the core were <span class="gs">**fewer, not more**</span>, as had been expected. Whether the shift
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>depends on the age of the lesion could not be examined, because all sections were taken at one time point.
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="gu">## Key counts</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="k">-</span><span class="w"> </span>6 | sections
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="k">-</span><span class="w"> </span>3 | animals
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="k">-</span><span class="w"> </span>480 | genes
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="gu">## Introduction</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="gu">### The question</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>&lt;Background a newcomer needs, in a few sentences.&gt; We asked whether microglia in the lesion core differ in
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>state or in number from those around it, and which genes mark the difference.
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="gu">### The approach</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>We analysed &lt;platform&gt; data from six sections of three animals; the assay measures 480 genes and records where
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>each molecule lies. We described the tissue by gene programs fitted from the molecules, compared their share
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>between the core and the rim in each animal, and then looked at matched fields of both.
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="gu">### What follows</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>Finding 1 describes the shift of microglial state, and Finding 2 the loss of astrocytes around the core.
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="gu">## Terms</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Program**</span>: a group of genes found together in the same small spots of tissue.
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Share**</span>: the percentage of all RNA molecules in a region that belong to one program.
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="gu">## Overview</span>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>Title: Where the programs lie
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>Figure: 03-overview/overview.png
+<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>All programs in their colours on one section; the lesion core is outlined.
+<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>
+<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a><span class="gu">## Findings</span>
+<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a><span class="gu">### Microglia shift toward a complement-rich state without a change in number</span>
+<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>Tags: Holds in part; Suggestive (three animals)
+<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a>Claim: Inflammatory microglia increase in the lesion
+<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a>Glance: Microglia changed in state, not in number.
+<a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a>Figure: 05-fields/microglia.fields.png
+<a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a>Crop: 0-0.55
+<a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a>Look: <span class="ni">#22d3ee</span> cyan = the complement-rich program; <span class="ni">#f59e0b</span> amber = the resting program; grey = the rest.
+<a id="__codelineno-2-43" name="__codelineno-2-43" href="#__codelineno-2-43"></a>The share of microglia was similar in the core and the rim (<span class="gs">**4.3% and 4.4%**</span>). Within them, however, a
+<a id="__codelineno-2-44" name="__codelineno-2-44" href="#__codelineno-2-44"></a>complement-rich program was about twice as abundant in the core, in all three animals.
+<a id="__codelineno-2-45" name="__codelineno-2-45" href="#__codelineno-2-45"></a><span class="gu">#### Details</span>
+<a id="__codelineno-2-46" name="__codelineno-2-46" href="#__codelineno-2-46"></a><span class="k">-</span><span class="w"> </span>Complement-rich program: 1.0% in the rim, 2.3% in the core (medians of the animals).
+<a id="__codelineno-2-47" name="__codelineno-2-47" href="#__codelineno-2-47"></a><span class="k">-</span><span class="w"> </span>Source table: <span class="sb">`06-tables/microglia_by_animal.tsv`</span>.
+<a id="__codelineno-2-48" name="__codelineno-2-48" href="#__codelineno-2-48"></a>
+<a id="__codelineno-2-49" name="__codelineno-2-49" href="#__codelineno-2-49"></a><span class="gu">## Look for yourself</span>
+<a id="__codelineno-2-50" name="__codelineno-2-50" href="#__codelineno-2-50"></a><span class="gu">### Fields: One field per section</span>
+<a id="__codelineno-2-51" name="__codelineno-2-51" href="#__codelineno-2-51"></a>Folder: 05-fields/microglia.fields.panels | Microglial programs
+<a id="__codelineno-2-52" name="__codelineno-2-52" href="#__codelineno-2-52"></a>Groups: core, rim
+<a id="__codelineno-2-53" name="__codelineno-2-53" href="#__codelineno-2-53"></a>Legend: cyan = the complement-rich program; amber = the resting program
+<a id="__codelineno-2-54" name="__codelineno-2-54" href="#__codelineno-2-54"></a>One 500 µm field of each section.
+<a id="__codelineno-2-55" name="__codelineno-2-55" href="#__codelineno-2-55"></a><span class="gu">### Table: Programs that differ</span>
+<a id="__codelineno-2-56" name="__codelineno-2-56" href="#__codelineno-2-56"></a>File: 06-tables/programs_that_differ.tsv
+<a id="__codelineno-2-57" name="__codelineno-2-57" href="#__codelineno-2-57"></a>Columns: program=Program, name=Draft name, rim_pct=Rim %, core_pct=Core %, log2fc=log2 fold
+<a id="__codelineno-2-58" name="__codelineno-2-58" href="#__codelineno-2-58"></a>Sort: -log2fc
+<a id="__codelineno-2-59" name="__codelineno-2-59" href="#__codelineno-2-59"></a>Programs with q below 0.05. Names are drafts that no one has reviewed.
+<a id="__codelineno-2-60" name="__codelineno-2-60" href="#__codelineno-2-60"></a><span class="gu">### More figures</span>
+<a id="__codelineno-2-61" name="__codelineno-2-61" href="#__codelineno-2-61"></a><span class="k">-</span><span class="w"> </span>04-abundance/abundance.png | Share of each program per section | Core against rim, every program.
+<a id="__codelineno-2-62" name="__codelineno-2-62" href="#__codelineno-2-62"></a>
+<a id="__codelineno-2-63" name="__codelineno-2-63" href="#__codelineno-2-63"></a><span class="gu">## Limits</span>
+<a id="__codelineno-2-64" name="__codelineno-2-64" href="#__codelineno-2-64"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Sample size.**</span> Three animals; the q values treat sections as independent, which they are not.
+<a id="__codelineno-2-65" name="__codelineno-2-65" href="#__codelineno-2-65"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Names.**</span> The program names were written by the agent and have not been reviewed.
+<a id="__codelineno-2-66" name="__codelineno-2-66" href="#__codelineno-2-66"></a>
+<a id="__codelineno-2-67" name="__codelineno-2-67" href="#__codelineno-2-67"></a><span class="gu">## Next steps</span>
+<a id="__codelineno-2-68" name="__codelineno-2-68" href="#__codelineno-2-68"></a><span class="k">1.</span> Settles: whether the shift depends on the age of the lesion.
+<a id="__codelineno-2-69" name="__codelineno-2-69" href="#__codelineno-2-69"></a>   Prompt: Repeat the core against rim comparison on the sections taken at 7 and 28 days, one value per animal.
+<a id="__codelineno-2-70" name="__codelineno-2-70" href="#__codelineno-2-70"></a>
+<a id="__codelineno-2-71" name="__codelineno-2-71" href="#__codelineno-2-71"></a><span class="gu">## Rules applied</span>
+<a id="__codelineno-2-72" name="__codelineno-2-72" href="#__codelineno-2-72"></a><span class="k">-</span><span class="w"> </span>Normal samples only (the user&#39;s request): left out 41 Datasets.
+<a id="__codelineno-2-73" name="__codelineno-2-73" href="#__codelineno-2-73"></a><span class="k">-</span><span class="w"> </span>At least 3 technologies for a tissue (a default; state another number to change it): left out 6 Datasets.
+<a id="__codelineno-2-74" name="__codelineno-2-74" href="#__codelineno-2-74"></a><span class="k">-</span><span class="w"> </span>The same genes on every panel (always kept): left out 2 technologies.
+<a id="__codelineno-2-75" name="__codelineno-2-75" href="#__codelineno-2-75"></a>
+<a id="__codelineno-2-76" name="__codelineno-2-76" href="#__codelineno-2-76"></a><span class="gu">## Step 4</span>
+<a id="__codelineno-2-77" name="__codelineno-2-77" href="#__codelineno-2-77"></a>What this step did and found, in a few sentences, with the numbers and codes a record needs.
+<a id="__codelineno-2-78" name="__codelineno-2-78" href="#__codelineno-2-78"></a>
+<a id="__codelineno-2-79" name="__codelineno-2-79" href="#__codelineno-2-79"></a><span class="gu">## Not verified</span>
+<a id="__codelineno-2-80" name="__codelineno-2-80" href="#__codelineno-2-80"></a><span class="k">-</span><span class="w"> </span>Anything else for the record page.
 </code></pre></div>
-<p><strong>The summary gives the answer.</strong> Write one line for each question the user asked; in a comparison of sets, one
-line for each set with a figure (what it is, the answer, and the step that shows it) and one line for each set
-without a figure, with the reason (the rule it failed). For a comparison, say where the thing is clear,
-where it is faint, and where it is absent or was not compared. Counts of a search, settings, code and file paths
-do not belong in the summary; put them in the note of their step.</p>
+<ul>
+<li>The headline, the lines <code>Kicker:</code>, <code>Standfirst:</code> and <code>Source:</code>, the answer (<code>**bold**</code> is set in the accent
+  colour: two or three key phrases), <code>## Key counts</code>, <code>## Introduction</code>, <code>## Terms</code>, <code>## Overview</code>,
+  <code>## Findings</code>, <code>## Look for yourself</code>, <code>## Limits</code> and <code>## Next steps</code> make the summary page. <code>## Rules
+  applied</code>, every <code>## Step N</code> and any other <code>##</code> section go to the record page.</li>
+<li>Under a finding the lines <code>Tags:</code>, <code>Claim:</code>, <code>Glance:</code>, <code>Figure:</code>, <code>Crop:</code> and <code>Look:</code> are each optional.
+  With a <code>Claim:</code> on any finding the strip at the top reads "The claims, at a glance". <code>Glance:</code> is the one
+  full sentence of the strip; without it the heading is used.</li>
+<li>A prompt may be a fenced block on the lines below <code>Prompt:</code> when it is long.</li>
+<li><code>## Step N</code>: a few sentences per step, for the record page. They are no longer the main text; the codes, ids
+  and numbers that the summary page leaves out belong here.</li>
+<li>Notes without <code>## Findings</code> (the earlier form) still build, with a warning: the summary page then shows only
+  the headline, the answer and a link to the record page.</li>
+</ul>
 <p><strong>Rules applied.</strong> When rules decided which Datasets were used (a survey of the catalog, a comparison across
 technologies), list them under <code>## Rules applied</code> in <code>notes.md</code>. One line per rule: the rule, where it came from,
 and how many Datasets it left out. There are three kinds of rule, and each line says which it is:</p>
@@ -2450,66 +2712,64 @@ and how many Datasets it left out. There are three kinds of rule, and each line 
   default. The skill says which rules these are.</li>
 </ul>
 <p>Where a default gave way to the request, say so in the line of that rule. Keep the list short: a count per rule,
-not the Datasets; a rule that left out none still gets its line. The page shows the list as a block of its own
-directly under the summary, above "Main figures". When the survey wrote a table <code>rules_applied.tsv</code> in its step
+not the Datasets; a rule that left out none still gets its line. The record page shows the list as a block of
+its own, after the Datasets and above the steps. When the survey wrote a table <code>rules_applied.tsv</code> in its step
 folder, take the counts from it, but not the kind: the table says where each value was set (the settings file,
 an option, a file of the user's), so a rule that the user stated with the value of a default reads as a default
 there. Until you write the section, the page shows that table in its place. After a survey or a comparison
 figure, <code>report.py</code> prints one line when the section is missing; the page is written all the same.</p>
-<p>Then build the two files and read what the script prints:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python3<span class="w"> </span><span class="s2">"</span><span class="nv">$LITE</span><span class="s2">/cartoagent_lite/report.py"</span><span class="w"> </span>results
+<p>Then build the files and read what the script prints:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python3<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$LITE</span><span class="s2">/cartoagent_lite/report.py&quot;</span><span class="w"> </span>results
 </code></pre></div>
 <ul>
-<li><code>results/&lt;name&gt;-summary.html</code>: the page to view. One file with your summary, the rules applied, a list of the main
-  figures, the Datasets, and the steps in the order of their numbers: every figure once and inside the file, its caption, the
-  first rows of the small tables and the commands of each step. Working steps are folded. It opens without a
-  network.</li>
-<li><code>results/&lt;name&gt;-results.zip</code>: all the results under one top folder, with the page, <code>index.md</code> and
-  <code>MANIFEST.tsv</code>, the list of every file with its size.</li>
+<li><code>results/&lt;name&gt;-summary.html</code>: the page to read. The question, the answer, the findings at a glance, the
+  introduction, the findings with their figures, "Look for yourself", what the results do not show, and the
+  next steps with a Copy button. It links to the record page.</li>
+<li><code>results/&lt;name&gt;-record.html</code>: the record. The request, the Datasets, the rules applied, then every step in
+  order with its note, the figures page one does not show, the first rows of its tables, its files and its
+  commands; working steps folded; at the end what was done to keep the pages under their size.</li>
+<li><code>results/&lt;name&gt;-results.zip</code>: all the results under one top folder, with both pages, <code>index.md</code>, <code>notes.md</code>,
+  <code>request.md</code>, the log and <code>MANIFEST.tsv</code>, the list of every file with its size.</li>
+<li>Each page is one file with its pictures inside; it opens without a network, in a light or a dark look. The
+  summary page links to the record page by its file name, so the two stay in one folder.</li>
 <li><code>&lt;name&gt;</code> is the folder's name and the date and minute of the first step; <code>--name NAME</code> sets another.</li>
-<li>The page stays under 20 MB (<code>--max-mb N</code>) and uses the room it has: main figures (of result steps and of
-  steps without a mark) are shown as large as fits, up to their own size and up to 6000 pixels; working pictures
-  come after, are made small first and then only named. One note at the top says what was done. The Datasets
-  under the summary are those of the main figures; those named only in other steps follow in a fold.</li>
-<li>A very large figure. A picture above 100 million pixels cannot be made smaller for the page. The page then
-  shows its preview (<code>figure_preview.png</code>), or the picture without its frame, in its place, and one line under
-  it says that the full picture is in the ZIP, with its size in pixels. Only a picture with no preview is named and not shown. <code>report.py</code> prints a
-  line in both cases: tell the user. <code>platform_panels.py draw</code> keeps <code>figure.png</code> under that size by itself.</li>
+<li>The summary page stays under 20 MB (<code>--max-mb N</code>), the record page under the same (<code>--record-mb N</code>). The
+  figures of the findings stay the largest; pictures of a switcher and working pictures are made small first.</li>
+<li>Read every <code>warning:</code> line. Fix what it names in <code>notes.md</code> (a missing file, a heading that reads like a file
+  name, a text that is too long) and run it again. Tell the user of a warning you leave.</li>
 <li>Files above 50 MB and working folders (<code>work</code>, <code>tiles</code>, <code>tmp</code>, <code>cache</code>, <code>punkst</code>) are left out of the ZIP and
-  named in it; <code>--include-large</code> puts them in. Tell the user when files were left out.</li>
-<li>A compact ZIP, to share or to host. When the user wants to send the results to others or put them on a web
-  page, add <code>--compact</code>. It writes <code>results/&lt;name&gt;-compact.zip</code> beside the other two: the page, the notes, every
-  preview picture and every other file up to 1.5 MB (<code>--compact-mb N</code>). Tables, captions, settings and spec
-  files are as a rule that small. It leaves out the single panels of a figure and every larger file, a table
-  too, such as a full-size figure whose preview is inside. Its <code>MANIFEST.tsv</code> names what was left out, with the
-  size and the path in the full ZIP, and its page says where such a file is. Give it as a third file, say what
-  it leaves out, and say that the full ZIP holds everything. Sharing or hosting it is still the user's step, or
-  needs the user's yes.</li>
-<li>Inside the ZIP a file whose name is used in two step folders gets its folder's name in front, so no two
-  files download under one name. Nothing on disk is renamed.</li>
-<li><code>index.html</code> (the same page under its old name) and <code>index.md</code> are written too. Do not hand them over.</li>
-<li>Run it again after a new step or a change of the notes. Nothing is uploaded.</li>
+  named; <code>--include-large</code> puts them in. Tell the user when files were left out.</li>
+<li>A compact ZIP, to share or to host: add <code>--compact</code> when the user wants to send the results to others or put
+  them on a web page. It writes <code>results/&lt;name&gt;-compact.zip</code> with both pages, the notes, every preview picture
+  and every other file up to 1.5 MB (<code>--compact-mb N</code>). Give it as a further file, say what it leaves out, and
+  say that the full ZIP holds everything. Sharing or hosting it is still the user's step, or needs the user's yes.</li>
+<li><code>index.html</code> (a copy of the summary page) and <code>index.md</code> are written too. Do not hand them over.</li>
+<li>Run it again after a new step or a change of the notes: the pages and ZIPs of the run before are replaced,
+  also when <code>--name</code> changed. Nothing is uploaded.</li>
 </ul>
-<h2 id="6-hand-the-two-files-over">6 · Hand the two files over<a class="headerlink" href="#6-hand-the-two-files-over" title="Permanent link">&para;</a></h2>
+<h2 id="8-hand-the-files-over">8 · Hand the files over<a class="headerlink" href="#8-hand-the-files-over" title="Permanent link">&para;</a></h2>
 <p>Never upload or publish to an outside or hosted service, and never commit, push or open a pull request, unless
 the user said yes to that one thing. A private download inside the product the user is talking to you in is not
 an upload: do it. You often cannot tell which product you run in, so do this everywhere:</p>
 <ol>
-<li>Check that both files exist and are not empty.</li>
+<li>Check that the summary page, the record page and the ZIP exist and are not empty.</li>
 <li>If your tool has its own way to give a file to the user (attach it to the chat, a download link the tool
-   makes, the user's own private file library in this product), use it for these two files in the same turn.
-   Give only a link the tool returned. Where you can, check that it opens; say "checked" only when you did.</li>
-<li>If there is no such way, or it failed, say so in one sentence and give the two full paths. Never write a link
+   makes, the user's own private file library in this product), use it in the same turn for the summary page
+   and the ZIP, and for the record page too, so that the link between the pages works after a download into one
+   folder. Give only a link the tool returned. Where you can, check that it opens; say "checked" only when you
+   did.</li>
+<li>If there is no such way, or it failed, say so in one sentence and give the full paths. Never write a link
    you made up, and never present a path inside your sandbox as something the user can click.</li>
-<li>Then offer what needs the user's yes (for example a branch with the two files), and wait.</li>
+<li>Then offer what needs the user's yes (for example a branch with the files), and wait.</li>
 </ol>
-<p>On the user's own computer the two full paths are enough. In a cloud session or a chat sandbox the files are on
-a computer that is cleared after a time without use: hand them over at once and say so.
+<p>On the user's own computer the full paths are enough. In a cloud session or a chat sandbox the files are on a
+computer that is cleared after a time without use: hand them over at once and say so.
 <code>$LITE/docs/presenting_results.md</code> says what is known about each product.</p>
 <p>Then, in the chat, in this order:</p>
 <ol>
-<li>the two files, each with its full path and size, and how the user gets them;</li>
-<li>the numbered list of the steps, one line each;</li>
+<li>the summary page and the ZIP, each with its full path and size, and how the user gets them; the record page
+   lies beside the summary page and is also inside the ZIP;</li>
+<li>the answer in two or three sentences, as on the page;</li>
 <li>what not to trust, and plainly what was not verified.</li>
 </ol>
 <p>Name no other file, unless the user asks for one.</p>
@@ -2631,10 +2891,10 @@ a computer that is cleared after a time without use: hand them over at once and 
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>

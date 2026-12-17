@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -2493,7 +2493,7 @@ that makes a chat work, and we did not look for one.</p>
 script prints:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>https://cartostore.s3.amazonaws.com/.../catalog.yaml could not be read (...): check the address; if it is right, the network settings of this session must allow cartostore.s3.amazonaws.com.
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>The CartoStore index (https://cartostore.s3.amazonaws.com/metadb/datasets.parquet) could not be read (...): allow the host cartostore.s3.amazonaws.com, or give the Dataset's s3:// address.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>The CartoStore index (https://cartostore.s3.amazonaws.com/metadb/datasets.parquet) could not be read (...): allow the host cartostore.s3.amazonaws.com, or give the Dataset&#39;s s3:// address.
 </code></pre></div>
 <p>The part in brackets is the reason, for example a refused connection or <code>HTTP 404</code>.</p>
 <p><strong>Why.</strong> Your tool, your session or your network does not let commands reach the host. The scripts read the data
@@ -2686,14 +2686,14 @@ taken back.</p>
 <li>If the results folder is gone, the steps must be run again. The punkst that was downloaded before is used
   again only while the working folder is still there.</li>
 <li>If a usage limit stopped the agent, wait for the reset and then ask it to continue in the same way.</li>
-<li>On the web, download the two files as soon as a result matters to you.</li>
+<li>On the web, download the files as soon as a result matters to you.</li>
 <li>Some work is for a server, not for a chat: the full tissue-domain map takes hours per Sample. See the third table
   on the <a href="../../skills/">skills page</a>.</li>
 </ul>
 <h2 id="the-files-cannot-be-downloaded-from-a-cloud-session">The files cannot be downloaded from a cloud session<a class="headerlink" href="#the-files-cannot-be-downloaded-from-a-cloud-session" title="Permanent link">&para;</a></h2>
-<p><strong>What you see.</strong> The agent gives two paths, but you cannot open them: they are on the cloud computer, not on
+<p><strong>What you see.</strong> The agent gives paths, but you cannot open them: they are on the cloud computer, not on
 yours. Or it gives a download link, and the link does not work.</p>
-<p><strong>Why.</strong> The agent is told to give the two files in the product's own private way and to give only a link the
+<p><strong>Why.</strong> The agent is told to give the files in the product's own private way and to give only a link the
 product returned. Both products have such a way, as the owner of the repository saw on 2026-12-04:</p>
 <table>
 <thead>
@@ -2716,20 +2716,21 @@ product returned. Both products have such a way, as the owner of the repository 
 <p><strong>What to do.</strong></p>
 <ul>
 <li>In Claude Code on the web, look at <strong>Outputs</strong> in the panel at the right of the session first.</li>
-<li>If there is no download, or the link does not work, ask again for the two files. The owner did not say what
-  helped when a link of ChatGPT failed, and we have not tried this request there:<div class="highlight"><span class="filename">Type this as a follow-up</span><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>I cannot open those paths or links from my computer. Give me the summary page and the ZIP again as downloads inside this product, and check that the downloads work. Build nothing again. If you cannot, say so and tell me the ways out that need my yes. Upload nothing to outside services.
+<li>If there is no download, or the link does not work, ask again for the files. The owner did not say what
+  helped when a link of ChatGPT failed, and we have not tried this request there:<div class="highlight"><span class="filename">Type this as a follow-up</span><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>I cannot open those paths or links from my computer. Give me the summary page, the record page and the ZIP again as downloads inside this product, and check that the downloads work. Build nothing again. If you cannot, say so and tell me the ways out that need my yes. Upload nothing to outside services.
 </code></pre></div>
 </li>
 </ul>
 <ul>
-<li>If only the ZIP fails, ask for the summary page first; it holds every figure. For one or two Datasets a
-  summary page is about 7 to 11 MB and a ZIP 10 to 90 MB; a whole-catalog run gave 14 MB and 255 MB.</li>
+<li>If only the ZIP fails, ask for the summary page and the record page first. The summary page holds the
+  figures of the findings, and the record page the other figures of the steps. A page stays under 20 MB; the ZIP
+  of the whole-catalog run was 255 MB.</li>
 <li>A way out other than a download (a branch, a pull request, a hosted page) needs your yes. The agent does
   nothing of the kind by itself.</li>
 <li>Download at once: the cloud computer is not kept for ever.</li>
 </ul>
-<p>The setup pages say more: <a href="../../start/claude-code-web/#get-your-two-files">Claude Code on the web</a>,
-<a href="../../start/chatgpt-web/#get-your-two-files">ChatGPT</a>.</p>
+<p>The setup pages say more: <a href="../../start/claude-code-web/#get-your-files">Claude Code on the web</a>,
+<a href="../../start/chatgpt-web/#get-your-files">ChatGPT</a>.</p>
 <h2 id="a-skill-needs-your-browser">A skill needs your browser<a class="headerlink" href="#a-skill-needs-your-browser" title="Permanent link">&para;</a></h2>
 <p><strong>What you see.</strong> The agent says it cannot do the request in this session, because it needs your browser with
 CartoScope open.</p>
@@ -2789,7 +2790,7 @@ Dataset per technology where you wanted several sections, a field size, a model.
 <p><strong>Why.</strong> Where your request says nothing, a skill fills the gap with a <a href="../../reference/glossary/#default">default</a>.
 Your request always comes first: a default never removes or changes what you asked for. The agent should say which
 defaults it applies before the work starts, and the <a href="../../reference/glossary/#rules-applied">Rules applied</a> list
-on the summary page marks each rule as your request, a default, or a rule that is always kept.</p>
+on the record page marks each rule as your request, a default, or a rule that is always kept.</p>
 <p><strong>What to do.</strong></p>
 <ul>
 <li>Say what you want in plain words, and ask the agent to run the affected step again. For example, "show all
@@ -2912,10 +2913,10 @@ you use, what you typed, and the message the agent showed. Do not include a pass
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>

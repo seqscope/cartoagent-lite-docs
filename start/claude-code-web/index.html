@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -678,10 +678,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#get-your-two-files" class="md-nav__link">
+  <a href="#get-your-files" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Get your two files
+        Get your files
       
     </span>
   </a>
@@ -2431,10 +2431,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#get-your-two-files" class="md-nav__link">
+  <a href="#get-your-files" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Get your two files
+        Get your files
       
     </span>
   </a>
@@ -2616,7 +2616,8 @@ Owner to allow it, or to add cartoagent-lite for everyone.</p>
    refuses that one, and we have not tried it in Claude. Take the file <code>cartoagent-lite-&lt;version&gt;.zip</code> from the
    <a href="https://github.com/seqscope/cartoagent-lite/releases">Releases page</a> of the repository; you need no GitHub
    account for that. If you have a copy of the repository on your computer, you can make the same file with
-   <code>python3 scripts/make_plugin_zip.py ../cartoagent-lite.zip</code>.</li>
+   <code>python3 scripts/make_plugin_zip.py ..</code> after committing your changes: it writes the ZIP into the folder
+   above the copy, with the commit in its name.</li>
 <li>On the page that lists Connectors and Skills, open <strong>Add</strong> and choose <strong>Upload plugin</strong>. Select the ZIP.</li>
 </ol>
 <p>The owner says that a ZIP can be uploaded as a plugin, in Claude and in ChatGPT. We did not see the steps: the
@@ -2637,7 +2638,13 @@ the form GitHub makes; in Claude neither was tried.</p>
 <li>The switch <strong>Sync automatically</strong> updates the plugin whenever the repository changes. The owner notes that it
   works only when the GitHub App is connected. The GitHub App is what connects Claude to a GitHub account. You
   do not need it: without it, check for updates by hand after the repository has changed.</li>
-<li><strong>Uploaded as a ZIP:</strong> take the newest plugin ZIP and upload it again.</li>
+<li><strong>Uploaded as a ZIP:</strong> take the newest plugin ZIP and upload it again. The name of the file says which
+  version it is: <code>cartoagent-lite-0.2.1-g1a2b3c4.zip</code> is version 0.2.1, made from the commit that starts with
+  <code>1a2b3c4</code>. The file <code>cartoagent-lite/VERSION</code> inside the ZIP gives the same, with the whole commit and its
+  date. Compare the commit with the newest one in the
+  <a href="https://github.com/seqscope/cartoagent-lite/commits/main">list of commits</a>. The ZIP on the
+  <a href="https://github.com/seqscope/cartoagent-lite/releases">Releases page</a> is made when a version is released,
+  so it can be older than the newest commit; a plugin added as a marketplace takes the newest commit.</li>
 </ul>
 <figure>
   <a class="open-picture" href="../../assets/claude-code-web/manage-marketplaces.jpg" title="Open the picture at its full size"><img alt="The dialog Manage marketplaces with one row, cartoagent-lite, marked Synced, with a synced commit, and an open menu with Check for updates, a switch Sync automatically that is off, and Remove" src="../../assets/claude-code-web/manage-marketplaces.jpg" /></a>
@@ -2690,7 +2697,7 @@ agent should tell you the same in its own words.</p>
 <p>Type your request in the same session, or in a new one. Name the Dataset by its full address, from <code>s3://</code> to
 <code>catalog.yaml</code>.</p>
 <ul>
-<li><a href="../first-request/">Your first request</a> follows one analysis from the request to the two files.</li>
+<li><a href="../first-request/">Your first request</a> follows one analysis from the request to the files.</li>
 <li><a href="../../examples/">The examples</a> each start with a request you can paste.</li>
 <li><a href="../../ask/how-to-ask/">How to write a request</a> says what a good request holds.</li>
 </ul>
@@ -2698,14 +2705,16 @@ agent should tell you the same in its own words.</p>
 task, and you find it again at claude.ai/code.</p>
 <p>The skills that work in a live CartoScope page need a browser on your own computer. They are not for a cloud
 session (<a href="../../skills/">where each skill runs</a>).</p>
-<h2 id="get-your-two-files">Get your two files<a class="headerlink" href="#get-your-two-files" title="Permanent link">&para;</a></h2>
-<p>At the end of an analysis the agent builds two files without being asked: the
-<a href="../../reference/glossary/#summary-page">summary page</a> (<code>&lt;name&gt;-summary.html</code>, one file to open in a web
-browser) and the <a href="../../reference/glossary/#results-zip">ZIP of all results</a> (<code>&lt;name&gt;-results.zip</code>).</p>
+<h2 id="get-your-files">Get your files<a class="headerlink" href="#get-your-files" title="Permanent link">&para;</a></h2>
+<p>At the end of an analysis the agent builds three files without being asked: the
+<a href="../../reference/glossary/#summary-page">summary page</a> (<code>&lt;name&gt;-summary.html</code>, the page to read, one file to
+open in a web browser), the <a href="../../reference/glossary/#record-page">record page</a> (<code>&lt;name&gt;-record.html</code>, every
+step) and the <a href="../../reference/glossary/#results-zip">ZIP of all results</a> (<code>&lt;name&gt;-results.zip</code>).</p>
 <p>The panel at the right of the session has a part named <strong>Outputs</strong>. It lists the files the agent handed over.
-In the owner's session it listed three: the ZIP, the summary page and the agent's notes (<code>notes.md</code>, which is
-also inside the ZIP). The owner reports a download button for the summary page and for the ZIP. If you see no
-such button beside a file, click the name of the file.</p>
+In the owner's session of 2026-12-04 it listed three: the ZIP, the summary page and the agent's notes
+(<code>notes.md</code>, which is also inside the ZIP). The owner reports a download button for the summary page and for
+the ZIP. If you see no such button beside a file, click the name of the file. Not yet tried: the record page
+under <strong>Outputs</strong>. It is also inside the ZIP.</p>
 <figure>
   <a class="open-picture" href="../../assets/claude-code-web/outputs-panel.jpg" title="Open the picture at its full size"><img alt="The lower part of the right panel of a session: the line Compacted 1 hour ago, then Outputs with three files: a results ZIP, a summary HTML and notes.md" src="../../assets/claude-code-web/outputs-panel.jpg" /></a>
 <br />
@@ -2713,12 +2722,13 @@ such button beside a file, click the name of the file.</p>
   shortened on the screen: the first is <code>…-results.zip</code>, the second
   <code>…-summary.html</code>.</figcaption>
 </figure>
-<p>Download both files as soon as you have them: the cloud computer is not kept for ever.</p>
-<p>How large the files are depends on the analysis. For an analysis of one or two Datasets the summary page was
-about 7 to 11 MB and the ZIP 10 to 90 MB. The benchmark over the whole catalog gave a summary page of 14 MB
-and a ZIP of 255 MB, and the owner downloaded both.</p>
+<p>Download the files as soon as you have them: the cloud computer is not kept for ever. Keep the two pages in
+one folder: the summary page links to the record page by its file name.</p>
+<p>How large the files are depends on the analysis. A page stays under 20 MB. For an analysis of one or two
+Datasets the ZIP was 10 to 90 MB. The benchmark over the whole catalog gave a ZIP of 255 MB, and the owner
+downloaded it.</p>
 <p>If the agent gave only paths and <strong>Outputs</strong> is empty, ask:</p>
-<div class="highlight"><span class="filename">Type this as a follow-up</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>I cannot open those paths: they are on your computer, not on mine. Give me the summary page and the ZIP as downloads inside this product, and check that the downloads work. If you cannot, say so and tell me the ways out that need my yes. Upload nothing to outside services.
+<div class="highlight"><span class="filename">Type this as a follow-up</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>I cannot open those paths: they are on your computer, not on mine. Give me the summary page, the record page and the ZIP as downloads inside this product, and check that the downloads work. If you cannot, say so and tell me the ways out that need my yes. Upload nothing to outside services.
 </code></pre></div>
 <h2 id="how-long-it-takes">How long it takes<a class="headerlink" href="#how-long-it-takes" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2751,7 +2761,7 @@ there after the cloud computer was taken back. One session ran for 1 hour and 35
 <h2 id="sharing-a-session">Sharing a session<a class="headerlink" href="#sharing-a-session" title="Permanent link">&para;</a></h2>
 <p>A session has a share control at its top right. A shared session shows the line "Shared session. Visible to
 anyone with the link." Even so, the link opens only for people who are signed in to Claude: it is not a
-public web page. To show a result to somebody without a Claude account, send the two files.</p>
+public web page. To show a result to somebody without a Claude account, send the two pages.</p>
 <p>A shared session shows your whole conversation with the agent. Sharing is your own act; the agent never
 shares a session, and it uploads nothing unless you ask for that one item.</p>
 <h2 id="if-something-fails">If something fails<a class="headerlink" href="#if-something-fails" title="Permanent link">&para;</a></h2>
@@ -2791,7 +2801,7 @@ sync needs the GitHub App.</p>
   <a href="https://claude.com/docs/plugins/overview">Plugins overview</a>: the page of plugins, <strong>Add</strong> &gt; <strong>Add
   marketplace</strong>, and what an Owner controls</li>
 </ul>
-<p>The rules on handing over the two files are in
+<p>The rules on handing over the files are in
 <a href="https://github.com/seqscope/cartoagent-lite/blob/main/AGENTS.md">AGENTS.md</a> and
 <a href="https://github.com/seqscope/cartoagent-lite/blob/main/docs/presenting_results.md">docs/presenting_results.md</a>
 of the repository.</p>
@@ -2903,10 +2913,10 @@ of the repository.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>

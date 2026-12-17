@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -2377,15 +2377,15 @@ places, send one more message:</p>
    and <a href="../../skills/spatial-maps/"><code>spatial-maps</code></a>). A factor of <code>t12-f48</code> takes the colour of its partner
    in <code>t12-f24</code>, or a shade of the colour of a close factor, or a new colour. Then it draws both models on
    the same box.</li>
-<li><strong>It writes its notes and builds the two files</strong> (skill
+<li><strong>It writes its notes and builds the files to hand over</strong> (skill
    <a href="../../skills/present-results/"><code>present-results</code></a>).</li>
 </ol>
 <p>Before it starts, the agent tells you which <a href="../../reference/glossary/#default">defaults</a> it applies, because
 you said nothing about them: all genes that both tables share (362 here), the similarity computed on the gene
-tables as they are published, and a pair counts as a match only at a similarity of 0.5 or more. The same list is on the summary
+tables as they are published, and a pair counts as a match only at a similarity of 0.5 or more. The same list is on the record
 page under <a href="../../reference/glossary/#rules-applied">Rules applied</a>.</p>
 <h2 id="what-you-get-back">What you get back<a class="headerlink" href="#what-you-get-back" title="Permanent link">&para;</a></h2>
-<p>The answer of this run, as the agent wrote it on the summary page:</p>
+<p>The answer of this run, as the agent wrote it:</p>
 <ul>
 <li>Of the 24 factors of <code>t12-f24</code>, 23 have a one-to-one partner in <code>t12-f48</code> at a similarity of 0.5 or more.
   The middle value of these similarities is 0.96, and in 21 pairs each factor is the other's best partner.</li>
@@ -2443,13 +2443,10 @@ Factor 23 has almost no molecules in this box, so the box says nothing about it.
 colours, which is what matching factors should look like. The area at the lower left turns from olive and
 blue to dark olive: there <code>t12-f48</code> uses its factor 13, which is not the one-to-one partner of anything and
 so got a shade.</p>
-<p>At the end the agent hands over two files:</p>
-<ul>
-<li><code>compare-models-results-20261204-1806-summary.html</code>, the
-  <a href="../../reference/glossary/#summary-page">summary page</a> (5.0 MB, with the figures inside);</li>
-<li><code>compare-models-results-20261204-1806-results.zip</code>, the <a href="../../reference/glossary/#results-zip">results ZIP</a>
-  (7.8 MB, 38 files).</li>
-</ul>
+<p>At the end the agent hands over three files: the <a href="../../reference/glossary/#summary-page">summary page</a>, the
+<a href="../../reference/glossary/#record-page">record page</a> and the
+<a href="../../reference/glossary/#results-zip">results ZIP</a>. In this run the ZIP was
+<code>compare-models-results-20261204-1806-results.zip</code> (7.8 MB, 38 files).</p>
 <p>The name is made from the name of the results folder and the time of the first step, so yours will differ.
 The table to open first in the ZIP is the one whose name ends in <code>.compare-models.matched.tsv</code>, in the folder
 of step 2. It has one row per pair with the similarity, the runner-up, and the top genes the two factors
@@ -2497,7 +2494,7 @@ factors apart. Agreement by place works only for two models of one Dataset; the 
 of two Datasets.</p>
 <p><a href="../../ask/rules-and-defaults/">Your request comes first</a> explains how a rule you state replaces a default.</p>
 <h2 id="how-long-it-took">How long it took<a class="headerlink" href="#how-long-it-took" title="Permanent link">&para;</a></h2>
-<p>About 2 minutes from the first step to the two files, on a laptop (a Mac). The scripts themselves ran for
+<p>About 2 minutes from the first step to the files, on a laptop (a Mac). The scripts themselves ran for
 about 35 seconds: 3 seconds for the comparison by genes, 5 for the check, 7 for the molecules of the box
 (with the download of punkst), 16 and 3 for the two maps. The rest was the agent reading tables and looking
 at figures.</p>
@@ -2613,10 +2610,10 @@ Dataset was not read in this run.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>

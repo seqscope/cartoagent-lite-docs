@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -886,10 +886,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#at-the-end-the-two-files" class="md-nav__link">
+  <a href="#at-the-end-the-files" class="md-nav__link">
     <span class="md-ellipsis">
       
-        At the end: the two files
+        At the end: the files
       
     </span>
   </a>
@@ -901,6 +901,17 @@
     <span class="md-ellipsis">
       
         The summary page, from top to bottom
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-record-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The record page
       
     </span>
   </a>
@@ -2265,10 +2276,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#at-the-end-the-two-files" class="md-nav__link">
+  <a href="#at-the-end-the-files" class="md-nav__link">
     <span class="md-ellipsis">
       
-        At the end: the two files
+        At the end: the files
       
     </span>
   </a>
@@ -2280,6 +2291,17 @@
     <span class="md-ellipsis">
       
         The summary page, from top to bottom
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-record-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The record page
       
     </span>
   </a>
@@ -2357,9 +2379,9 @@
 
 <h1 id="what-you-get-back">What you get back<a class="headerlink" href="#what-you-get-back" title="Permanent link">&para;</a></h1>
 <p>While it works, the agent shows each figure as soon as it is made. At the end of an analysis of several steps it
-hands over exactly two files: one page to view and one ZIP with everything. This page shows what is in them, using
-a real run as the example: the request with two named technologies on human kidney
-(<a href="../../examples/cross-platform/">the example</a>).</p>
+hands over three files: a summary page to read, a record page beside it, and one ZIP with everything. This page
+shows what is in them, using a real run as the example: the survey of the whole catalog with one figure per
+tissue (<a href="../../examples/catalog-benchmark/">the example</a>).</p>
 <h2 id="in-the-chat-while-the-agent-works">In the chat, while the agent works<a class="headerlink" href="#in-the-chat-while-the-agent-works" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>One figure at a time.</strong> Each figure comes with its number and title ("Figure 2.1") and a sentence or two on
@@ -2369,7 +2391,7 @@ a real run as the example: the request with two named technologies on human kidn
 <li><strong>A stop when a step needs your eye.</strong> A region to pick, a name to approve, a figure that may be wrong: the agent
   shows it, asks, and waits.</li>
 </ul>
-<h2 id="at-the-end-the-two-files">At the end: the two files<a class="headerlink" href="#at-the-end-the-two-files" title="Permanent link">&para;</a></h2>
+<h2 id="at-the-end-the-files">At the end: the files<a class="headerlink" href="#at-the-end-the-files" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -2380,78 +2402,165 @@ a real run as the example: the request with two named technologies on human kidn
 <tbody>
 <tr>
 <td><code>&lt;name&gt;-summary.html</code></td>
-<td>The <a href="../../reference/glossary/#summary-page">summary page</a>. One file that you open in a web browser. Every figure is inside it, and it opens without a network.</td>
+<td>The <a href="../../reference/glossary/#summary-page">summary page</a>, the page to read. It is written for a reader who was not in the session: the question, the answer, the findings with one figure each, the limits and the next steps.</td>
+</tr>
+<tr>
+<td><code>&lt;name&gt;-record.html</code></td>
+<td>The <a href="../../reference/glossary/#record-page">record page</a>. The request as you wrote it, the Datasets, the rules applied, and every step in order with its note, its files and its commands.</td>
 </tr>
 <tr>
 <td><code>&lt;name&gt;-results.zip</code></td>
-<td>The <a href="../../reference/glossary/#results-zip">results ZIP</a>. All results under one top folder: the page, every step folder with its tables and figures at full size, and <code>MANIFEST.tsv</code>, the list of every file with its size.</td>
+<td>The <a href="../../reference/glossary/#results-zip">results ZIP</a>. All results under one top folder: both pages, the agent's notes, your request, every step folder with its tables and figures at full size, and <code>MANIFEST.tsv</code>, the list of every file with its size.</td>
 </tr>
 </tbody>
 </table>
 <p><code>&lt;name&gt;</code> is the name of the results folder and the date and minute of the first step, for example
-<code>kidney-results-20261204-1520</code>. Both files are on the computer where the agent ran. On your own computer the
-agent gives the two full paths. In a session on the web it uses the product's own way to give you a file:
-Claude Code on the web lists the files under <strong>Outputs</strong>, and ChatGPT in Work mode gives a download button;
-<a href="../../start/first-request/#getting-the-two-files-where-you-work">Your first request</a> says how to get the files
-in each product.</p>
-<p>The agent then lists the steps, one line each, and says what not to trust and what was not verified.</p>
+<code>user-results-20261204-2221</code>.</p>
+<p>Each page is one file that you open in a web browser. Every figure it shows is inside it, and it opens without a
+network. The summary page links to the record page by its file name, so keep the two in one folder, as they are
+in the ZIP. Both pages have a light and a dark look: a button at the top right switches, and the first look
+follows the setting of your computer. The figures stay on white in both.</p>
+<p>All three files are on the computer where the agent ran. On your own computer the agent gives the full paths of
+the summary page and of the ZIP; the record page lies beside the summary page. In a session on the web it uses
+the product's own way to give you a file: Claude Code on the web lists the files under <strong>Outputs</strong>, and ChatGPT
+in Work mode gives a download button;
+<a href="../../start/first-request/#getting-the-files-where-you-work">Your first request</a> says how to get the files in
+each product.</p>
+<p>With the files, the agent gives the answer in two or three sentences, as on the summary page, and says what not
+to trust and what was not verified.</p>
+<p>The results folder also holds <code>index.html</code>, a copy of the summary page, and <code>index.md</code>, the same words as plain
+text with the figures as links. The agent does not hand these two over; <code>index.md</code> is also in the ZIP.</p>
 <h2 id="the-summary-page-from-top-to-bottom">The summary page, from top to bottom<a class="headerlink" href="#the-summary-page-from-top-to-bottom" title="Permanent link">&para;</a></h2>
 <figure>
-  <a class="open-picture" href="../../assets/ask/summary-page-top.jpg" title="Open the picture at its full size"><img alt="The top of a summary page: the title, a note that the figures are shown smaller than their files, the Summary with five lines, the Rules applied with six lines, a box Main figures, the two Datasets, and a folded Contents list" src="../../assets/ask/summary-page-top.jpg" /></a>
+  <a class="open-picture" href="../../assets/ask/summary-page-top.jpg" title="Open the picture at its full size"><img alt="The top of a summary page: a bar of links and a button Dark, a small line of topics, the question as a large headline, one sentence under it, a paragraph with the answer beside a list of six numbered findings with a tag each, a row of five numbers, and the start of an Introduction" src="../../assets/ask/summary-page-top.jpg" /></a>
 <br />
-<figcaption>The top of the summary page of the human kidney run: the answer, the rules applied, the main
-  figures, the Datasets and the contents. A screenshot of the page that the run made.</figcaption>
+<figcaption>The top of the summary page of the whole-catalog run: the question as the headline, the answer
+  beside the six findings at a glance, each with a strength tag, the key counts, and the start of the
+  introduction. The page was built on 2026-12-16 from the saved results of the run of 2026-12-04. Its question,
+  answer, introduction and findings were written from those results for this build; no person reviewed
+  them.</figcaption>
 </figure>
 <ol>
-<li><strong>The title and one line</strong> on how many steps there are, and that every path on the page is the file's place
-   inside the ZIP. A note follows when figures are shown smaller than their files; the full pictures are in the
-   ZIP.</li>
-<li><strong>Summary.</strong> The answer to what you asked, written by the agent: one line per question, or one line per set
-   that was compared, each with the step that shows it.</li>
+<li><strong>The headline is the question</strong> that was asked. A small line above it names the topic, and one sentence
+   under it says what was compared with what.</li>
+<li><strong>The answer</strong>, in one short paragraph. Its two or three key phrases are marked.</li>
+<li><strong>The findings, at a glance</strong>: one sentence per finding with its tag, beside the answer. When the run checked
+   claims, for example those of a paper, the list is headed "The claims, at a glance", and each line also
+   carries a verdict (below).</li>
+<li><strong>Key counts</strong>: a row of a few numbers, such as the Datasets read or the number of figures.</li>
+<li><strong>Introduction</strong>, in three parts. "The question" gives the background and what was asked. "The approach"
+   names the data and the steps taken, as prose. "What follows" tells the findings as one story, and each
+   "Finding 2" in it is a link. Two folds follow: the terms used on the page, each with one sentence, and your
+   request as you wrote it.</li>
+<li><strong>An overview figure</strong>, when the agent gives one. The example has none.</li>
+<li><strong>Findings</strong>, numbered. Each has a heading that states the result, its tags, a few sentences, at most one
+   figure at the full width of the page, a line that says what to look at or what the colours mean, and a fold
+   "Details" with the numbers and the source tables. A click enlarges a figure. A finding can stand without a
+   figure.</li>
+<li><strong>Look for yourself</strong>: a table that you can sort and filter, more figures in folds, and, when a run has one
+   picture per sample or per donor, a set of pictures to switch between. The example has a table of the 33
+   tissue sets of the survey and four more figures.</li>
+<li><strong>What these results do not show</strong> (the link "Limits" in the bar): the number of independent samples, what
+   was not checked, and what is a draft.</li>
+<li><strong>Next steps</strong>: two to four requests that would settle an open point. Each says what it settles and has a
+    button that copies the request, so that you can paste it into the agent.</li>
+<li><strong>A link to the record page</strong>, and the name of the ZIP.</li>
+</ol>
+<p>The bar at the top stays in view and leads to each part.</p>
+<figure>
+  <a class="open-picture" href="../../assets/ask/summary-page-finding.jpg" title="Open the picture at its full size"><img alt="One finding of a summary page: a large number 4, a heading that states the result, a green tag Solid and a grey tag Exploratory with a note beside them, three sentences of text, a figure of four kidney panels with magenta and yellow tubules on black, a legend line with two colour patches, and a closed fold Details" src="../../assets/ask/summary-page-finding.jpg" /></a>
+<br />
+<figcaption>Finding 4 of the same page. The heading states the result. Two strength tags follow, with a note
+  on what each is for, then the text, the figure of human and rhesus kidney on four technologies (scale bars
+  200 µm), the legend (magenta: thick ascending limb, UMOD; yellow: collecting duct, AQP2) and the fold
+  "Details". The text and the tags were written for the build of 2026-12-16.</figcaption>
+</figure>
+<p><strong>The tags of a finding.</strong> Every finding carries a strength, shown with three dots:</p>
+<table>
+<thead>
+<tr>
+<th>Strength</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Solid</td>
+<td>The result holds across independent samples, donors or animals, by more than one measure.</td>
+</tr>
+<tr>
+<td>Suggestive</td>
+<td>The result is consistent, but rests on few independent units or on one measure.</td>
+</tr>
+<tr>
+<td>Exploratory</td>
+<td>The result was seen, not tested.</td>
+</tr>
+</tbody>
+</table>
+<p>When the run checked claims, each finding also has a verdict: <strong>Holds</strong>, <strong>Holds in part</strong>, <strong>Runs the other
+way</strong>, <strong>Cannot be checked</strong>, or <strong>New</strong> for a result that no claim made. The example checked no claims, so its
+findings carry a strength only. A note in brackets beside the tags says what a tag rests on. The agent gives the
+tags; read them as its own judgement.</p>
+<h2 id="the-record-page">The record page<a class="headerlink" href="#the-record-page" title="Permanent link">&para;</a></h2>
+<figure>
+  <a class="open-picture" href="../../assets/ask/record-page-top.jpg" title="Open the picture at its full size"><img alt="The top of a record page: a bar with a link back to the summary and links to its sections, among them The request, Datasets, Rules applied, Steps and Not verified, the same headline, a line that says there are 18 steps, and a section The request with the text of the request in a grey box" src="../../assets/ask/record-page-top.jpg" /></a>
+<br />
+<figcaption>The top of the record page of the same run. It begins with a link back to the summary page and
+  the line "18 steps, in the order of their numbers". The first section is the request. Its first line says
+  that it was saved after the run: the run of 2026-12-04 did not save the request itself.</figcaption>
+</figure>
+<p>The record page is where you check how a result was made. From the top:</p>
+<ol>
+<li><strong>A link back to the summary page</strong>, the same headline, and one line with the number of steps.</li>
+<li><strong>The request</strong>, as you wrote it, word for word. The agent saves it at the start of a session.</li>
+<li><strong>Datasets.</strong> The full addresses of the Datasets of the main figures. Datasets named only in other steps
+   (candidates, overviews) follow in a fold.</li>
 <li><strong>Rules applied.</strong> When rules decided which Datasets were used: one line per rule, its kind (your request, a
    default, or always kept) and how many Datasets it left out.
    <a href="../rules-and-defaults/#the-list-rules-applied">Your request comes first</a> explains how to read it.</li>
-<li><strong>Main figures.</strong> A link to each step whose figure you came for.</li>
-<li><strong>Datasets.</strong> The full addresses of the Datasets of the main figures. Datasets named only in other steps
-   (candidates, overviews) follow in a fold.</li>
-<li><strong>Contents.</strong> The steps in order. A working step is marked "working material".</li>
-<li><strong>The steps</strong>, in the order of their numbers (below).</li>
-<li><strong>Not verified.</strong> At the end: what was not checked, what is a draft, and what not to trust.</li>
+<li><strong>Steps.</strong> A link to each main figure, a folded list of contents, then every step in the order of its number
+   (below).</li>
+<li><strong>The other sections of the agent's notes</strong>, each under its own heading. In the example these are one line
+   per tissue, the agent's ranking of the figures, the Datasets it left out, and "Not verified".</li>
+<li><strong>About this page</strong>: what was done to keep the page under its size, and which files are not in the ZIP.</li>
 </ol>
 <h2 id="numbered-steps">Numbered steps<a class="headerlink" href="#numbered-steps" title="Permanent link">&para;</a></h2>
 <p>Every script the agent runs writes into one results folder, and each run is a step with a number:
 <code>01-genes/</code>, <code>02-figure/</code> and so on. A plain listing of the folder reads in the order of the work. A step that is
 drawn again keeps its number, so a figure stays with its note.</p>
-<figure>
-  <a class="open-picture" href="../../assets/ask/summary-page-steps.jpg" title="Open the picture at its full size"><img alt="Two steps of a summary page: step 1, Candidate genes, with its note and three folded lines; step 2, the figure of two kidney panels, with its note, the figure and its caption" src="../../assets/ask/summary-page-steps.jpg" /></a>
-<br />
-<figcaption>The two steps of the same page. Step 1 is working material: its note is shown, and its five
-  pictures, its texts and its commands are folded. Step 2 is the result: its note, the figure and the text of its
-  caption file.</figcaption>
-</figure>
-<p>Each step on the page has:</p>
+<p>Each step on the record page has:</p>
 <ul>
 <li>its number and title, the script that made it, the time, and the folder of its files in the ZIP;</li>
-<li>the agent's note on the step: what it shows, in a few sentences;</li>
-<li>its figures, each with a number ("Figure 2.1"), and the caption under it;</li>
+<li>the agent's note on the step: what it did and found, in a few sentences, with the codes and numbers that the
+  summary page leaves out;</li>
+<li>its figures, each with a number ("Figure 3.1"). A figure that the summary page shows is not shown twice: the
+  step names the finding that shows it;</li>
 <li>the first rows of its small tables;</li>
-<li>folded: the list of all its files and the commands that were run.</li>
+<li>folded: the caption file of a figure, the settings, the list of all its files and the commands that were run.</li>
 </ul>
 <p><strong>Working material is folded.</strong> A working step holds what the agent made on the way: an overview to find a field,
 a trial picture, a crop to check a gene. You can open it with one click. On a large page these pictures are made
 smaller first, so the main figures stay large.</p>
-<p><strong>Commands.</strong> The commands of each step are on the page and in the ZIP. A step made by a script the agent wrote
-itself has that script saved in the results folder, so the step can be made again.</p>
+<p><strong>Commands.</strong> The commands of each step are on the record page, and the log of the runs is in the ZIP. A step
+made by a script the agent wrote itself has that script saved in the results folder, so the step can be made
+again.</p>
 <h2 id="words-to-read-with-care">Words to read with care<a class="headerlink" href="#words-to-read-with-care" title="Permanent link">&para;</a></h2>
 <p><strong>Draft.</strong> A name the agent gave to a factor, a cluster or a region, or a choice it made in your place (a gene, a
-field), until you approve it in your own words. In the kidney run, the summary says: <em>Treat "glomerulus: PTGDS" as
-a draft choice.</em> See <a href="../../reference/glossary/#draft-name">Draft name</a>.</p>
+field), until you approve it in your own words. In the run of <a href="../../start/first-request/">Your first request</a>,
+the agent wrote: <em>Treat "glomerulus: PTGDS" as a draft choice.</em> See
+<a href="../../reference/glossary/#draft-name">Draft name</a>.</p>
 <p><strong>Not verified.</strong> Something the agent did not check: a reference written from memory and not opened, a label of
 the catalog that was not compared with the sample sheet, a judgement made by eye on a reduced picture. It may be
-right; it has not been checked. The section "Not verified" at the end of the page lists these.</p>
+right; it has not been checked. The summary page names these under "What these results do not show". When the
+agent's notes have a list "Not verified", the record page shows it near its end.</p>
 <p><strong>Cannot tell.</strong> A judgement that could not be made from the figure. In a figure that compares technologies, the
 agent writes for every panel and region "seen: yes", "yes, faint", "no" or "cannot tell". "Cannot tell" is not
 "no": the region may be there, but this picture does not show it clearly enough to say.</p>
+<p><strong>Strength and verdict.</strong> The tags of a finding (<a href="#the-summary-page-from-top-to-bottom">above</a>) are the agent's
+judgement of its own result. "Exploratory" means that something was seen and not tested. A small p value over
+thousands of pixels, or over sections of one donor, is not strong evidence: look at what the independent units
+were.</p>
 <p><strong>What a figure does not show.</strong> The captions say it: fields chosen by eye are not registered to each other, so
 two panels never show the same piece of tissue; a ratio of molecule counts between two panels describes those two
 fields, not the sensitivity of a platform; a halo or a blur is described as seen, with no cause.</p>
@@ -2461,27 +2570,31 @@ fields, not the sensitivity of a platform; a halo or a blur is described as seen
 </code></pre></div>
 <div class="highlight"><span class="filename">Type this as a follow-up</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Add one more step: measure how far the molecules of UMOD and AQP2 lie beyond the outline of their tubules, on both technologies.
 </code></pre></div>
-<p>The second request asks for the skill <a href="../../skills/boundary-spread/">boundary-spread</a>. The page of the kidney run
-describes a haze around the Visium HD tubules and says under "Not verified" that no spread was measured.</p>
-<p>After a new step or a redraw, ask for the two files again. The agent writes its note for the new step and builds
-the page and the ZIP anew:</p>
-<div class="highlight"><span class="filename">Type this as a follow-up</span><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Update the notes for the new step and build the summary page and the ZIP again. Give me the two files.
+<p>The second request asks for the skill <a href="../../skills/boundary-spread/">boundary-spread</a>. The notes of the run of
+<a href="../../start/first-request/">Your first request</a> describe a haze around the Visium HD tubules and say under "Not
+verified" that no spread was measured.</p>
+<p>The summary page offers such requests itself: each entry under "Next steps" is a request to copy and paste.</p>
+<p>After a new step or a redraw, ask for the files again. The agent writes its note for the new step and builds
+both pages and the ZIP anew:</p>
+<div class="highlight"><span class="filename">Type this as a follow-up</span><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Update the notes for the new step and build the summary page, the record page and the ZIP again. Give me the three files.
 </code></pre></div>
 <h2 id="what-the-zip-leaves-out">What the ZIP leaves out<a class="headerlink" href="#what-the-zip-leaves-out" title="Permanent link">&para;</a></h2>
 <p>Files above 50 MB, and working folders (downloaded tiles, the working files of <a href="../../reference/glossary/#punkst">punkst</a>),
-are left out of the ZIP. They are named on the page and in <code>MANIFEST.tsv</code>, and the agent tells you when files were
-left out.</p>
-<p><strong>A very large figure.</strong> A picture above 100 million pixels cannot be put into the page. The page shows its
-preview in its place, with a line that says so and gives the size of the full picture; the file is in the ZIP.
-In the whole-catalog run, the full-size figure of 13 brain panels was such a picture (19,440 x 15,865 pixels,
-308 million). A figure of many panels is now drawn under that limit: the script that draws it puts the panels
+are left out of the ZIP. They are named on the record page and in <code>MANIFEST.tsv</code>, and the agent tells you when
+files were left out.</p>
+<p><strong>A very large figure.</strong> A picture above 100 million pixels cannot be put into a page. The page shows its
+preview in its place, with a line that says so; the file is in the ZIP. In the whole-catalog run, the full-size
+figure of 13 brain panels was such a picture (19,440 x 15,865 pixels, 308 million): Finding 2 of the example
+shows its preview. A figure of many panels is drawn under that limit: the script that draws it puts the panels
 in smaller when the whole figure would pass 100 million pixels, says so in the caption, and leaves the files of
 the single panels as they are (its option <code>--max-megapixels</code> states another limit, and 0 none).</p>
 <p><strong>A compact ZIP, to share or to host.</strong> When you ask for it, the agent also builds <code>&lt;name&gt;-compact.zip</code>
-(<code>report.py --compact</code>): the summary page, the notes, the tables and the preview of every figure, without the
-single panels and without any other file above 1.5 MB, each of which is named in its <code>MANIFEST.tsv</code> with the reason.
-For the whole-catalog run the full ZIP is 255 MB and the compact ZIP 45 MB.</p>
-<p>The full rules for the page and the ZIP are in the skill <a href="../../skills/present-results/">present-results</a> and in
+(<code>report.py --compact</code>): both pages, the notes, your request, the tables and the preview of every figure, without
+the single panels and without any other file above 1.5 MB, each of which is named in its <code>MANIFEST.tsv</code> with the
+reason. Its two pages are written for it: a file that is not inside is marked, with the name of the full ZIP
+that holds it. For the example, built on 2026-12-16, the full ZIP is 254 MB with 230 files and the compact ZIP
+49 MB with 175 files.</p>
+<p>The full rules for the pages and the ZIP are in the skill <a href="../../skills/present-results/">present-results</a> and in
 <a href="https://github.com/seqscope/cartoagent-lite/blob/main/docs/presenting_results.md">docs/presenting_results.md</a>.</p>
 
 
@@ -2591,10 +2704,10 @@ For the whole-catalog run the full ZIP is 255 MB and the compact ZIP 45 MB.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>

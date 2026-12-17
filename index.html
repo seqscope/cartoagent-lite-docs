@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -2308,7 +2308,7 @@
 <p>cartoagent-lite lets you analyse spatial-omics data by asking for it in plain words, in your web browser. You
 open Claude Code on the web or ChatGPT, type a request, and a
 <a href="reference/glossary/#coding-agent">coding agent</a> reads the public data, runs the analysis and shows you the
-figures. At the end you get one summary page and one ZIP with all results.</p>
+figures. At the end you get a summary page to read, a record of every step, and one ZIP with all results.</p>
 <p>The data are the <a href="reference/glossary/#dataset">Datasets</a> of <a href="reference/glossary/#cartostore">CartoStore</a>,
 a public store that is read over the internet without an account. You can look at the same Datasets as maps in
 <a href="https://main.cartoscope.app/summary/">CartoScope</a> before you set anything up.</p>
@@ -2363,20 +2363,22 @@ not know yet.</p>
 <li>
 <p>Do the check request on your setup page. It is small and has a known answer.</p>
 </li>
-<li>Read <a href="start/first-request/">your first request</a>: one analysis from the first line you type to the two
+<li>Read <a href="start/first-request/">your first request</a>: one analysis from the first line you type to the
    files you keep. The <a href="examples/map-genes/">map example</a> is a smaller one, which took about two minutes.</li>
 <li>Read <a href="ask/rules-and-defaults/">Your request comes first</a> before a larger analysis. What you ask for
    decides; the agent fills in a default only where you said nothing, and it tells you which ones.</li>
 </ol>
 <h2 id="what-you-get-back">What you get back<a class="headerlink" href="#what-you-get-back" title="Permanent link">&para;</a></h2>
 <p>While it works, the agent shows each figure as soon as it is made, with a number, a title and a sentence or two
-on what the figure shows. At the end of an analysis of several steps it hands over two files:</p>
+on what the figure shows. At the end of an analysis of several steps it hands over three files:</p>
 <ul>
-<li><strong>one summary page</strong> (<code>&lt;name&gt;-summary.html</code>): a single file you open in a web browser. It holds the answer,
-  the rules that were applied, the figures with their captions, and every step in order.</li>
-<li><strong>one ZIP</strong> (<code>&lt;name&gt;-results.zip</code>): all results, with every table and figure.</li>
+<li><strong>one summary page</strong> (<code>&lt;name&gt;-summary.html</code>): a single file you open in a web browser. It holds the question,
+  the answer, the findings with their figures, what the results do not show, and next steps as requests to copy.</li>
+<li><strong>one record page</strong> (<code>&lt;name&gt;-record.html</code>): your request, the Datasets, the rules that were applied, and every
+  step in order with its files and commands.</li>
+<li><strong>one ZIP</strong> (<code>&lt;name&gt;-results.zip</code>): all results, with both pages and every table and figure.</li>
 </ul>
-<p>In a session on the web you download the two files: Claude Code lists them under <strong>Outputs</strong>, and ChatGPT
+<p>In a session on the web you download the files: Claude Code lists them under <strong>Outputs</strong>, and ChatGPT
 gives each with a download button. Your setup page has the details.</p>
 <p>The agent also says what not to trust and what was not checked. A name that the agent gives to a factor, a
 cluster or a region is a draft until you approve it. <a href="ask/results/">What you get back</a> has the details.</p>
@@ -2508,10 +2510,10 @@ one of the worked examples.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>

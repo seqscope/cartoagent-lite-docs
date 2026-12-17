@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -2515,6 +2515,20 @@ permissions; a session with you takes longer.</p>
 </table>
 <p>Three things make a request slower: a larger field or a whole section (more molecules are read), more Datasets,
 and the first map of a session, which also downloads <a href="../../reference/glossary/#punkst">punkst</a>.</p>
+<p><strong>Several analyses of the same regions.</strong> Each analysis of a region reads the molecules of the region from
+the Dataset over the internet. When you will ask for several analyses of the same large regions (what they are
+made of, the share of marker genes, the genes that differ), ask the agent to save the molecules of the regions
+once. The later analyses read the saved copy, and their numbers are the same with and without it. For one
+analysis alone it saves no time. The commands page of the skill compare-conditions,
+<a href="https://github.com/seqscope/cartoagent-lite/blob/main/skills/compare-conditions/reference/lite.md">skills/compare-conditions/reference/lite.md</a>,
+has the details (section "The same regions in several analyses: save their molecules once").</p>
+<div class="highlight"><span class="filename">Type this as part of a request</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>I will ask for several analyses of these regions. Save the molecules of the regions once, and use the saved copy in the later steps.
+</code></pre></div>
+<p><strong>Maps.</strong> A map of genes, and a map of a few chosen factors, is drawn straight from the molecule file of the
+Dataset. A map of every factor of a model first reads a table of the molecules of the field. The script picks
+the way by itself and prints one line that says which. The two ways give the same picture except for single
+pixels (well under 1 % of them): the table keeps each position to two decimals, which can move a molecule on
+the edge of a pixel into the next one. The skill <a href="../../skills/spatial-maps/">spatial-maps</a> has more.</p>
 <p>The owner of the repository reports that the whole-catalog run was much faster in ChatGPT than in Claude Code.
 We have no time in minutes for ChatGPT.</p>
 <p>Some work is not for a chat at all: the full tissue-domain map takes hours per Sample and runs on a server.</p>
@@ -2537,7 +2551,7 @@ before you publish from it.</p>
 <h2 id="how-do-i-cite-it">How do I cite it?<a class="headerlink" href="#how-do-i-cite-it" title="Permanent link">&para;</a></h2>
 <p>Not yet written: the reference to cite for cartoagent-lite, for punkst and for CartoStore and CartoScope, and
 how to cite a Dataset.</p>
-<p>Until then, a results page gives you what a methods section needs to name: the full address of every Dataset
+<p>Until then, the record page gives you what a methods section needs to name: the full address of every Dataset
 that was used, the model, and the commands of every step
 (<a href="../../ask/results/">What you get back</a>).</p>
 <h2 id="does-anything-leave-my-computer">Does anything leave my computer?<a class="headerlink" href="#does-anything-leave-my-computer" title="Permanent link">&para;</a></h2>
@@ -2545,7 +2559,7 @@ that was used, the model, and the commands of every step
 no commit or push. The scripts only read: the data from <code>cartostore.s3.amazonaws.com</code>, and punkst from
 <code>github.com</code> and <code>release-assets.githubusercontent.com</code>. The results are files in a folder of your project.</p>
 <p>In a session on the web the work is done on a computer in the cloud, so the results are there first. Giving you
-the two files as a private download inside the product is not an upload. A branch, a pull request or a hosted
+the files as a private download inside the product is not an upload. A branch, a pull request or a hosted
 page needs your yes. Sharing a session is your own act; a shared Claude Code session opens only for people who
 are signed in to Claude.</p>
 <p>Not yet written: what each coding agent sends to its maker while it works (your requests, and the text and
@@ -2662,10 +2676,10 @@ with a known cause, see <a href="../troubleshooting/">When something goes wrong<
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>

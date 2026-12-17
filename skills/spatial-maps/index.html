@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -1948,6 +1948,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#where-the-molecules-come-from" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the molecules come from
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2400,6 +2411,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#where-the-molecules-come-from" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the molecules come from
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2752,6 +2774,14 @@ its molecules stays with the installed command.</p>
 </ul>
 <p>To find or define the region first, use the skill <a href="../define-regions/"><code>define-regions</code></a>; for the marker genes of the factors on the
 map, the skill <a href="../marker-dotplot/"><code>marker-dotplot</code></a>; to explore the region in CartoScope, the skill <a href="../cartoscope-bookmark/"><code>cartoscope-bookmark</code></a>.</p>
+<h2 id="where-the-molecules-come-from">Where the molecules come from<a class="headerlink" href="#where-the-molecules-come-from" title="Permanent link">&para;</a></h2>
+<p>With the lite script (<a href="https://github.com/seqscope/cartoagent-lite/blob/main/skills/spatial-maps/reference/lite.md"><code>reference/lite.md</code></a>) and punkst v0.1.6, a gene map, and a factor map of chosen factors without
+<code>--top-only</code>, is drawn straight from the Dataset's molecule file; a factor map of every factor and a <code>--top-only</code>
+map read the molecule table of the box first, as the installed command always does. The script picks the route
+itself and prints which one it used. The two routes differ only in single pixels (well under 1 %);
+<a href="https://github.com/seqscope/cartoagent-lite/blob/main/skills/spatial-maps/reference/lite.md"><code>reference/lite.md</code></a>, <em>Where the molecules come from</em>, says why.</p>
+<p>Several sums or tests over the same large region can read a saved copy of its molecules instead of the Dataset
+(the lite script <code>cache_roi.py</code>, skill <a href="../compare-conditions/"><code>compare-conditions</code></a>). Maps do not use it.</p>
 </details>
 <hr />
 <p>The skill's folder on GitHub: <a href="https://github.com/seqscope/cartoagent-lite/tree/main/skills/spatial-maps"><code>skills/spatial-maps/</code></a></p>
@@ -2870,10 +2900,10 @@ map, the skill <a href="../marker-dotplot/"><code>marker-dotplot</code></a>; to 
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>

@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -2380,20 +2380,23 @@ another.</p>
 </li>
 <li>
 <p><strong>It draws the gene map of the field</strong> (skill <a href="../../skills/spatial-maps/">spatial-maps</a>). The first map
-   of a session also downloads the program <a href="../../reference/glossary/#punkst">punkst</a>, which reads the
-   molecules of the box. The box held about 1.67 million molecules.</p>
+   of a session also downloads the program <a href="../../reference/glossary/#punkst">punkst</a>. punkst draws the
+   genes straight from the Dataset's file of molecules and reads only the part of it that the box needs. The
+   box holds about 1.67 million molecules.</p>
 </li>
 <li>
 <p><strong>It prints the factors of the model with their names and top genes, then draws the factor map of the
    same box</strong> (the factor table comes from the script of the skill
    <a href="../../skills/define-regions/">define-regions</a>, the map from
-   <a href="../../skills/spatial-maps/">spatial-maps</a>). The molecules were not read a second time.</p>
+   <a href="../../skills/spatial-maps/">spatial-maps</a>). For a map of every factor, punkst first reads the molecules
+   of the box into a table in the working folder.</p>
 </li>
 <li>
-<p><strong>After the follow-up, it draws the factor map again with the model <code>t18-f24</code>.</strong></p>
+<p><strong>After the follow-up, it draws the factor map again with the model <code>t18-f24</code>.</strong> It uses the same table
+   of molecules, so they are not read a second time.</p>
 </li>
 <li>
-<p><strong>It writes its notes and builds the two files to hand over</strong>
+<p><strong>It writes its notes and builds the files to hand over</strong>
    (skill <a href="../../skills/present-results/">present-results</a>).</p>
 </li>
 </ol>
@@ -2435,15 +2438,13 @@ Prox1 is not there. So the name fits only part of what the factor covers.</p>
 </figure>
 <p>With 24 factors the two structures are two factors. Factor 5 (magenta, top gene Prox1) is the dentate gyrus,
 where the Prox1 dots are in the gene map. Factor 7 (light green) is the pyramidal band.</p>
-<p>At the end the agent handed over two files:</p>
-<ul>
-<li><code>map-genes-results-20261204-1806-summary.html</code> (3.1 MB): the <a href="../../reference/glossary/#summary-page">summary page</a>,
-  with the answer, the five figures and the five steps in order.</li>
-<li><code>map-genes-results-20261204-1806-results.zip</code> (10.2 MB, 24 files): the
-  <a href="../../reference/glossary/#results-zip">results ZIP</a>, with every figure, the legend tables and the notes.</li>
-</ul>
+<p>At the end the agent hands over three files: the <a href="../../reference/glossary/#summary-page">summary page</a> with
+the answer, the <a href="../../reference/glossary/#record-page">record page</a> with the five steps in order, and the
+<a href="../../reference/glossary/#results-zip">results ZIP</a>. In this run the ZIP was
+<code>map-genes-results-20261204-1806-results.zip</code> (10.2 MB, 24 files), with every figure, the legend tables and the
+notes.</p>
 <p>The first part of each file name is the name of your results folder, followed by the date and time.
-<a href="../../ask/results/">What you get back</a> describes both files.</p>
+<a href="../../ask/results/">What you get back</a> describes the three files.</p>
 <h2 id="what-to-check">What to check<a class="headerlink" href="#what-to-check" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Every factor name is a <a href="../../reference/glossary/#draft-name">draft</a>.</strong> The names in the legends come
@@ -2482,7 +2483,7 @@ were run as written.</p>
 <a href="../../ask/how-to-ask/">How to write a request</a> and
 <a href="../../ask/rules-and-defaults/">Your request comes first</a> say more about stating your own choices.</p>
 <h2 id="how-long-it-took">How long it took<a class="headerlink" href="#how-long-it-took" title="Permanent link">&para;</a></h2>
-<p>About two minutes from the first message to the two files, on a laptop, with the follow-up included. The
+<p>About two minutes from the first message to the files, on a laptop, with the follow-up included. The
 steps themselves were short:</p>
 <table>
 <thead>
@@ -2501,11 +2502,11 @@ steps themselves were short:</p>
 <td>6 and 5 seconds</td>
 </tr>
 <tr>
-<td>The gene map, with the download of punkst and the reading of the molecules</td>
-<td>17 seconds</td>
+<td>The gene map and the first factor map together, with the download of punkst and one reading of the molecules of the box</td>
+<td>about 21 seconds</td>
 </tr>
 <tr>
-<td>Each factor map</td>
+<td>The second factor map</td>
 <td>4 seconds</td>
 </tr>
 </tbody>
@@ -2620,10 +2621,10 @@ the field were read, about 1.67 million. A larger field takes longer, because mo
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>

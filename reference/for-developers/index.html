@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -2166,6 +2166,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-plugin-zip-and-a-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The plugin ZIP and a version
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#skills" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2274,6 +2285,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-plugin-zip-and-a-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The plugin ZIP and a version
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#skills" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2360,7 +2382,15 @@ apart so that the plugin stays small: an agent on the web downloads the whole pl
 </tr>
 <tr>
 <td><code>scripts/</code></td>
-<td>Drivers for longer jobs, such as the templates for a compute cluster, and <code>link-skills.sh</code>.</td>
+<td>Drivers for longer jobs, such as the templates for a compute cluster; <code>link-skills.sh</code>; and <code>make_plugin_zip.py</code>, which writes the plugin ZIP.</td>
+</tr>
+<tr>
+<td><code>assets/</code></td>
+<td>The logo that the manifest of Codex names.</td>
+</tr>
+<tr>
+<td><code>.github/workflows/</code></td>
+<td>The tests that GitHub runs on every pull request and every push to <code>main</code>, and the release of the plugin ZIP when a version is tagged.</td>
 </tr>
 <tr>
 <td><code>runbooks/</code></td>
@@ -2415,6 +2445,19 @@ any change to a skill.</p>
 is in the navigation, every link and picture between the pages leads somewhere, no picture is larger than
 350 kB, every skill has a row in <a href="../../skills/">the skills table</a> and a page that can be made, and no
 page holds a private path.</p>
+<h2 id="the-plugin-zip-and-a-version">The plugin ZIP and a version<a class="headerlink" href="#the-plugin-zip-and-a-version" title="Permanent link">&para;</a></h2>
+<p>The ZIP that users upload to ChatGPT or Claude is made by a script, not by GitHub's <strong>Download ZIP</strong>. Commit
+your changes first, then run:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python3<span class="w"> </span>scripts/make_plugin_zip.py<span class="w"> </span>..
+</code></pre></div>
+<p>It writes <code>cartoagent-lite-&lt;version&gt;-g&lt;commit&gt;.zip</code> into the folder above the checkout. The name gives the
+version and the first seven characters of the commit, and the file <code>VERSION</code> inside the ZIP gives the same.
+The version is written in <code>pyproject.toml</code> and in <code>.antigravity-plugin/plugin.json</code>;
+<code>tests/test_agent_files.py</code> checks that the two are equal.</p>
+<p>To release a version, set it in both files, commit, and tag that commit <code>v&lt;version&gt;</code>. When the tag is pushed,
+GitHub makes a release with the plugin ZIP attached, and it stops when the tag and the version differ. A
+release holds the commit of its tag, so commits made after it reach users of the Releases page only with the
+next version.</p>
 <h2 id="skills">Skills<a class="headerlink" href="#skills" title="Permanent link">&para;</a></h2>
 <p>A skill's front matter holds <code>name</code> (the name of its folder) and <code>description</code>. After you add, rename or
 remove a skill:</p>
@@ -2435,13 +2478,13 @@ settings are in <code>mkdocs.yml</code>, the pages in <code>guide/</code>, and t
 <code>CARTOAGENT_LITE</code>, the folder of the checkout. When it is not set, the build reads <code>../cartoagent-lite</code>, a folder
 next to the guide's repository. When that folder is missing or has no <code>skills/</code>, the build stops and says so.
 Each build prints the folder it read, with its commit and date.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>mkdocs<span class="w"> </span>serve
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>mkdocs<span class="w"> </span>serve
 </code></pre></div>
 <p><code>mkdocs serve</code> shows the guide at <code>http://127.0.0.1:8000</code> and builds it again when a page changes. Before you
 hand a change over, build it once with every warning treated as an error:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>mkdocs<span class="w"> </span>build<span class="w"> </span>--strict
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>python3<span class="w"> </span>tests/test_guide.py
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>mkdocs<span class="w"> </span>build<span class="w"> </span>--strict
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>python3<span class="w"> </span>tests/test_guide.py
 </code></pre></div>
 <p>The owner of the guide's repository puts the site on the web; an agent never does it without being asked,
 because it publishes the site. The
@@ -2460,7 +2503,7 @@ command.</p>
 <li>The setup pages are in <code>guide/start/</code> of the guide's repository: <code>claude-code-web.md</code> and <code>chatgpt-web.md</code> for a browser,
   <code>claude-code.md</code> (terminal and desktop app) and <code>chatgpt.md</code> (the Codex CLI and IDE extension), and
   <code>other-agents.md</code>. The two web pages have the same sections in the same order: Where it works, Install the
-  plugin once, Start a session (or a task), Check that it works, Ask for an analysis, Get your two files, How
+  plugin once, Start a session (or a task), Check that it works, Ask for an analysis, Get your files, How
   long it takes, Limits, Sharing, If something fails, Sources. A way that was not tried is folded
   (<code>??? note "Another way, not tried: ..."</code>).</li>
 <li>A statement about a product comes from what somebody tried, with the date and who tried it, or from its
@@ -2472,10 +2515,10 @@ command.</p>
 <li>A picture is a real result of cartoagent-lite, or on a setup page a screenshot of the product, kept in
   <code>guide/assets/&lt;page name&gt;/</code> as a JPG of at most 1600 pixels in width and 350 kB. A screenshot shows nothing
   private: no account name, no session link, no text of an unrelated page. No caption is drawn into the
-  picture. It is written with alt text and a caption under it:<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>&lt;figure markdown="span"&gt;
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  ![<span class="nt">What the picture shows, for a reader who cannot see it</span>](<span class="na">../assets/&lt;page name&gt;/&lt;file&gt;.jpg</span>)
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  &lt;figcaption&gt;The caption: what was drawn, from which data, and what not to read into it.&lt;/figcaption&gt;
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>&lt;/figure&gt;
+  picture. It is written with alt text and a caption under it:<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>&lt;figure markdown=&quot;span&quot;&gt;
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>  ![<span class="nt">What the picture shows, for a reader who cannot see it</span>](<span class="na">../assets/&lt;page name&gt;/&lt;file&gt;.jpg</span>)
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>  &lt;figcaption&gt;The caption: what was drawn, from which data, and what not to read into it.&lt;/figcaption&gt;
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>&lt;/figure&gt;
 </code></pre></div>
 <p>On the built page the picture of a figure is a link to its own file, so that a reader can open it at full
   size. The hook makes the link (<code>link_figures</code>); write none yourself.</p>
@@ -2579,10 +2622,10 @@ command.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>
