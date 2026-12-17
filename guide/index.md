@@ -3,7 +3,7 @@
 cartoagent-lite lets you analyse spatial-omics data by asking for it in plain words, in your web browser. You
 open Claude Code on the web or ChatGPT, type a request, and a
 [coding agent](reference/glossary.md#coding-agent) reads the public data, runs the analysis and shows you the
-figures. At the end you get one summary page and one ZIP with all results.
+figures. At the end you get a summary page to read, a record of every step, and one ZIP with all results.
 
 The data are the [Datasets](reference/glossary.md#dataset) of [CartoStore](reference/glossary.md#cartostore),
 a public store that is read over the internet without an account. You can look at the same Datasets as maps in
@@ -82,7 +82,7 @@ not know yet.
       [Google Antigravity and other coding agents](start/other-agents.md).
 
 2. Do the check request on your setup page. It is small and has a known answer.
-3. Read [your first request](start/first-request.md): one analysis from the first line you type to the two
+3. Read [your first request](start/first-request.md): one analysis from the first line you type to the
    files you keep. The [map example](examples/map-genes.md) is a smaller one, which took about two minutes.
 4. Read [Your request comes first](ask/rules-and-defaults.md) before a larger analysis. What you ask for
    decides; the agent fills in a default only where you said nothing, and it tells you which ones.
@@ -90,13 +90,15 @@ not know yet.
 ## What you get back
 
 While it works, the agent shows each figure as soon as it is made, with a number, a title and a sentence or two
-on what the figure shows. At the end of an analysis of several steps it hands over two files:
+on what the figure shows. At the end of an analysis of several steps it hands over three files:
 
-- **one summary page** (`<name>-summary.html`): a single file you open in a web browser. It holds the answer,
-  the rules that were applied, the figures with their captions, and every step in order.
-- **one ZIP** (`<name>-results.zip`): all results, with every table and figure.
+- **one summary page** (`<name>-summary.html`): a single file you open in a web browser. It holds the question,
+  the answer, the findings with their figures, what the results do not show, and next steps as requests to copy.
+- **one record page** (`<name>-record.html`): your request, the Datasets, the rules that were applied, and every
+  step in order with its files and commands.
+- **one ZIP** (`<name>-results.zip`): all results, with both pages and every table and figure.
 
-In a session on the web you download the two files: Claude Code lists them under **Outputs**, and ChatGPT
+In a session on the web you download the files: Claude Code lists them under **Outputs**, and ChatGPT
 gives each with a download button. Your setup page has the details.
 
 The agent also says what not to trust and what was not checked. A name that the agent gives to a factor, a

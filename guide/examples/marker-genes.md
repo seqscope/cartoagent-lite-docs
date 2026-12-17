@@ -62,7 +62,7 @@ You can save the question by putting both facts into the first message.
    the key genes of the seven factors whose names were flagged, so that you can see how much of each gene
    the factor really holds.
 
-7. **It writes the notes and builds the two files**
+7. **It writes the notes and builds the files to hand over**
    (skill [present-results](../skills/present-results.md)).
 
 ## What you get back
@@ -130,16 +130,13 @@ one. The figures show a short form of each name without spaces, for example `Thi
 - For **factors 1, 5 and 15** (three proximal tubule factors), **7 and 10** (two endothelial factors),
   **6** and **21**, the agent was sure of the broad cell type and not of the subtype.
 
-At the end the agent handed over two files:
+At the end the agent hands over three files: the [summary page](../reference/glossary.md#summary-page), the
+[record page](../reference/glossary.md#record-page) with the notes of every step, and the
+[results ZIP](../reference/glossary.md#results-zip). In this run the ZIP was
+`marker-genes-results-20261204-1806-results.zip` (2.8 MB, 30 files), with the names table
+(`t12-f24.names.tsv`), the table behind each dot plot and both figures as PNG and PDF.
 
-- `marker-genes-results-20261204-1806-summary.html` (1.8 MB): the
-  [summary page](../reference/glossary.md#summary-page), with both figures, their captions and the notes of
-  every step.
-- `marker-genes-results-20261204-1806-results.zip` (2.8 MB, 30 files): the
-  [results ZIP](../reference/glossary.md#results-zip), with the names table (`t12-f24.names.tsv`), the
-  table behind each dot plot and both figures as PNG and PDF.
-
-[What you get back](../ask/results.md) explains the two files.
+[What you get back](../ask/results.md) explains the three files.
 
 ## What to check
 
@@ -207,7 +204,7 @@ last two were not run for this page.
 
 ## How long it took
 
-About 3 minutes from the request to the two files. The scripts ran for under 10 seconds together; the rest
+About 3 minutes from the request to the files. The scripts ran for under 10 seconds together; the rest
 was the agent reading the evidence and writing the 24 names.
 
 It is this fast because nothing large is read: the model's two tables hold 362 genes (of the 377 on the

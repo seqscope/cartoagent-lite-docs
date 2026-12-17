@@ -52,17 +52,20 @@ Factor 2 of t18-f12 covers both the dentate gyrus and the band above it. Draw th
    4700 µm and y 2100 to 3200 µm. This picture is working material. No molecule is read for it.
 
 5. **It draws the gene map of the field** (skill [spatial-maps](../skills/spatial-maps.md)). The first map
-   of a session also downloads the program [punkst](../reference/glossary.md#punkst), which reads the
-   molecules of the box. The box held about 1.67 million molecules.
+   of a session also downloads the program [punkst](../reference/glossary.md#punkst). punkst draws the
+   genes straight from the Dataset's file of molecules and reads only the part of it that the box needs. The
+   box holds about 1.67 million molecules.
 
 6. **It prints the factors of the model with their names and top genes, then draws the factor map of the
    same box** (the factor table comes from the script of the skill
    [define-regions](../skills/define-regions.md), the map from
-   [spatial-maps](../skills/spatial-maps.md)). The molecules were not read a second time.
+   [spatial-maps](../skills/spatial-maps.md)). For a map of every factor, punkst first reads the molecules
+   of the box into a table in the working folder.
 
-7. **After the follow-up, it draws the factor map again with the model `t18-f24`.**
+7. **After the follow-up, it draws the factor map again with the model `t18-f24`.** It uses the same table
+   of molecules, so they are not read a second time.
 
-8. **It writes its notes and builds the two files to hand over**
+8. **It writes its notes and builds the files to hand over**
    (skill [present-results](../skills/present-results.md)).
 
 The agent looks at each figure before it shows it to you, and shows them one at a time.
@@ -109,15 +112,14 @@ Prox1 is not there. So the name fits only part of what the factor covers.
 With 24 factors the two structures are two factors. Factor 5 (magenta, top gene Prox1) is the dentate gyrus,
 where the Prox1 dots are in the gene map. Factor 7 (light green) is the pyramidal band.
 
-At the end the agent handed over two files:
-
-- `map-genes-results-20261204-1806-summary.html` (3.1 MB): the [summary page](../reference/glossary.md#summary-page),
-  with the answer, the five figures and the five steps in order.
-- `map-genes-results-20261204-1806-results.zip` (10.2 MB, 24 files): the
-  [results ZIP](../reference/glossary.md#results-zip), with every figure, the legend tables and the notes.
+At the end the agent hands over three files: the [summary page](../reference/glossary.md#summary-page) with
+the answer, the [record page](../reference/glossary.md#record-page) with the five steps in order, and the
+[results ZIP](../reference/glossary.md#results-zip). In this run the ZIP was
+`map-genes-results-20261204-1806-results.zip` (10.2 MB, 24 files), with every figure, the legend tables and the
+notes.
 
 The first part of each file name is the name of your results folder, followed by the date and time.
-[What you get back](../ask/results.md) describes both files.
+[What you get back](../ask/results.md) describes the three files.
 
 ## What to check
 
@@ -173,15 +175,15 @@ A gene map shows at most four genes; ask for several maps when you have more.
 
 ## How long it took
 
-About two minutes from the first message to the two files, on a laptop, with the follow-up included. The
+About two minutes from the first message to the files, on a laptop, with the follow-up included. The
 steps themselves were short:
 
 | Step | Time |
 |---|---|
 | Open the Dataset and check twelve genes | 1 second |
 | The whole section, drawn twice (without and with the box) | 6 and 5 seconds |
-| The gene map, with the download of punkst and the reading of the molecules | 17 seconds |
-| Each factor map | 4 seconds |
+| The gene map and the first factor map together, with the download of punkst and one reading of the molecules of the box | about 21 seconds |
+| The second factor map | 4 seconds |
 
 The Dataset has 9,447,344 molecules of 248 genes, on a section of about 5.4 x 3.5 mm. Only the molecules of
 the field were read, about 1.67 million. A larger field takes longer, because more molecules are read.

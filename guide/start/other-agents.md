@@ -127,8 +127,9 @@ your own.
 
 ## How the results reach you
 
-At the end of an analysis of several steps the agent hands over [two files](../ask/results.md): a
-[summary page](../reference/glossary.md#summary-page) and a [ZIP of all results](../reference/glossary.md#results-zip).
+At the end of an analysis of several steps the agent hands over [three files](../ask/results.md): a
+[summary page](../reference/glossary.md#summary-page), a [record page](../reference/glossary.md#record-page)
+and a [ZIP of all results](../reference/glossary.md#results-zip).
 
 - **On your own computer**, the files are on your disk. The agent gives their full paths.
 - **In a cloud session**, the agent should use the product's own private way to give you a file (a download

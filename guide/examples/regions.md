@@ -59,7 +59,7 @@ can also settle these points in the request itself: see [Change it](#change-it).
    [compare-conditions](../skills/compare-conditions.md).
 8. **It draws two glomeruli with their rings** on the factor map, to see what the rings hold. Skill:
    [spatial-maps](../skills/spatial-maps.md).
-9. **It writes its notes and builds the two files** to hand over. Skill:
+9. **It writes its notes and builds the files** to hand over. Skill:
    [present-results](../skills/present-results.md).
 
 ## What you get back
@@ -71,7 +71,8 @@ can also settle these points in the request itself: see [Change it](#change-it).
 </figure>
 
 This is the figure to check the regions on. Six circles sit on five glomeruli; `glomeruli_02` and `glomeruli_06`
-share one. The circles are 25 to 76 µm in radius and hold 1,420 to 13,446 molecules each.
+share one. The circles are 25 to 76 µm in radius and hold 1,421 to 13,446 molecules each
+(the counts n of the composition figure below).
 
 <figure markdown="span">
   ![Close-up factor map of two glomeruli, each with an inner circle and an orange ring around it, and a legend of factor colours](../assets/regions/glomeruli-and-rings.jpg)
@@ -115,15 +116,13 @@ a false discovery rate of 0.05: 24 in factor 5, 10 in factor 31 and 6 in factor 
 5: BTNL9, TCIM and NTN4 are higher in the glomeruli; ACTA2, C7 and CD93 are higher around them. In factor 31,
 GPRC5A is higher in the glomeruli.
 
-At the end the agent hands over two files:
+At the end the agent hands over three files: the [summary page](../reference/glossary.md#summary-page), the
+[record page](../reference/glossary.md#record-page) and the
+[results ZIP](../reference/glossary.md#results-zip). In this run the ZIP was
+`regions-results-20261204-1806-results.zip` (22.9 MB, 66 files). It holds the region files, which CartoScope
+can read, every table, and the agent's own script for the rings.
 
-- `regions-results-20261204-1806-summary.html`, the [summary page](../reference/glossary.md#summary-page)
-  (11.3 MB, 10 figures inside);
-- `regions-results-20261204-1806-results.zip`, the [results ZIP](../reference/glossary.md#results-zip)
-  (22.9 MB, 66 files). It holds the region files, which CartoScope can read, every table, and the agent's own
-  script for the rings.
-
-[What you get back](../ask/results.md) explains both files.
+[What you get back](../ask/results.md) explains the three files.
 
 ## What to check
 
@@ -178,7 +177,7 @@ None of these four was run for this page. The first is how this example should g
 
 ## How long it took
 
-About 8 minutes from the first command to the two files, on a laptop, with the agent's own reading and looking
+About 8 minutes from the first command to the files, on a laptop, with the agent's own reading and looking
 included. The Dataset is small: one biopsy, 3,266,118 molecules. Reading all its molecules once took 54
 seconds; every later step took between 4 and 25 seconds. A whole tissue section has many times more molecules,
 and the first read then takes longer.

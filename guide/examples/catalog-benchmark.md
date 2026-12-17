@@ -114,7 +114,7 @@ each technology and why, and `--step` and `--draw-anyway` are options of the scr
 
     **Stage 3: outputs.** The files of every figure, the notes in a fixed order, a ranking of the figures, a list
     of every Dataset left out that passed rules 1 and 2 (so you can check the agent was not stricter than you),
-    the two files, and lessons for any tissue.
+    the files to hand over, and lessons for any tissue.
 
     **"Run fully"** lets the agent go on without asking at each step, and says when it must still stop: when a
     choice changes the result and the rules do not settle it.
@@ -354,7 +354,7 @@ This wording has not been run.
 | Where | Claude Code on the web, cartoagent-lite installed as a plugin, the Default environment, no repository added |
 | Model | Opus 5.5, medium effort |
 | Time | 1 hour and 35 minutes, as the owner reports |
-| What came back | a summary page of 14 MB and a ZIP of 255 MB; the owner downloaded both |
+| What came back | a page of 14 MB and a ZIP of 255 MB; the owner downloaded both |
 
 The log of the run shows where the time went. Its first step, the survey, is written at 22:21 and its last
 at 23:52 (UTC): 1 hour and 30 minutes lie between them. The brain, with 13 panels and three draws, took about
@@ -370,8 +370,17 @@ do when a long run is cut off.
 ## The full results
 
 The ZIP of this run is 255 MB, which is large for a web page to offer. A compact ZIP of the same run is
-45 MB: it holds the summary page, the notes, the tables and the preview of every figure, and leaves out the
-single panels and the full-size figures ([What you get back](../ask/results.md#what-the-zip-leaves-out)).
+49 MB with 175 files: it holds the summary page, the record page, the notes, the request, the tables and the
+preview of every figure, and leaves out the single panels and the full-size figures
+([What you get back](../ask/results.md#what-the-zip-leaves-out)).
 
-Not yet written: the address of the full summary page and of the compact ZIP of this run. They will be linked
-here once the owner has put them on the web.
+The summary page (20 MB), the record page (8 MB) and the compact ZIP were built on 2026-12-16 from the saved
+results of the run. The run of 2026-12-04 gave one page, which held the answer and every step. For the build,
+the question, the answer, the introduction, the findings with their strength tags, the limits and the next
+steps of the summary page were written from the saved tables and notes; they are not the agent's words of the
+run, and no person reviewed them. The request was saved after the run, and its first line says so. The record
+page keeps the agent's rules applied, its notes on the steps, its ranking and its list "Not verified" as the
+run wrote them. [What you get back](../ask/results.md) shows the top of both pages.
+
+Not yet written: the address of the summary page, of the record page and of the compact ZIP of this run. They
+will be linked here once the owner has put them on the web.

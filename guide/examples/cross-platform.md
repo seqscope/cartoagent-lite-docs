@@ -71,7 +71,7 @@ The agent's reading of each panel, region by region:
 | Thick ascending limb (UMOD, yellow) | seen: dense tubules with sharp edges | seen: compact clumps with looser dots around some |
 | Collecting duct (AQP2, cyan) | seen: tubules, some with an open lumen | seen, faint: small clumps and loose streaks; outlines look blurred in this picture |
 
-The summary page and the ZIP hold the gene table, the overview, the closer views, the two pictures that check
+The record page and the ZIP hold the gene table, the overview, the closer views, the two pictures that check
 PTGDS, a picture of where each field lies in its section, the coverage table and the caption file.
 
 ### What to check

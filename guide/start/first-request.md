@@ -1,15 +1,15 @@
 # Your first request
 
-This page follows one real analysis from the line you type to the two files you keep. The question: are three
+This page follows one real analysis from the line you type to the files you keep. The question: are three
 structures of the normal human kidney seen on two technologies, Xenium and Visium HD? The agent answered it in two
-[steps](../reference/glossary.md#step) and handed over a summary page and a ZIP.
+[steps](../reference/glossary.md#step).
 
 Set up cartoagent-lite first. In your browser: [Claude Code on the web](claude-code-web.md) or
 [ChatGPT](chatgpt-web.md). In a terminal: [Claude Code](claude-code.md), [Codex](chatgpt.md) or
 [another coding agent](other-agents.md).
 
 The steps are the same wherever the agent runs. Two things differ on the web: where you type the request
-(step 1), and how the two files reach you ([the last section](#getting-the-two-files-where-you-work)). The run
+(step 1), and how the files reach you ([the last section](#getting-the-files-where-you-work)). The run
 shown on this page was made on a laptop. A much larger run made on the web is the
 [whole-catalog benchmark](../examples/catalog-benchmark.md).
 
@@ -17,7 +17,7 @@ shown on this page was made on a laptop. A much larger run made on the web is th
     The analysis on this page took about seven minutes and reads two Datasets. If you want something smaller
     first, do the check request on your setup page, which has a known answer, or the
     [map example](../examples/map-genes.md), which took about two minutes. Come back here to see what a whole
-    analysis looks like, from the request to the two files.
+    analysis looks like, from the request to the files.
 
     Run as written: no. The run was asked in shorter words (shown under the request), and no person answered
     the agent's questions.
@@ -68,7 +68,7 @@ and the agent changes it: [Your request comes first](../ask/rules-and-defaults.m
 ## 3. Step 1: which genes both Datasets measure
 
 The agent made a table of 14 candidate genes for the three structures and looked up which of them each Dataset
-measures. This step is working material: it is folded on the summary page.
+measures. This step is working material: it is folded on the record page.
 
 What it found:
 
@@ -105,74 +105,87 @@ What the agent said of it, in short:
 It also said what the figure cannot tell: with one section per technology, a difference between the technologies
 cannot be told apart from a difference between the two samples or the two fields.
 
-## 5. The two files
+## 5. The files
 
-At the end the agent wrote its summary and a note for each step, then built the two files and handed them over:
+At the end the agent writes its notes: the answer, the findings, and a note for each step. Then it builds three
+files and hands them over:
 
-| File | In this run | What it is |
-|---|---|---|
-| `<name>-summary.html` | 7.0 MB | the [summary page](../reference/glossary.md#summary-page): one file to open in a web browser |
-| `<name>-results.zip` | 10.6 MB, 30 files | the [ZIP of all results](../reference/glossary.md#results-zip): every figure, table and settings file |
+| File | What it is |
+|---|---|
+| `<name>-summary.html` | the [summary page](../reference/glossary.md#summary-page): the page to read, one file to open in a web browser |
+| `<name>-record.html` | the [record page](../reference/glossary.md#record-page): your request, the Datasets, the rules applied and every step |
+| `<name>-results.zip` | the [ZIP of all results](../reference/glossary.md#results-zip): both pages, and every figure, table and settings file |
 
-`<name>` is the name of the results folder and the date and minute of the first step. After the two files the
-agent listed the steps, one line each, and then what not to trust and what was not checked.
+`<name>` is the name of the results folder and the date and minute of the first step. With the files the agent
+gives the answer in two or three sentences, and then says what not to trust and what was not checked.
 
-In this run the whole analysis, from the first step to the two files, took about seven minutes.
+In this run the ZIP was 10.6 MB with 30 files, and the whole analysis, from the first step to the files, took
+about seven minutes.
 
 ## 6. Open the summary page
 
-Open the summary page in a web browser. It is one file: every figure is inside it, and it opens without a
-network. This is the top of the page of this run:
+Open the summary page in a web browser. It is one file: every figure it shows is inside it, and it opens
+without a network. We have no picture of the summary page of the run above. The picture shows the top of the
+summary page of a larger run, the [whole-catalog benchmark](../examples/catalog-benchmark.md):
 
 <figure markdown="span">
-  ![The top of the summary page: the title, a Summary section with five lines, a Rules applied section with six lines, a box of main figures, the two Dataset addresses and a contents list](../assets/start/summary-page-top.jpg)
-  <figcaption>The top of the summary page of this run. Below it come the steps in the order of their numbers, each
-  with its figures, captions, first rows of tables and the commands that were run, and at the end the list "Not
-  verified".</figcaption>
+  ![The top of a summary page in one column: a bar of links and a button Dark, the question as a large headline, one sentence under it, a paragraph with the answer, six numbered findings each with a tag, a row of five numbers, and the first part of an Introduction](../assets/start/summary-page-top.jpg)
+  <figcaption>The top of a summary page in a narrow window. It is the page of the whole-catalog benchmark, not
+  of the run on this page, built on 2026-12-16 from the saved results of that run. Below it come the rest of
+  the introduction, the findings with their figures, a table and more figures, what the results do not show,
+  and the next steps.</figcaption>
 </figure>
 
 From the top:
 
-- **Summary**: the answer, one line per structure, each with the step that shows it.
-- **Rules applied**: each rule that decided which Datasets were used, whether it was your request, a default or a
-  rule that is always kept, and how many Datasets it left out. See
-  [Rules applied](../reference/glossary.md#rules-applied).
-- **Main figures**: links to the figures you came for. Working steps are folded below their title.
-- **Datasets**: the addresses of the Datasets of the main figures.
-- **Contents**, then the steps, then **Not verified**.
+- **The headline**: the question that was asked, with one sentence on what was compared.
+- **The answer**: one short paragraph, with its key phrases marked.
+- **The findings, at a glance**: one sentence per finding. Each has a tag that says how strong the finding is:
+  Solid, Suggestive or Exploratory.
+- **Key counts**, then the **Introduction**: the question, the approach, and what follows.
+- Further down: each **finding** with its figure, **Look for yourself**, **What these results do not show**, and
+  **Next steps** as requests that you can copy.
+
+The last line of the page links to the [record page](../reference/glossary.md#record-page). It holds your
+request, the addresses of the Datasets, the list [Rules applied](../reference/glossary.md#rules-applied) and
+every step in the order of its number; working steps are folded below their title.
 
 ## 7. What to check
 
-Before you use a result, read three parts of the page again:
+Before you use a result, read these parts again:
 
-1. **Rules applied.** Is every line marked "the user's request" what you meant? In this run, "Normal human
-   kidney" left out four Datasets of IgA nephropathy or cancer and one rhesus Dataset, and "Xenium and Visium HD
-   only" left out two Datasets of a third technology.
+1. **Rules applied**, on the record page. Is every line marked "the user's request" what you meant? In this
+   run, "Normal human kidney" left out four Datasets of IgA nephropathy or cancer and one rhesus Dataset, and
+   "Xenium and Visium HD only" left out two Datasets of a third technology.
 2. **Drafts.** A gene chosen for a structure, and any name the agent gives to a factor, a cluster or a region, is a
    [draft](../reference/glossary.md#draft-name) until you approve it in your own words.
-3. **Not verified.** In this run, among others: PTGDS as a glomerulus gene rests on what was seen in these two
-   sections; AQP2 also marks the connecting tubule, and UMOD also reaches the early distal convoluted tubule; and
-   the counts of molecules describe the two fields, not the sensitivity of a technology.
+3. **What was not verified.** The summary page says it under "What these results do not show", and the record
+   page shows the agent's list "Not verified" when its notes have one. In this run, among others: PTGDS as a
+   glomerulus gene rests on what was seen in these two sections; AQP2 also marks the connecting tubule, and
+   UMOD also reaches the early distal convoluted tubule; and the counts of molecules describe the two fields,
+   not the sensitivity of a technology.
+4. **The tag of each finding.** "Exploratory" means that the result was seen and not tested.
 
-[What you get back](../ask/results.md) says more about the two files and about what not to trust.
+[What you get back](../ask/results.md) says more about the files and about what not to trust.
 
-## Getting the two files where you work
+## Getting the files where you work
 
-The agent builds the two files at the end without being asked, and hands them over in the way the place allows.
+The agent builds the files at the end without being asked, and hands them over in the way the place allows.
 
-| Where the agent runs | How the two files reach you |
+| Where the agent runs | How the files reach you |
 |---|---|
-| Claude Code on the web | The panel at the right of the session lists them under **Outputs**, and you download each from there. See [Get your two files](claude-code-web.md#get-your-two-files). |
-| ChatGPT on the web (Work mode) | Each file comes with a download button in the conversation. Sometimes a link does not work; asking again for the two files is one thing to try. See [Get your two files](chatgpt-web.md#get-your-two-files). |
-| On your own computer (a terminal, an editor, a desktop app working in a local folder) | They are on your disk. The agent gives the two full paths. |
+| Claude Code on the web | The panel at the right of the session lists them under **Outputs**, and you download each from there. See [Get your files](claude-code-web.md#get-your-files). |
+| ChatGPT on the web (Work mode) | Each file comes with a download button in the conversation. Sometimes a link does not work; asking again for the files is one thing to try. See [Get your files](chatgpt-web.md#get-your-files). |
+| On your own computer (a terminal, an editor, a desktop app working in a local folder) | They are on your disk. The agent gives the full paths of the summary page and of the ZIP; the record page lies beside the summary page. |
 
-On the web, download the files as soon as they are handed over: the cloud computer is not kept for ever.
+On the web, download the files as soon as they are handed over: the cloud computer is not kept for ever. Keep
+the two pages in one folder, because the summary page links to the record page by its file name.
 
 The agent does this by itself. If you want to state it in your own words, or the agent named many files where
-you wanted two, add this paragraph to a request:
+you wanted three, add this paragraph to a request:
 
 ```text title="Type this as part of a request"
-At the end, build the summary page and the ZIP of all results as the skill present-results says, and hand me exactly these two files. Make both downloadable for me inside this product (attach them, or save them privately to my own file library here) and check that the downloads work before you give them. If you cannot, say so and give the two full paths. Name no other files in the chat. Upload nothing to outside services, publish nothing, and commit nothing unless I say yes.
+At the end, build the summary page, the record page and the ZIP of all results as the skill present-results says, and hand me exactly these three files. Make them downloadable for me inside this product (attach them, or save them privately to my own file library here) and check that the downloads work before you give them. If you cannot, say so and give the full paths. Name no other files in the chat. Upload nothing to outside services, publish nothing, and commit nothing unless I say yes.
 ```
 
 ## Next

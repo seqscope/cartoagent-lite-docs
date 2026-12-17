@@ -87,7 +87,8 @@ Owner to allow it, or to add cartoagent-lite for everyone.
    refuses that one, and we have not tried it in Claude. Take the file `cartoagent-lite-<version>.zip` from the
    [Releases page](https://github.com/seqscope/cartoagent-lite/releases) of the repository; you need no GitHub
    account for that. If you have a copy of the repository on your computer, you can make the same file with
-   `python3 scripts/make_plugin_zip.py ../cartoagent-lite.zip`.
+   `python3 scripts/make_plugin_zip.py ..` after committing your changes: it writes the ZIP into the folder
+   above the copy, with the commit in its name.
 2. On the page that lists Connectors and Skills, open **Add** and choose **Upload plugin**. Select the ZIP.
 
 The owner says that a ZIP can be uploaded as a plugin, in Claude and in ChatGPT. We did not see the steps: the
@@ -111,7 +112,13 @@ cartoagent-lite changes often. A plugin you added does not follow the repository
 - The switch **Sync automatically** updates the plugin whenever the repository changes. The owner notes that it
   works only when the GitHub App is connected. The GitHub App is what connects Claude to a GitHub account. You
   do not need it: without it, check for updates by hand after the repository has changed.
-- **Uploaded as a ZIP:** take the newest plugin ZIP and upload it again.
+- **Uploaded as a ZIP:** take the newest plugin ZIP and upload it again. The name of the file says which
+  version it is: `cartoagent-lite-0.2.1-g1a2b3c4.zip` is version 0.2.1, made from the commit that starts with
+  `1a2b3c4`. The file `cartoagent-lite/VERSION` inside the ZIP gives the same, with the whole commit and its
+  date. Compare the commit with the newest one in the
+  [list of commits](https://github.com/seqscope/cartoagent-lite/commits/main). The ZIP on the
+  [Releases page](https://github.com/seqscope/cartoagent-lite/releases) is made when a version is released,
+  so it can be older than the newest commit; a plugin added as a marketplace takes the newest commit.
 
 <figure markdown="span">
   ![The dialog Manage marketplaces with one row, cartoagent-lite, marked Synced, with a synced commit, and an open menu with Check for updates, a switch Sync automatically that is off, and Remove](../assets/claude-code-web/manage-marketplaces.jpg)
@@ -172,7 +179,7 @@ agent should tell you the same in its own words.
 Type your request in the same session, or in a new one. Name the Dataset by its full address, from `s3://` to
 `catalog.yaml`.
 
-- [Your first request](first-request.md) follows one analysis from the request to the two files.
+- [Your first request](first-request.md) follows one analysis from the request to the files.
 - [The examples](../examples/index.md) each start with a request you can paste.
 - [How to write a request](../ask/how-to-ask.md) says what a good request holds.
 
@@ -182,16 +189,18 @@ task, and you find it again at claude.ai/code.
 The skills that work in a live CartoScope page need a browser on your own computer. They are not for a cloud
 session ([where each skill runs](../skills/index.md)).
 
-## Get your two files
+## Get your files
 
-At the end of an analysis the agent builds two files without being asked: the
-[summary page](../reference/glossary.md#summary-page) (`<name>-summary.html`, one file to open in a web
-browser) and the [ZIP of all results](../reference/glossary.md#results-zip) (`<name>-results.zip`).
+At the end of an analysis the agent builds three files without being asked: the
+[summary page](../reference/glossary.md#summary-page) (`<name>-summary.html`, the page to read, one file to
+open in a web browser), the [record page](../reference/glossary.md#record-page) (`<name>-record.html`, every
+step) and the [ZIP of all results](../reference/glossary.md#results-zip) (`<name>-results.zip`).
 
 The panel at the right of the session has a part named **Outputs**. It lists the files the agent handed over.
-In the owner's session it listed three: the ZIP, the summary page and the agent's notes (`notes.md`, which is
-also inside the ZIP). The owner reports a download button for the summary page and for the ZIP. If you see no
-such button beside a file, click the name of the file.
+In the owner's session of 2026-12-04 it listed three: the ZIP, the summary page and the agent's notes
+(`notes.md`, which is also inside the ZIP). The owner reports a download button for the summary page and for
+the ZIP. If you see no such button beside a file, click the name of the file. Not yet tried: the record page
+under **Outputs**. It is also inside the ZIP.
 
 <figure markdown="span">
   ![The lower part of the right panel of a session: the line Compacted 1 hour ago, then Outputs with three files: a results ZIP, a summary HTML and notes.md](../assets/claude-code-web/outputs-panel.jpg)
@@ -200,16 +209,17 @@ such button beside a file, click the name of the file.
   <code>…-summary.html</code>.</figcaption>
 </figure>
 
-Download both files as soon as you have them: the cloud computer is not kept for ever.
+Download the files as soon as you have them: the cloud computer is not kept for ever. Keep the two pages in
+one folder: the summary page links to the record page by its file name.
 
-How large the files are depends on the analysis. For an analysis of one or two Datasets the summary page was
-about 7 to 11 MB and the ZIP 10 to 90 MB. The benchmark over the whole catalog gave a summary page of 14 MB
-and a ZIP of 255 MB, and the owner downloaded both.
+How large the files are depends on the analysis. A page stays under 20 MB. For an analysis of one or two
+Datasets the ZIP was 10 to 90 MB. The benchmark over the whole catalog gave a ZIP of 255 MB, and the owner
+downloaded it.
 
 If the agent gave only paths and **Outputs** is empty, ask:
 
 ```text title="Type this as a follow-up"
-I cannot open those paths: they are on your computer, not on mine. Give me the summary page and the ZIP as downloads inside this product, and check that the downloads work. If you cannot, say so and tell me the ways out that need my yes. Upload nothing to outside services.
+I cannot open those paths: they are on your computer, not on mine. Give me the summary page, the record page and the ZIP as downloads inside this product, and check that the downloads work. If you cannot, say so and tell me the ways out that need my yes. Upload nothing to outside services.
 ```
 
 ## How long it takes
@@ -249,7 +259,7 @@ there after the cloud computer was taken back. One session ran for 1 hour and 35
 
 A session has a share control at its top right. A shared session shows the line "Shared session. Visible to
 anyone with the link." Even so, the link opens only for people who are signed in to Claude: it is not a
-public web page. To show a result to somebody without a Claude account, send the two files.
+public web page. To show a result to somebody without a Claude account, send the two pages.
 
 A shared session shows your whole conversation with the agent. Sharing is your own act; the agent never
 shares a session, and it uploads nothing unless you ask for that one item.
@@ -294,7 +304,7 @@ sync needs the GitHub App.
   [Plugins overview](https://claude.com/docs/plugins/overview): the page of plugins, **Add** > **Add
   marketplace**, and what an Owner controls
 
-The rules on handing over the two files are in
+The rules on handing over the files are in
 [AGENTS.md](https://github.com/seqscope/cartoagent-lite/blob/main/AGENTS.md) and
 [docs/presenting_results.md](https://github.com/seqscope/cartoagent-lite/blob/main/docs/presenting_results.md)
 of the repository.

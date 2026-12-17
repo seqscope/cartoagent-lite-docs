@@ -187,20 +187,35 @@ asked for. [Your request comes first](../ask/rules-and-defaults.md) has examples
 
 ### Rules applied
 
-A list on the summary page. It names each rule that decided which Datasets were used, says whether the rule
+A list on the record page. It names each rule that decided which Datasets were used, says whether the rule
 was your request, a default, or a rule that is always kept, and says how many Datasets it left out.
 
 ### Step
 
 One part of an analysis, with its own number, title and folder of results (`01-...`, `02-...`), in the order
-the work was done.
+the work was done. The record page shows every step.
+
+### Finding
+
+One result of an analysis that can stand alone, as the summary page states it: a heading that says the result,
+a few sentences and at most one figure. Each finding carries a tag for its strength: Solid, Suggestive or
+Exploratory. When claims were checked, it also carries a verdict such as "Holds" or "Runs the other way".
+[What you get back](../ask/results.md#the-summary-page-from-top-to-bottom) explains the tags.
 
 ### Summary page
 
-The file `<name>-summary.html`: one page that you open in a web browser, with the answer, the rules applied,
-the figures and every step. It is one of the two files the agent hands over at the end.
+The file `<name>-summary.html`: the page to read, which you open in a web browser. It gives the question, the
+answer, the findings with their figures, what the results do not show, and next steps as requests to copy. It
+is one of the three files the agent hands over at the end.
+
+### Record page
+
+The file `<name>-record.html`: the record of the analysis, which lies beside the summary page. It gives your
+request as you wrote it, the Datasets, the rules applied, and every step in order with its note, its files and
+its commands. The summary page links to it by its file name, so the two files stay in one folder.
 
 ### Results ZIP
 
-The file `<name>-results.zip`: all results of the analysis in one file. It is the other of the two files.
-[What you get back](../ask/results.md) describes both.
+The file `<name>-results.zip`: all results of the analysis in one file, with both pages inside. A **compact
+ZIP** (`<name>-compact.zip`) is a smaller one to share, which the agent builds when you ask for it.
+[What you get back](../ask/results.md) describes the three files.

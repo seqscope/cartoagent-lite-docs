@@ -72,6 +72,24 @@ permissions; a session with you takes longer.
 Three things make a request slower: a larger field or a whole section (more molecules are read), more Datasets,
 and the first map of a session, which also downloads [punkst](../reference/glossary.md#punkst).
 
+**Several analyses of the same regions.** Each analysis of a region reads the molecules of the region from
+the Dataset over the internet. When you will ask for several analyses of the same large regions (what they are
+made of, the share of marker genes, the genes that differ), ask the agent to save the molecules of the regions
+once. The later analyses read the saved copy, and their numbers are the same with and without it. For one
+analysis alone it saves no time. The commands page of the skill compare-conditions,
+[skills/compare-conditions/reference/lite.md](https://github.com/seqscope/cartoagent-lite/blob/main/skills/compare-conditions/reference/lite.md),
+has the details (section "The same regions in several analyses: save their molecules once").
+
+```text title="Type this as part of a request"
+I will ask for several analyses of these regions. Save the molecules of the regions once, and use the saved copy in the later steps.
+```
+
+**Maps.** A map of genes, and a map of a few chosen factors, is drawn straight from the molecule file of the
+Dataset. A map of every factor of a model first reads a table of the molecules of the field. The script picks
+the way by itself and prints one line that says which. The two ways give the same picture except for single
+pixels (well under 1 % of them): the table keeps each position to two decimals, which can move a molecule on
+the edge of a pixel into the next one. The skill [spatial-maps](../skills/spatial-maps.md) has more.
+
 The owner of the repository reports that the whole-catalog run was much faster in ChatGPT than in Claude Code.
 We have no time in minutes for ChatGPT.
 
@@ -101,7 +119,7 @@ before you publish from it.
 Not yet written: the reference to cite for cartoagent-lite, for punkst and for CartoStore and CartoScope, and
 how to cite a Dataset.
 
-Until then, a results page gives you what a methods section needs to name: the full address of every Dataset
+Until then, the record page gives you what a methods section needs to name: the full address of every Dataset
 that was used, the model, and the commands of every step
 ([What you get back](../ask/results.md)).
 
@@ -112,7 +130,7 @@ no commit or push. The scripts only read: the data from `cartostore.s3.amazonaws
 `github.com` and `release-assets.githubusercontent.com`. The results are files in a folder of your project.
 
 In a session on the web the work is done on a computer in the cloud, so the results are there first. Giving you
-the two files as a private download inside the product is not an upload. A branch, a pull request or a hosted
+the files as a private download inside the product is not an upload. A branch, a pull request or a hosted
 page needs your yes. Sharing a session is your own act; a shared Claude Code session opens only for people who
 are signed in to Claude.
 

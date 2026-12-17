@@ -56,17 +56,17 @@ Do the matched factors also lie in the same places? Check it in the box x 500 to
    and [`spatial-maps`](../skills/spatial-maps.md)). A factor of `t12-f48` takes the colour of its partner
    in `t12-f24`, or a shade of the colour of a close factor, or a new colour. Then it draws both models on
    the same box.
-6. **It writes its notes and builds the two files** (skill
+6. **It writes its notes and builds the files to hand over** (skill
    [`present-results`](../skills/present-results.md)).
 
 Before it starts, the agent tells you which [defaults](../reference/glossary.md#default) it applies, because
 you said nothing about them: all genes that both tables share (362 here), the similarity computed on the gene
-tables as they are published, and a pair counts as a match only at a similarity of 0.5 or more. The same list is on the summary
+tables as they are published, and a pair counts as a match only at a similarity of 0.5 or more. The same list is on the record
 page under [Rules applied](../reference/glossary.md#rules-applied).
 
 ## What you get back
 
-The answer of this run, as the agent wrote it on the summary page:
+The answer of this run, as the agent wrote it:
 
 - Of the 24 factors of `t12-f24`, 23 have a one-to-one partner in `t12-f48` at a similarity of 0.5 or more.
   The middle value of these similarities is 0.96, and in 21 pairs each factor is the other's best partner.
@@ -127,12 +127,10 @@ colours, which is what matching factors should look like. The area at the lower 
 blue to dark olive: there `t12-f48` uses its factor 13, which is not the one-to-one partner of anything and
 so got a shade.
 
-At the end the agent hands over two files:
-
-- `compare-models-results-20261204-1806-summary.html`, the
-  [summary page](../reference/glossary.md#summary-page) (5.0 MB, with the figures inside);
-- `compare-models-results-20261204-1806-results.zip`, the [results ZIP](../reference/glossary.md#results-zip)
-  (7.8 MB, 38 files).
+At the end the agent hands over three files: the [summary page](../reference/glossary.md#summary-page), the
+[record page](../reference/glossary.md#record-page) and the
+[results ZIP](../reference/glossary.md#results-zip). In this run the ZIP was
+`compare-models-results-20261204-1806-results.zip` (7.8 MB, 38 files).
 
 The name is made from the name of the results folder and the time of the first step, so yours will differ.
 The table to open first in the ZIP is the one whose name ends in `.compare-models.matched.tsv`, in the folder
@@ -199,7 +197,7 @@ of two Datasets.
 
 ## How long it took
 
-About 2 minutes from the first step to the two files, on a laptop (a Mac). The scripts themselves ran for
+About 2 minutes from the first step to the files, on a laptop (a Mac). The scripts themselves ran for
 about 35 seconds: 3 seconds for the comparison by genes, 5 for the check, 7 for the molecules of the box
 (with the download of punkst), 16 and 3 for the two maps. The rest was the agent reading tables and looking
 at figures.

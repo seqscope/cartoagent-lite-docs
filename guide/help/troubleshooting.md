@@ -224,16 +224,16 @@ taken back.
 - If the results folder is gone, the steps must be run again. The punkst that was downloaded before is used
   again only while the working folder is still there.
 - If a usage limit stopped the agent, wait for the reset and then ask it to continue in the same way.
-- On the web, download the two files as soon as a result matters to you.
+- On the web, download the files as soon as a result matters to you.
 - Some work is for a server, not for a chat: the full tissue-domain map takes hours per Sample. See the third table
   on the [skills page](../skills/index.md).
 
 ## The files cannot be downloaded from a cloud session
 
-**What you see.** The agent gives two paths, but you cannot open them: they are on the cloud computer, not on
+**What you see.** The agent gives paths, but you cannot open them: they are on the cloud computer, not on
 yours. Or it gives a download link, and the link does not work.
 
-**Why.** The agent is told to give the two files in the product's own private way and to give only a link the
+**Why.** The agent is told to give the files in the product's own private way and to give only a link the
 product returned. Both products have such a way, as the owner of the repository saw on 2026-12-04:
 
 | Where you run | How the files are offered |
@@ -244,21 +244,22 @@ product returned. Both products have such a way, as the owner of the repository 
 **What to do.**
 
 - In Claude Code on the web, look at **Outputs** in the panel at the right of the session first.
-- If there is no download, or the link does not work, ask again for the two files. The owner did not say what
+- If there is no download, or the link does not work, ask again for the files. The owner did not say what
   helped when a link of ChatGPT failed, and we have not tried this request there:
 
     ```text title="Type this as a follow-up"
-    I cannot open those paths or links from my computer. Give me the summary page and the ZIP again as downloads inside this product, and check that the downloads work. Build nothing again. If you cannot, say so and tell me the ways out that need my yes. Upload nothing to outside services.
+    I cannot open those paths or links from my computer. Give me the summary page, the record page and the ZIP again as downloads inside this product, and check that the downloads work. Build nothing again. If you cannot, say so and tell me the ways out that need my yes. Upload nothing to outside services.
     ```
 
-- If only the ZIP fails, ask for the summary page first; it holds every figure. For one or two Datasets a
-  summary page is about 7 to 11 MB and a ZIP 10 to 90 MB; a whole-catalog run gave 14 MB and 255 MB.
+- If only the ZIP fails, ask for the summary page and the record page first. The summary page holds the
+  figures of the findings, and the record page the other figures of the steps. A page stays under 20 MB; the ZIP
+  of the whole-catalog run was 255 MB.
 - A way out other than a download (a branch, a pull request, a hosted page) needs your yes. The agent does
   nothing of the kind by itself.
 - Download at once: the cloud computer is not kept for ever.
 
-The setup pages say more: [Claude Code on the web](../start/claude-code-web.md#get-your-two-files),
-[ChatGPT](../start/chatgpt-web.md#get-your-two-files).
+The setup pages say more: [Claude Code on the web](../start/claude-code-web.md#get-your-files),
+[ChatGPT](../start/chatgpt-web.md#get-your-files).
 
 ## A skill needs your browser
 
@@ -329,7 +330,7 @@ Dataset per technology where you wanted several sections, a field size, a model.
 **Why.** Where your request says nothing, a skill fills the gap with a [default](../reference/glossary.md#default).
 Your request always comes first: a default never removes or changes what you asked for. The agent should say which
 defaults it applies before the work starts, and the [Rules applied](../reference/glossary.md#rules-applied) list
-on the summary page marks each rule as your request, a default, or a rule that is always kept.
+on the record page marks each rule as your request, a default, or a rule that is always kept.
 
 **What to do.**
 

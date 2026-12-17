@@ -100,8 +100,8 @@ Draw step 2 again with the field moved 300 µm to the left in the Visium HD pane
 Add one more step: the marker-gene dot plot of the model t12-f24 of the same Dataset.
 ```
 
-A step drawn again keeps its number, so the figure stays with its note. When you are done, ask for the two files
-again: the agent builds the summary page and the ZIP anew after a change (see [What you get back](results.md)).
+A step drawn again keeps its number, so the figure stays with its note. When you are done, ask for the files
+again: the agent builds both pages and the ZIP anew after a change (see [What you get back](results.md)).
 
 To change a rule rather than one figure (more technologies, diseased samples too), say the rule in words, as
 [Your request comes first](rules-and-defaults.md) shows.

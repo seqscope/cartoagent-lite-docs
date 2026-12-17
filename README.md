@@ -71,8 +71,8 @@ branch. In the settings of the repository on GitHub, Pages must be set to "Deplo
 - No caption is drawn into the picture. The page gives it alt text and a caption under it
   (`guide/reference/for-developers.md`, *How the pages are written*).
 
-`downloads/` is git-ignored. It holds large files for the owner to host somewhere else, such as the summary page
-and the compact ZIP of a real run. No page links to them until they have an address.
+`downloads/` is git-ignored. It holds large files for the owner to host somewhere else, such as the summary page,
+the record page and the compact ZIP of a real run. No page links to them until they have an address.
 
 ## Licence
 

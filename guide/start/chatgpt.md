@@ -130,10 +130,11 @@ Then go on to [your first request](first-request.md).
 
 ## How the results reach you
 
-At the end of an analysis of several steps the agent hands over [two files](../ask/results.md): a
-[summary page](../reference/glossary.md#summary-page) and a [ZIP of all results](../reference/glossary.md#results-zip).
-With Codex in a terminal or an editor, both are in the working folder on your disk. The agent gives their full
-paths; open the summary page in a web browser.
+At the end of an analysis of several steps the agent hands over [three files](../ask/results.md): a
+[summary page](../reference/glossary.md#summary-page), a [record page](../reference/glossary.md#record-page)
+and a [ZIP of all results](../reference/glossary.md#results-zip).
+With Codex in a terminal or an editor, all three are in the working folder on your disk. The agent gives the
+full paths; open the summary page in a web browser.
 
 The agent does not upload or publish anything unless you ask for that one item.
 

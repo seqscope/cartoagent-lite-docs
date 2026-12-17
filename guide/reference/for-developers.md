@@ -14,7 +14,9 @@ apart so that the plugin stays small: an agent on the web downloads the whole pl
 | `skills/` | The skills, one folder each. `SKILL.md` is the procedure the agent reads; longer pages are in `reference/`, and the commands of most skills are in `reference/lite.md`. |
 | `cartoagent_lite/` | The Python scripts that the skills run. |
 | `js/` | The modules that the browser skills use inside CartoScope. |
-| `scripts/` | Drivers for longer jobs, such as the templates for a compute cluster, and `link-skills.sh`. |
+| `scripts/` | Drivers for longer jobs, such as the templates for a compute cluster; `link-skills.sh`; and `make_plugin_zip.py`, which writes the plugin ZIP. |
+| `assets/` | The logo that the manifest of Codex names. |
+| `.github/workflows/` | The tests that GitHub runs on every pull request and every push to `main`, and the release of the plugin ZIP when a version is tagged. |
 | `runbooks/` | Written procedures for longer work, such as fitting models on a compute cluster or the rounds of naming tissue regions. |
 | `docs/` | The technical notes of the repository: file formats, tested builds, studies. They are not part of this guide. |
 | `data/` | Small files the scripts read: default settings, the values tuned for a dataset, an example Bookmark settings file. |
@@ -62,6 +64,25 @@ The guide has its own test, `tests/test_guide.py` in the guide's repository. It 
 is in the navigation, every link and picture between the pages leads somewhere, no picture is larger than
 350 kB, every skill has a row in [the skills table](../skills/index.md) and a page that can be made, and no
 page holds a private path.
+
+## The plugin ZIP and a version
+
+The ZIP that users upload to ChatGPT or Claude is made by a script, not by GitHub's **Download ZIP**. Commit
+your changes first, then run:
+
+```bash
+python3 scripts/make_plugin_zip.py ..
+```
+
+It writes `cartoagent-lite-<version>-g<commit>.zip` into the folder above the checkout. The name gives the
+version and the first seven characters of the commit, and the file `VERSION` inside the ZIP gives the same.
+The version is written in `pyproject.toml` and in `.antigravity-plugin/plugin.json`;
+`tests/test_agent_files.py` checks that the two are equal.
+
+To release a version, set it in both files, commit, and tag that commit `v<version>`. When the tag is pushed,
+GitHub makes a release with the plugin ZIP attached, and it stops when the tag and the version differ. A
+release holds the commit of its tag, so commits made after it reach users of the Releases page only with the
+next version.
 
 ## Skills
 
@@ -119,7 +140,7 @@ command.
 - The setup pages are in `guide/start/` of the guide's repository: `claude-code-web.md` and `chatgpt-web.md` for a browser,
   `claude-code.md` (terminal and desktop app) and `chatgpt.md` (the Codex CLI and IDE extension), and
   `other-agents.md`. The two web pages have the same sections in the same order: Where it works, Install the
-  plugin once, Start a session (or a task), Check that it works, Ask for an analysis, Get your two files, How
+  plugin once, Start a session (or a task), Check that it works, Ask for an analysis, Get your files, How
   long it takes, Limits, Sharing, If something fails, Sources. A way that was not tried is folded
   (`??? note "Another way, not tried: ..."`).
 - A statement about a product comes from what somebody tried, with the date and who tried it, or from its

@@ -94,7 +94,7 @@ If instead the agent says that a file "could not be read" and names a host, the 
 
 ## Your first analysis
 
-[Your first request](first-request.md) walks one real analysis from the first line to the two files you keep.
+[Your first request](first-request.md) walks one real analysis from the first line to the files you keep.
 
 ## The desktop app
 
@@ -130,9 +130,10 @@ This is the route the repository gives for any coding agent. It has not been con
 ## How the results reach you
 
 At the end of an analysis of several steps the agent hands over
-[two files](../ask/results.md): a [summary page](../reference/glossary.md#summary-page) and a
-[ZIP of all results](../reference/glossary.md#results-zip). On your own computer both are on your disk. The
-agent gives their full paths; open the summary page in a web browser.
+[three files](../ask/results.md): a [summary page](../reference/glossary.md#summary-page), a
+[record page](../reference/glossary.md#record-page) and a
+[ZIP of all results](../reference/glossary.md#results-zip). On your own computer all three are on your disk.
+The agent gives the full paths; open the summary page in a web browser.
 
 The agent does not upload or publish anything unless you ask for that one item. It also does not commit or push
 unless you say so.

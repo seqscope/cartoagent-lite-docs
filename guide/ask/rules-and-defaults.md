@@ -17,7 +17,7 @@ Three things hold for every default:
   says something else than the default.
 - **The agent tells you which defaults it applies.** In a session where you are talking to it, it says so in a few
   lines before it starts, with how to state another. In a run that does not stop for you, it writes them into its
-  notes, and you find them on the summary page under "Rules applied".
+  notes, and you find them on the record page under "Rules applied".
 - **A default never reshapes what you asked for.** When a default would leave out something you named (a diseased
   sample, a tissue, a technology), the agent says so and follows your request.
 
@@ -103,7 +103,7 @@ Use sections of the whole organ only.
 ### Other defaults
 
 The two skills list more: one Dataset per technology, at least two regions, at most five genes, one gene per
-region, human and mouse never in one figure, embryonic sections only of one day. You do not need to look them
+region, human and mouse in separate figures, embryonic sections only of one day. You do not need to look them
 up. Ask the agent:
 
 ```text title="Type this as part of a request"
@@ -113,7 +113,8 @@ Before you start, list the defaults you will apply to my request, and how I can 
 ## The list "Rules applied"
 
 When rules decided which Datasets were used (a survey of the catalog, a comparison across technologies), the
-summary page has a block "Rules applied" right under the answer. It has one line per rule: the rule, which kind
+[record page](../reference/glossary.md#record-page) has a block "Rules applied", after the Datasets and above
+the steps. It has one line per rule: the rule, which kind
 of rule it is, and how many Datasets it left out. There are three kinds:
 
 - **Your request.** A rule you stated. It is yours also when it says the same as a default.
@@ -123,7 +124,7 @@ of rule it is, and how many Datasets it left out. There are three kinds:
   that breaks one is not a comparison (see the last section of this page).
 
 This is the list from the run of the request with two named technologies on human kidney
-([the example](../examples/cross-platform.md)), as its summary page shows it:
+([the example](../examples/cross-platform.md)), as the agent wrote it:
 
 > - Normal human kidney (the user's request): left out 4 Datasets (3 IgA nephropathy, 1 cancer) and 1 rhesus Dataset.
 > - Xenium and Visium HD only, two panels (the user's request; the default of at least 3 technologies gave way to it): left out 2 Datasets of another platform (Singular G4X).

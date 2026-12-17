@@ -6,7 +6,7 @@ uploading a ZIP. After that you only type requests. You install nothing on your 
 the cloud computer either.
 
 **What was tried.** The owner of the repository went this way on 2026-12-04, on one account: the plugin was
-uploaded as a ZIP, and analyses ran in Work mode and gave their two files. We have no pictures of ChatGPT's
+uploaded as a ZIP, and analyses ran in Work mode and gave their files. We have no pictures of ChatGPT's
 screens, so the steps below say what each step does and leave out the labels. The plans and the limits come
 from OpenAI's documentation (listed under [Sources](#sources)).
 
@@ -34,8 +34,10 @@ give it to ChatGPT as one ZIP file.
 1. **Get the plugin ZIP.** It is not the ZIP of GitHub's green button **Code** > **Download ZIP**: ChatGPT
    refuses that one. Take the file `cartoagent-lite-<version>.zip` from the
    [Releases page](https://github.com/seqscope/cartoagent-lite/releases) of the repository; you need no GitHub
-   account for that. If you have a copy of the repository on your computer, you can make the same file with
-   `python3 scripts/make_plugin_zip.py ../cartoagent-lite.zip`.
+   account for that. The ZIP of a release is made when a version is released, so it can be older than the
+   newest commit of the repository. If you have a copy of the repository on your computer, you can make the same file with
+   `python3 scripts/make_plugin_zip.py ..` after committing your changes: it writes the ZIP into the folder
+   above the copy, with the commit in its name.
 2. **Open the place in ChatGPT where plugins are managed**, and choose the entry that uploads a plugin. We
    have no label and no address for it. Look for the word "Plugins" in the side menu and in the settings, and
    there for an entry that adds or uploads one.
@@ -54,6 +56,20 @@ second. Take the plugin ZIP of step 1.
 
 **To update:** cartoagent-lite changes often. Take the newest plugin ZIP and upload it again. We have not
 tried an update; if ChatGPT asks for a higher version, tell us in an
+[issue](https://github.com/seqscope/cartoagent-lite/issues). Two ZIPs of the same version number, such as
+0.2.1, differ only in the part after the plus sign, and the upload may not count that as a higher version.
+
+**Which version a plugin ZIP is.** The name of the file says it: `cartoagent-lite-0.2.1-g1a2b3c4.zip` is
+version 0.2.1, made from the commit that starts with `1a2b3c4` (a commit is one saved state of the
+repository). Inside the ZIP, the file `cartoagent-lite/VERSION` gives the same version, the whole commit and
+its date. To see whether yours is the newest, compare the commit in its name with the newest one in the
+[list of commits](https://github.com/seqscope/cartoagent-lite/commits/main). The top entry of the
+[Releases page](https://github.com/seqscope/cartoagent-lite/releases) is the newest release, which can be
+older than the newest commit. You can also ask the agent:
+"Which version of cartoagent-lite are you using? Read the file VERSION of the plugin."
+
+Not yet tried: a version with a plus sign in it (`0.2.1+g1a2b3c4`, the form the plugin ZIP carries
+inside) in the window **Upload plugin**. If ChatGPT refuses it, tell us in an
 [issue](https://github.com/seqscope/cartoagent-lite/issues).
 
 ## Start a task
@@ -88,26 +104,29 @@ agent should tell you the same in its own words.
 Type your request in the same task, or in a new one. Name the Dataset by its full address, from `s3://` to
 `catalog.yaml`.
 
-- [Your first request](first-request.md) follows one analysis from the request to the two files.
+- [Your first request](first-request.md) follows one analysis from the request to the files.
 - [The examples](../examples/index.md) each start with a request you can paste.
 - [How to write a request](../ask/how-to-ask.md) says what a good request holds.
 
 The skills that work in a live CartoScope page need a browser on your own computer. They are not for a cloud
 task ([where each skill runs](../skills/index.md)).
 
-## Get your two files
+## Get your files
 
-At the end of an analysis the agent builds two files without being asked: the
-[summary page](../reference/glossary.md#summary-page) (`<name>-summary.html`, one file to open in a web
-browser) and the [ZIP of all results](../reference/glossary.md#results-zip) (`<name>-results.zip`).
+At the end of an analysis the agent builds three files without being asked: the
+[summary page](../reference/glossary.md#summary-page) (`<name>-summary.html`, the page to read, one file to
+open in a web browser), the [record page](../reference/glossary.md#record-page) (`<name>-record.html`, every
+step) and the [ZIP of all results](../reference/glossary.md#results-zip) (`<name>-results.zip`).
 
-ChatGPT gives each of the two files with a download button in the conversation. Download both at once.
+ChatGPT gives a file with a download button in the conversation. The owner saw this for the summary page and
+for the ZIP. Not yet tried: the record page there. It is also inside the ZIP. Download the files at once, and
+keep the two pages in one folder: the summary page links to the record page by its file name.
 
 **Sometimes a link does not work.** The owner reports that ChatGPT sometimes failed to give a working link.
-The owner did not say what helped. One thing to try is to ask again for the two files:
+The owner did not say what helped. One thing to try is to ask again for the files:
 
 ```text title="Type this as a follow-up"
-The download did not work. Give me the summary page and the ZIP again as downloads inside this product, and check that the downloads work. Build nothing again. Upload nothing to outside services.
+The download did not work. Give me the summary page, the record page and the ZIP again as downloads inside this product, and check that the downloads work. Build nothing again. Upload nothing to outside services.
 ```
 
 [The files cannot be downloaded from a cloud session](../help/troubleshooting.md#the-files-cannot-be-downloaded-from-a-cloud-session)
@@ -142,7 +161,7 @@ The run was cut off. Look into the results folder, tell me which steps are finis
 ## Sharing
 
 We did not try a shared link of a ChatGPT conversation. To show a result to somebody else, send the two
-files: the summary page opens in any web browser, without an account.
+pages: they open in any web browser, without an account.
 
 ## If something fails
 
@@ -175,7 +194,7 @@ accepted in the window **Upload plugin**; the ZIP of `git archive`, which has th
 **Download ZIP**, was refused with the message quoted above.
 
 **Tried by the owner of the repository on 2026-12-04:** a ZIP uploaded as a plugin, Work mode and not Chat
-mode, no packages to install, the download buttons for the two files and that a link sometimes fails, and
+mode, no packages to install, the download buttons for the summary page and the ZIP and that a link sometimes fails, and
 that the run was much faster than in Claude Code.
 
 **OpenAI's documentation and Help Center, read on 2026-12-04:**
@@ -194,7 +213,7 @@ that the run was much faster than in Claude Code.
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud) and
   [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments): the other way
 
-The rules on handing over the two files are in
+The rules on handing over the files are in
 [AGENTS.md](https://github.com/seqscope/cartoagent-lite/blob/main/AGENTS.md) and
 [docs/presenting_results.md](https://github.com/seqscope/cartoagent-lite/blob/main/docs/presenting_results.md)
 of the repository.
